@@ -13,7 +13,9 @@ import urllib.request
 HERE = Path(__file__).resolve().parent
 REPO = HERE.parent.parent
 ARTIFACT = REPO / ".artifacts/pdf-renderer-proof"
-BROWSER_RELATIVE = Path("chromium_headless_shell-1248/chrome-headless-shell-linux64")
+PLAYWRIGHT_VERSION = "1.66.1"
+BROWSER_REVISION = "1260"
+BROWSER_RELATIVE = Path(f"chromium_headless_shell-{BROWSER_REVISION}/chrome-headless-shell-linux64")
 BROWSER_NAME = "chrome-headless-shell"
 OWNED_BROWSER = Path("/opt/legal-workbench-pdf-renderer-proof") / BROWSER_RELATIVE.name
 PROFILE_NAME = "legal-workbench-pdf-renderer-ci"
@@ -108,9 +110,9 @@ def runner_plan():
         raise ValueError("Owned Playwright download path required")
     source = source_root / BROWSER_RELATIVE
     files = inventory(source)
-    playwright = json.loads((REPO / "node_modules/.pnpm/playwright-core@1.64.1/node_modules/playwright-core/browsers.json").read_text())
+    playwright = json.loads((REPO / f"node_modules/.pnpm/playwright-core@{PLAYWRIGHT_VERSION}/node_modules/playwright-core/browsers.json").read_text())
     selected = [b for b in playwright["browsers"] if b["name"] == "chromium-headless-shell"]
-    if len(selected) != 1 or selected[0]["revision"] != "1248" or selected[0]["browserVersion"] != "156.0.8078.4":
+    if len(selected) != 1 or selected[0]["revision"] != BROWSER_REVISION or selected[0]["browserVersion"] != "161.0.8219.4":
         raise ValueError("Pinned browser registry identity refused")
     profile = (
         'abi <abi/4.0>,\ninclude <tunables/global>\n'

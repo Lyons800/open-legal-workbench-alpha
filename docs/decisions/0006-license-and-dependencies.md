@@ -112,10 +112,13 @@ remains the original-code recommendation.
 ## Browser regression tooling
 
 The browser suite adds development-only `@playwright/test`, `playwright` and `playwright-core`, all
-pinned to 1.64.1. The three installed manifests declare Apache-2.0, Node 20+ and no installation
+pinned to 1.66.1. The three installed manifests declare Apache-2.0, Node 20+ and no installation
 lifecycle scripts. Their installed `LICENSE` and `NOTICE` files were inspected; `playwright` and
 `playwright-core` also carry `ThirdPartyNotices.txt`. Preserve the actual embedded material if
 distributing this tooling. The browser application bundle does not acquire a Playwright dependency.
+
+The new headless shell is Chromium 161.0.8219.4 (revision 1260). Earlier PDF results describe the
+browser recorded in that run.
 
 The matching Chromium headless shell and FFmpeg are explicitly downloaded testing prerequisites,
 with their own applicable component terms. They are not shipped as application assets. Inventory
@@ -124,8 +127,8 @@ image; the JavaScript package declarations do not relicense those binaries. Exis
 types and shared contracts are reused at their existing exact versions by the root test harness.
 
 Sources: the pinned upstream
-[test package](https://github.com/microsoft/playwright/blob/v1.64.1/packages/playwright-test/package.json),
-[library](https://github.com/microsoft/playwright/blob/v1.64.1/packages/playwright/package.json),
-[core](https://github.com/microsoft/playwright/blob/v1.64.1/packages/playwright-core/package.json),
-[licence](https://github.com/microsoft/playwright/blob/v1.64.1/LICENSE) and
-[browser revisions](https://github.com/microsoft/playwright/blob/v1.64.1/packages/playwright-core/browsers.json).
+[test package](https://github.com/microsoft/playwright/blob/v1.66.1/packages/playwright-test/package.json),
+[library](https://github.com/microsoft/playwright/blob/v1.66.1/packages/playwright/package.json),
+[core](https://github.com/microsoft/playwright/blob/v1.66.1/packages/playwright-core/package.json),
+[licence](https://github.com/microsoft/playwright/blob/v1.66.1/LICENSE) and
+[browser revisions](https://github.com/microsoft/playwright/blob/v1.66.1/packages/playwright-core/browsers.json).
