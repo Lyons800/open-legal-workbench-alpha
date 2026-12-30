@@ -1,0 +1,11 @@
+{
+  "$id": "urn:open-legal-workbench:matter-retrieval-source-response:1",
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "additionalProperties": false,
+  "properties": {
+    "planSha256": { "pattern": "^[a-f0-9]{64}$", "type": "string" },
+    "source": { "$ref": "urn:open-legal-workbench:matter-assistant-source-response:1" }
+  },
+  "required": ["source", "planSha256"],
+  "type": "object"
+}

@@ -1,0 +1,28 @@
+name: Capability proposal
+description: Propose a concrete capability or architectural improvement.
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Use fictional examples. Leave out client details, screenshots of real matters, credentials and logs.
+        Follow SECURITY.md for vulnerabilities.
+  - type: textarea
+    id: problem
+    attributes:
+      label: User or contributor problem
+      description: Describe a real workflow and its current limitation.
+    validations:
+      required: true
+  - type: textarea
+    id: behavior
+    attributes:
+      label: Proposed behavior and acceptance evidence
+      description: Explain how someone can verify the capability works, including failures.
+    validations:
+      required: true
+  - type: textarea
+    id: boundaries
+    attributes:
+      label: Affected boundaries and alternatives
+      description:
+        Consider data, permissions, documents, runtime, integrations and component rights.

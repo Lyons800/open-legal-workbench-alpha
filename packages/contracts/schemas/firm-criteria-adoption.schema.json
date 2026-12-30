@@ -1,0 +1,32 @@
+{
+  "$id": "urn:open-legal-workbench:firm-criteria-adoption:1",
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "additionalProperties": false,
+  "properties": {
+    "adoptedAt": { "format": "date-time", "type": "string" },
+    "adoptedBy": { "format": "uuid", "type": "string" },
+    "criteriaSetId": { "format": "uuid", "type": "string" },
+    "criteriaSha256": { "pattern": "^[a-f0-9]{64}$", "type": "string" },
+    "criteriaVersion": { "const": 1, "type": "number" },
+    "firmId": { "format": "uuid", "type": "string" },
+    "itemId": { "format": "uuid", "type": "string" },
+    "itemSha256": { "pattern": "^[a-f0-9]{64}$", "type": "string" },
+    "itemVersion": { "maximum": 30, "minimum": 1, "type": "integer" },
+    "matterId": { "format": "uuid", "type": "string" },
+    "schemaVersion": { "const": 1, "type": "number" }
+  },
+  "required": [
+    "schemaVersion",
+    "firmId",
+    "matterId",
+    "criteriaSetId",
+    "criteriaVersion",
+    "criteriaSha256",
+    "itemId",
+    "itemVersion",
+    "itemSha256",
+    "adoptedBy",
+    "adoptedAt"
+  ],
+  "type": "object"
+}

@@ -1,0 +1,89 @@
+{
+  "$id": "urn:open-legal-workbench:mixed-source-search-response:2",
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "additionalProperties": false,
+  "properties": {
+    "coverage": {
+      "additionalProperties": false,
+      "properties": {
+        "searchable": { "maximum": 64, "minimum": 0, "type": "integer" },
+        "total": { "maximum": 64, "minimum": 0, "type": "integer" },
+        "unavailable": { "maximum": 64, "minimum": 0, "type": "integer" }
+      },
+      "required": ["total", "searchable", "unavailable"],
+      "type": "object"
+    },
+    "items": {
+      "items": {
+        "additionalProperties": false,
+        "properties": {
+          "documentContentSha256": { "pattern": "^[a-f0-9]{64}$", "type": "string" },
+          "documentVersionId": { "format": "uuid", "type": "string" },
+          "endByte": { "maximum": 9007199254740991, "minimum": 1, "type": "integer" },
+          "extractionTextSha256": { "pattern": "^[a-f0-9]{64}$", "type": "string" },
+          "extractionVersionId": { "format": "uuid", "type": "string" },
+          "filename": { "minLength": 1, "type": "string" },
+          "location": {
+            "anyOf": [
+              {
+                "additionalProperties": false,
+                "properties": { "kind": { "const": "canonical-text", "type": "string" } },
+                "required": ["kind"],
+                "type": "object"
+              },
+              {
+                "additionalProperties": false,
+                "properties": {
+                  "kind": { "const": "pdf-page", "type": "string" },
+                  "page": { "maximum": 128, "minimum": 1, "type": "integer" },
+                  "pageMapSha256": { "pattern": "^[a-f0-9]{64}$", "type": "string" }
+                },
+                "required": ["kind", "page", "pageMapSha256"],
+                "type": "object"
+              }
+            ]
+          },
+          "quote": { "maxLength": 4096, "minLength": 1, "type": "string" },
+          "quoteSha256": { "pattern": "^[a-f0-9]{64}$", "type": "string" },
+          "startByte": { "maximum": 9007199254740991, "minimum": 0, "type": "integer" }
+        },
+        "required": [
+          "documentVersionId",
+          "documentContentSha256",
+          "extractionVersionId",
+          "extractionTextSha256",
+          "filename",
+          "startByte",
+          "endByte",
+          "quote",
+          "quoteSha256",
+          "location"
+        ],
+        "type": "object"
+      },
+      "maxItems": 20,
+      "type": "array"
+    },
+    "matterId": { "format": "uuid", "type": "string" },
+    "next": {
+      "anyOf": [{ "$ref": "urn:open-legal-workbench:source-search-cursor:1" }, { "type": "null" }]
+    },
+    "profile": { "const": "mixed-docx-txt-pdf-v1", "type": "string" },
+    "query": { "maxLength": 200, "minLength": 1, "type": "string" },
+    "schemaVersion": { "const": 2, "type": "number" },
+    "scope": { "const": "current-principal-authorized-committed-originals", "type": "string" },
+    "searchProfile": { "const": "pg-live-mixed-page-words-v1", "type": "string" }
+  },
+  "required": [
+    "schemaVersion",
+    "profile",
+    "matterId",
+    "query",
+    "searchProfile",
+    "scope",
+    "coverage",
+    "items",
+    "next"
+  ],
+  "type": "object"
+}

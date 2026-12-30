@@ -1,0 +1,17 @@
+{
+  "$id": "urn:open-legal-workbench:pdf-page-evidence-list:2",
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "additionalProperties": false,
+  "properties": {
+    "items": {
+      "items": { "$ref": "urn:open-legal-workbench:source-span:1" },
+      "maxItems": 20,
+      "type": "array"
+    },
+    "next": { "anyOf": [{ "format": "uuid", "type": "string" }, { "type": "null" }] },
+    "profile": { "const": "mixed-docx-txt-pdf-v1", "type": "string" },
+    "schemaVersion": { "const": 2, "type": "number" }
+  },
+  "required": ["schemaVersion", "profile", "items", "next"],
+  "type": "object"
+}

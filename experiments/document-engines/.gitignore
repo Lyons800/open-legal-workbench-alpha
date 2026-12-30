@@ -1,0 +1,4 @@
+.cache/
+results/docxodus/
+results/docxodus-without-persistent-anchors/
+results/libreoffice-noop/

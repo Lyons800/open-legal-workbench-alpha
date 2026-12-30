@@ -1,0 +1,20 @@
+{
+  "$id": "urn:open-legal-workbench:create-matter-retrieval-run-input:1",
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "additionalProperties": false,
+  "properties": {
+    "configurationSha256": { "pattern": "^[a-f0-9]{64}$", "type": "string" },
+    "operationId": { "format": "uuid", "type": "string" },
+    "planId": { "format": "uuid", "type": "string" },
+    "planSha256": { "pattern": "^[a-f0-9]{64}$", "type": "string" },
+    "profileId": {
+      "maxLength": 64,
+      "minLength": 1,
+      "pattern": "^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$",
+      "type": "string"
+    },
+    "runId": { "format": "uuid", "type": "string" }
+  },
+  "required": ["runId", "operationId", "planId", "planSha256", "profileId", "configurationSha256"],
+  "type": "object"
+}

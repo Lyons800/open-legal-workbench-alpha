@@ -1,0 +1,248 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-11-04T01:12:00Z",
+  "title": "Design system: Open Legal Workbench",
+  "extensions": {
+    "typographyMeta": {
+      "title": {
+        "displayName": "Page title",
+        "purpose": "Shared page headings; the compact matter header uses its own 14px desktop and 15px phone roles."
+      },
+      "source": {
+        "displayName": "Source text",
+        "purpose": "Exact extracted text and quotations, preserving whitespace and code points."
+      },
+      "matter-title": {
+        "displayName": "Matter title",
+        "purpose": "Compact matter context above the workspace."
+      },
+      "matter-title-phone": {
+        "displayName": "Phone matter title",
+        "purpose": "Two-line matter context on phones."
+      },
+      "compact-heading": {
+        "displayName": "Compact heading",
+        "purpose": "Existing context and empty-list headings."
+      },
+      "review-heading": {
+        "displayName": "Review heading",
+        "purpose": "Review findings and assessment sections retain contextual heading sizes."
+      },
+      "fidelity-heading": {
+        "displayName": "Fidelity heading",
+        "purpose": "Fidelity form and history headings."
+      },
+      "assessment-title": {
+        "displayName": "Assessment title",
+        "purpose": "Assessment create, run and result headings."
+      },
+      "dialog-title": {
+        "displayName": "Dialog title",
+        "purpose": "Create-matter dialog uses an 18px heading."
+      },
+      "document-empty-title": {
+        "displayName": "Document empty title",
+        "purpose": "Empty source reader headings."
+      },
+      "workspace-empty-title": {
+        "displayName": "Workspace empty title",
+        "purpose": "Initial workspace and first-run headings."
+      },
+      "sign-in-title": {
+        "displayName": "Sign-in title",
+        "purpose": "Authentication entry heading."
+      },
+      "source-wide": {
+        "displayName": "Wide source text",
+        "purpose": "Exact source text on wide desktop screens."
+      },
+      "source-phone": {
+        "displayName": "Phone source text",
+        "purpose": "Exact source text in the phone reader."
+      }
+    },
+    "shadows": [
+      {
+        "name": "overlay",
+        "value": "0 8px 28px #2022191a, 0 1px 4px #2022190d",
+        "purpose": "Shared menus, popovers and create-matter dialog; resting surfaces remain flat."
+      }
+    ],
+    "motion": [
+      {
+        "name": "control-color",
+        "value": "120ms cubic-bezier(0.23, 1, 0.32, 1)",
+        "purpose": "Shared button background and border changes."
+      },
+      {
+        "name": "pointer-press",
+        "value": "100ms cubic-bezier(0.23, 1, 0.32, 1)",
+        "purpose": "Scale 0.98 on active pointer controls only; excludes focus-visible. Reduced motion disables transforms, animations, transitions and smooth scrolling."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "source-push",
+        "value": "700px"
+      },
+      {
+        "name": "task-library-inspector",
+        "value": "1050px"
+      },
+      {
+        "name": "matter-drawer-and-table-stack",
+        "value": "1100px"
+      },
+      {
+        "name": "evidence-tabs",
+        "value": "1280px"
+      },
+      {
+        "name": "wide-workspace",
+        "value": "1600px"
+      }
+    ],
+    "colorMeta": {
+      "ground": {
+        "role": "neutral",
+        "displayName": "Neutral rail ground"
+      },
+      "paper": {
+        "role": "neutral",
+        "displayName": "Paper surround",
+        "purpose": "Reader surround, selected source and contextual passage region; the source sheet is white."
+      },
+      "primary": {
+        "role": "primary",
+        "displayName": "Near-black action"
+      },
+      "focus": {
+        "role": "neutral",
+        "displayName": "Green-grey keyboard focus"
+      },
+      "danger-hover": {
+        "displayName": "Destructive hover wash",
+        "purpose": "Existing danger-button hover state only."
+      }
+    },
+    "sourceWorkspace": {
+      "documentFirst": true,
+      "sourceListDesktopPx": 240,
+      "evidenceDesktopPx": 300,
+      "evidenceWidePx": 320,
+      "evidenceDefault": "closed unless an initial or recovered passage is present",
+      "extractionNotes": "Shared compact disclosure in Files and Assistant; material summary persists; exact codes remain inspectable",
+      "assistant": "Centered unified composer, Documents and Processor popovers, optional right History panel, and independent request/result reading."
+    }
+  },
+  "components": [
+    {
+      "name": "Primary button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Native type=button; retains disabled and visible keyboard-focus states.",
+      "html": "<button class=\"ds-button-primary\" type=\"button\">Create matter</button>",
+      "css": ".ds-button-primary{min-height:32px;padding:0 12px;border:1px solid transparent;border-radius:var(--radius,7px);font-family:'Public Sans Variable','Public Sans',sans-serif;font-size:13px;font-weight:500;line-height:1.3;cursor:pointer;transition:background-color 120ms cubic-bezier(0.23,1,0.32,1),border-color 120ms cubic-bezier(0.23,1,0.32,1),transform 100ms cubic-bezier(0.23,1,0.32,1);background:var(--primary,#242522);color:var(--surface,#ffffff);border-color:var(--primary,#242522);}.ds-button-primary:hover:not(:disabled){background:var(--primary-hover,#3d3e38);border-color:var(--primary-hover,#3d3e38);}.ds-button-primary:focus-visible{outline:2px solid var(--focus,#526b64);outline-offset:3px;}.ds-button-primary:active:not(:disabled):not(:focus-visible){transform:scale(.98);}.ds-button-primary:disabled{opacity:.48;cursor:default;}@media(max-width:700px){.ds-button-primary{min-height:44px;font-size:12px;}}@media(prefers-reduced-motion:reduce){.ds-button-primary{transition:none;}.ds-button-primary:active:not(:disabled):not(:focus-visible){transform:none;}}"
+    },
+    {
+      "name": "Secondary button",
+      "kind": "button",
+      "refersTo": "button-secondary",
+      "description": "Native type=button; retains disabled and visible keyboard-focus states.",
+      "html": "<button class=\"ds-button-secondary\" type=\"button\">Back to matters</button>",
+      "css": ".ds-button-secondary{min-height:32px;padding:0 12px;border:1px solid transparent;border-radius:var(--radius,7px);font-family:'Public Sans Variable','Public Sans',sans-serif;font-size:13px;font-weight:500;line-height:1.3;cursor:pointer;transition:background-color 120ms cubic-bezier(0.23,1,0.32,1),border-color 120ms cubic-bezier(0.23,1,0.32,1),transform 100ms cubic-bezier(0.23,1,0.32,1);background:transparent;color:var(--text,#292a27);border-color:var(--control,#92928c);}.ds-button-secondary:hover:not(:disabled){background:var(--ground,#f6f6f4);border-color:var(--muted,#676963);}.ds-button-secondary:focus-visible{outline:2px solid var(--focus,#526b64);outline-offset:3px;}.ds-button-secondary:active:not(:disabled):not(:focus-visible){transform:scale(.98);}.ds-button-secondary:disabled{opacity:.48;cursor:default;}@media(max-width:700px){.ds-button-secondary{min-height:44px;font-size:12px;}}@media(prefers-reduced-motion:reduce){.ds-button-secondary{transition:none;}.ds-button-secondary:active:not(:disabled):not(:focus-visible){transform:none;}}"
+    },
+    {
+      "name": "Ghost button",
+      "kind": "button",
+      "refersTo": "button-ghost",
+      "description": "Native type=button; retains disabled and visible keyboard-focus states.",
+      "html": "<button class=\"ds-button-ghost\" type=\"button\">Cancel</button>",
+      "css": ".ds-button-ghost{min-height:32px;padding:0 5px;border:1px solid transparent;border-radius:var(--radius,7px);font-family:'Public Sans Variable','Public Sans',sans-serif;font-size:13px;font-weight:500;line-height:1.3;cursor:pointer;transition:background-color 120ms cubic-bezier(0.23,1,0.32,1),border-color 120ms cubic-bezier(0.23,1,0.32,1),transform 100ms cubic-bezier(0.23,1,0.32,1);background:transparent;color:var(--muted,#676963);}.ds-button-ghost:hover:not(:disabled){background:var(--hover,#f0f0ed);color:var(--text,#292a27);}.ds-button-ghost:focus-visible{outline:2px solid var(--focus,#526b64);outline-offset:3px;}.ds-button-ghost:active:not(:disabled):not(:focus-visible){transform:scale(.98);}.ds-button-ghost:disabled{opacity:.48;cursor:default;}@media(max-width:700px){.ds-button-ghost{min-height:44px;font-size:12px;}}@media(prefers-reduced-motion:reduce){.ds-button-ghost{transition:none;}.ds-button-ghost:active:not(:disabled):not(:focus-visible){transform:none;}}"
+    },
+    {
+      "name": "Danger button",
+      "kind": "button",
+      "refersTo": "button-danger",
+      "description": "Explicit destructive or cancellation action; workflow confirmation and permission guards remain owned by the caller.",
+      "html": "<button class=\"ds-button-danger\" type=\"button\">Cancel request</button>",
+      "css": ".ds-button-danger{min-height:32px;padding:0 12px;border:1px solid transparent;border-radius:var(--radius,7px);font-family:'Public Sans Variable','Public Sans',sans-serif;font-size:13px;font-weight:500;line-height:1.3;cursor:pointer;transition:background-color 120ms cubic-bezier(0.23,1,0.32,1),border-color 120ms cubic-bezier(0.23,1,0.32,1),transform 100ms cubic-bezier(0.23,1,0.32,1);background:var(--surface,#ffffff);color:var(--negative,#a13d40);border-color:var(--control,#92928c);}.ds-button-danger:hover:not(:disabled){background:#fbf0f0;border-color:var(--negative,#a13d40);}.ds-button-danger:focus-visible{outline:2px solid var(--focus,#526b64);outline-offset:3px;}.ds-button-danger:active:not(:disabled):not(:focus-visible){transform:scale(.98);}.ds-button-danger:disabled{opacity:.48;cursor:default;}@media(max-width:700px){.ds-button-danger{min-height:44px;font-size:12px;}}@media(prefers-reduced-motion:reduce){.ds-button-danger{transition:none;}.ds-button-danger:active:not(:disabled):not(:focus-visible){transform:none;}}"
+    },
+    {
+      "name": "Local search field",
+      "kind": "input",
+      "refersTo": "search-field",
+      "description": "Labelled local filter with one outer keyboard-focus ring.",
+      "html": "<label class=\"ds-search\"><span class=\"ds-search-label\">Filter matters</span><input type=\"text\" placeholder=\"Filter matters\" /></label>",
+      "css": ".ds-search{display:flex;align-items:center;min-height:32px;padding:0 10px;border:1px solid var(--control,#92928c);border-radius:var(--radius,7px);background:var(--surface,#ffffff);}.ds-search-label{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0;}.ds-search>input{width:100%;min-width:0;min-height:32px;padding:0;border:0;border-radius:0;background:transparent;color:var(--text,#292a27);font-family:'Public Sans Variable','Public Sans',sans-serif;font-size:13px;}.ds-search>input::placeholder{color:var(--muted,#676963);opacity:1;}.ds-search:focus-within{border-color:var(--focus,#526b64);}.ds-search:has(input:focus-visible){outline:2px solid var(--focus,#526b64);outline-offset:3px;}.ds-search>input:focus-visible{outline:none;}@media(max-width:700px){.ds-search,.ds-search>input{min-height:44px;}.ds-search>input{font-size:16px;}}"
+    },
+    {
+      "name": "Current matter section",
+      "kind": "nav",
+      "refersTo": "navigation-current",
+      "description": "Implemented current-matter section link; selection remains neutral on hover.",
+      "html": "<nav class=\"ds-nav\" aria-label=\"Matter sections preview\"><a class=\"ds-nav-link ds-nav-current\" href=\"#overview-preview\" aria-current=\"page\">Overview</a></nav>",
+      "css": ".ds-nav-link{display:flex;align-items:center;gap:9px;min-height:32px;padding:6px 10px 6px 12px;border-radius:var(--radius,7px);color:var(--muted,#676963);font-family:'Public Sans Variable','Public Sans',sans-serif;font-size:13px;line-height:1.35;text-decoration:none;}.ds-nav-link:hover{color:var(--text,#292a27);background:var(--raised,#eeeeeb);}.ds-nav-link.ds-nav-current{background:var(--selection,#eaeae6);color:var(--text,#292a27);font-weight:550;}.ds-nav-link:focus-visible{outline:2px solid var(--focus,#526b64);outline-offset:3px;}@media(max-width:700px){.ds-nav-link{min-height:44px;}}"
+    },
+    {
+      "name": "Exact source reading sheet",
+      "kind": "custom",
+      "refersTo": "source-passage",
+      "description": "White source sheet on the paper-toned scroll surface. The exact source text preserves whitespace; demonstration text makes no legal-quality claim.",
+      "html": "<div class=\"ds-paper-surround\"><article class=\"ds-source-sheet\"><pre class=\"ds-source-text\" tabindex=\"0\" aria-label=\"Source reading preview\">The parties shall retain the original signed agreement.</pre></article></div>",
+      "css": ".ds-paper-surround{padding:28px;background:var(--paper,#fafaf9);}.ds-source-sheet{margin:0 auto;padding:36px 40px 28px;max-width:880px;border-radius:var(--radius,7px);background:var(--surface,#ffffff);}.ds-source-text{margin:0 auto;max-width:72ch;min-height:180px;color:var(--text,#292a27);font-family:var(--font-source,'Source Serif 4',Georgia,serif);font-size:15px;font-weight:400;line-height:1.85;white-space:pre-wrap;overflow-wrap:anywhere;tab-size:4;}.ds-source-text:focus-visible{outline:2px solid var(--focus,#526b64);outline-offset:8px;}.ds-source-text::selection{background:var(--selection,#eaeae6);color:var(--selection-ink,#292a27);}@media(min-width:1600px){.ds-source-sheet{padding:40px 52px 28px;}.ds-source-text{font-size:16px;}}@media(max-width:1280px) and (min-width:701px){.ds-paper-surround{padding:24px;}.ds-source-sheet{padding:28px 34px;}}@media(max-width:700px){.ds-paper-surround{padding:14px 12px 20px;}.ds-source-sheet{padding:22px 20px;}.ds-source-text{font-size:16px;line-height:1.9;}}"
+    },
+    {
+      "name": "Source count marker",
+      "kind": "chip",
+      "refersTo": "count-marker",
+      "description": "Read-only count beside the Source files heading; it does not advertise a filter or command.",
+      "html": "<span class=\"ds-count\" aria-label=\"2 sources\">2</span>",
+      "css": ".ds-count{display:inline-flex;justify-content:center;align-items:center;min-width:20px;height:20px;padding:0 5px;border-radius:4px;background:var(--raised,#eeeeeb);color:var(--muted,#676963);font-family:'Public Sans Variable','Public Sans',sans-serif;font-size:11px;}"
+    },
+    {
+      "name": "Inset working frame",
+      "kind": "card",
+      "refersTo": "working-frame",
+      "description": "The shared white work area within the neutral shell. The phone frame is flush; resting surfaces have no decorative shadow.",
+      "html": "<div class=\"ds-frame-surround\"><section class=\"ds-working-frame\" aria-label=\"Working frame preview\"><p class=\"ds-frame-content\">Open Legal Workbench</p></section></div>",
+      "css": ".ds-frame-surround{display:flex;background:var(--ground,#f6f6f4);}.ds-working-frame{flex:1;min-width:0;margin:var(--workspace-inset,8px) var(--workspace-inset,8px) var(--workspace-inset,8px) 0;border:1px solid var(--border,#e5e5e1);border-radius:var(--radius-workspace,12px);overflow:hidden;background:var(--surface,#ffffff);color:var(--text,#292a27);}.ds-frame-content{margin:0;padding:24px;font-family:'Public Sans Variable','Public Sans',sans-serif;font-size:14px;line-height:1.5;}@media(max-width:1100px){.ds-working-frame{margin-left:var(--workspace-inset,8px);}}@media(max-width:700px){.ds-working-frame{margin:0;border:0;border-radius:0;}}"
+    }
+  ],
+  "narrative": {
+    "northStar": "The source is the working surface.",
+    "overview": "A slim neutral rail and compact matter context lead into one inset white working frame. Near-neutral\nsurfaces, fine seams and restrained actions connect matters, tasks, criteria and review tables. The\nsource reader gives exact text a generous white sheet beside its evidence.\n\nThis is the implemented Ace-informed direction selected by the user through the Lightbound and\nLangdock portfolio workspaces. Those references establish a visual direction, not an approved pixel\ncomp or evidence of live competitor behavior. Existing product workflows and legal authority remain\nthose of Open Legal Workbench. Public Sans supplies the interface; locally shipped Source Serif 4 is\nreserved for source text and quotations. Both retain their OFL licenses.",
+    "keyCharacteristics": [
+      "Slim neutral navigation and compact matter context around an inset white frame.",
+      "Compact ledgers and consistent action placement.",
+      "Generous exact-source reading beside inspectable evidence.",
+      "Native controls, visible keyboard focus and explicit recovery states."
+    ],
+    "rules": [
+      {
+        "name": "The State Rule",
+        "body": "Color accompanies a named state or selection; it never establishes legal correctness, approval or authorization.",
+        "section": "colors"
+      },
+      {
+        "name": "The Exact Text Rule",
+        "body": "Preserve whitespace and code points. Typographic substitutions must never change an extraction or quotation.",
+        "section": "typography"
+      }
+    ],
+    "dos": [
+      "Do compose around real matters, sources, passages and persisted work.",
+      "Do keep source identity, exact versions and current authorization visible in behavior.",
+      "Do keep empty, loading, processing, error and unknown states beside the affected work.",
+      "Do preserve exact source text and label extraction limitations plainly.",
+      "Do distinguish a suggestion, a deliberately saved human answer and a human review decision.",
+      "Do keep fonts and interface assets locally deployable."
+    ],
+    "donts": [
+      "Don't invent metrics, integrations, provider activity or enabled capabilities.",
+      "Don't use visual polish to imply legal correctness, Word acceptance or artifact approval.",
+      "Don't discard a dirty draft or rerun an uncertain operation to make the interface look settled.",
+      "Don't add decorative motion or hide keyboard focus."
+    ]
+  }
+}

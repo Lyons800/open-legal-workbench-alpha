@@ -1,0 +1,30 @@
+{
+  "$id": "urn:open-legal-workbench:prepare-candidate-input:1",
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "additionalProperties": false,
+  "properties": {
+    "documentContentSha256": { "pattern": "^[a-f0-9]{64}$", "type": "string" },
+    "documentVersionId": { "format": "uuid", "type": "string" },
+    "expectedReviewRevision": { "maximum": 9007199254740991, "minimum": 0, "type": "integer" },
+    "extractionTextSha256": { "pattern": "^[a-f0-9]{64}$", "type": "string" },
+    "extractionVersionId": { "format": "uuid", "type": "string" },
+    "inputSetSha256": { "pattern": "^[a-f0-9]{64}$", "type": "string" },
+    "operationId": { "format": "uuid", "type": "string" },
+    "proposalContentVersion": { "maximum": 500, "minimum": 1, "type": "integer" },
+    "proposalId": { "format": "uuid", "type": "string" },
+    "replacementSha256": { "pattern": "^[a-f0-9]{64}$", "type": "string" }
+  },
+  "required": [
+    "operationId",
+    "proposalId",
+    "proposalContentVersion",
+    "expectedReviewRevision",
+    "inputSetSha256",
+    "documentVersionId",
+    "documentContentSha256",
+    "extractionVersionId",
+    "extractionTextSha256",
+    "replacementSha256"
+  ],
+  "type": "object"
+}

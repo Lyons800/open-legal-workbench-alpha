@@ -1,0 +1,32 @@
+{
+  "$id": "urn:open-legal-workbench:table-assistance-save-mutation:1",
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "additionalProperties": false,
+  "properties": {
+    "provenance": { "$ref": "urn:open-legal-workbench:table-assistance-save:1" },
+    "receipt": {
+      "additionalProperties": false,
+      "properties": {
+        "appliedRevision": { "maximum": 100, "minimum": 1, "type": "integer" },
+        "criterionId": { "format": "uuid", "type": "string" },
+        "kind": { "const": "cell", "type": "string" },
+        "operationId": { "format": "uuid", "type": "string" },
+        "resourceId": { "format": "uuid", "type": "string" },
+        "rowDocumentVersionId": { "format": "uuid", "type": "string" }
+      },
+      "required": [
+        "kind",
+        "operationId",
+        "resourceId",
+        "rowDocumentVersionId",
+        "criterionId",
+        "appliedRevision"
+      ],
+      "type": "object"
+    },
+    "replay": { "type": "boolean" },
+    "table": { "$ref": "urn:open-legal-workbench:review-table-detail:1" }
+  },
+  "required": ["table", "receipt", "provenance", "replay"],
+  "type": "object"
+}

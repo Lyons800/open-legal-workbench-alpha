@@ -1,0 +1,39 @@
+{
+  "$id": "urn:open-legal-workbench:create-published-review-table-input:1",
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "additionalProperties": false,
+  "properties": {
+    "adoptionOperationId": { "format": "uuid", "type": "string" },
+    "criteriaSetId": { "format": "uuid", "type": "string" },
+    "inputDocuments": {
+      "items": { "$ref": "urn:open-legal-workbench:review-input-document:1" },
+      "maxItems": 8,
+      "minItems": 1,
+      "type": "array",
+      "uniqueItems": true
+    },
+    "itemId": { "format": "uuid", "type": "string" },
+    "itemSha256": { "pattern": "^[a-f0-9]{64}$", "type": "string" },
+    "itemVersion": { "maximum": 30, "minimum": 1, "type": "integer" },
+    "operationId": { "format": "uuid", "type": "string" },
+    "tableId": { "format": "uuid", "type": "string" },
+    "title": {
+      "maxLength": 200,
+      "minLength": 1,
+      "pattern": "^(?=[\\s\\S]*\\S)[^\\u0000\\uD800-\\uDFFF]*$",
+      "type": "string"
+    }
+  },
+  "required": [
+    "operationId",
+    "adoptionOperationId",
+    "tableId",
+    "criteriaSetId",
+    "title",
+    "itemId",
+    "itemVersion",
+    "itemSha256",
+    "inputDocuments"
+  ],
+  "type": "object"
+}

@@ -1,0 +1,146 @@
+name: PDF parser candidate proof
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pdf-parser-proof-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  native:
+    if: github.event.repository.private
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1
+        with:
+          node-version-file: .node-version
+      - name: Existing scoped native namespace prerequisites
+        run: |
+          sudo apt-get update
+          sudo apt-get install --yes bubblewrap apparmor-profiles
+          if [ -f /sys/module/apparmor/parameters/enabled ] && [ "$(cat /sys/module/apparmor/parameters/enabled)" = Y ]; then
+            sudo install -m 0644 /usr/share/apparmor/extra-profiles/bwrap-userns-restrict /etc/apparmor.d/bwrap-userns-restrict
+            sudo apparmor_parser -r /etc/apparmor.d/bwrap-userns-restrict
+          fi
+      - name: Obtain exact public wheel; no resolver, pip or lifecycle scripts
+        run: |
+          mkdir -p .artifacts/pdf-parser-adoption
+          python3 -I -B - <<'PYTHON'
+          import hashlib,json,pathlib,urllib.request
+          lock=json.loads(pathlib.Path('experiments/pdf-parser-adoption/candidate-lock.json').read_bytes())['wheel']
+          with urllib.request.urlopen(lock['url'],timeout=30) as response:
+              data=response.read(1024*1024)
+          if hashlib.sha256(data).hexdigest()!=lock['sha256']:
+              raise ValueError('Wheel identity refused')
+          pathlib.Path('.artifacts/pdf-parser-adoption',lock['filename']).write_bytes(data)
+          PYTHON
+      - name: Reviewable source checks and offline proof assembly
+        run: |
+          python3 -I -B experiments/pdf-parser-adoption/test-proof.py
+          python3 -I -B experiments/pdf-parser-adoption/prepare.py --wheel .artifacts/pdf-parser-adoption/pypdf-7.4.2-py3-none-any.whl --output .artifacts/pdf-parser-adoption/bundle
+      - name: Actual native isolated artifact consumption
+        run: |
+          python3 -I -B .artifacts/pdf-parser-adoption/bundle/run.py --profile native --bundle .artifacts/pdf-parser-adoption/bundle --report .artifacts/pdf-parser-adoption/native-report.json
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        if: always()
+        with:
+          name: pdf-native-proof
+          path: |
+            .artifacts/pdf-parser-adoption/bundle/
+            .artifacts/pdf-parser-adoption/native-report.json
+          retention-days: 1
+          if-no-files-found: error
+
+  image:
+    needs: native
+    if: github.event.repository.private
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
+        with:
+          name: pdf-native-proof
+          path: .artifacts/pdf-parser-adoption
+      - name: Build from fixed context and verified candidate artifact
+        run: |
+          mkdir -p .artifacts/pdf-parser-adoption/context
+          cp experiments/pdf-parser-adoption/Dockerfile experiments/pdf-parser-adoption/build-bootstrap.py experiments/pdf-parser-adoption/image-inventory.py .artifacts/pdf-parser-adoption/context/
+          docker buildx build --platform linux/amd64 --load --build-context "bundle=$GITHUB_WORKSPACE/.artifacts/pdf-parser-adoption/bundle" --iidfile .artifacts/pdf-parser-adoption/image-id --file .artifacts/pdf-parser-adoption/context/Dockerfile .artifacts/pdf-parser-adoption/context
+          docker image save --output .artifacts/pdf-parser-adoption/image.tar "$(cat .artifacts/pdf-parser-adoption/image-id)"
+          sha256sum .artifacts/pdf-parser-adoption/image.tar > .artifacts/pdf-parser-adoption/image.tar.sha256
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: pdf-proof-image
+          path: |
+            .artifacts/pdf-parser-adoption/image.tar
+            .artifacts/pdf-parser-adoption/image.tar.sha256
+            .artifacts/pdf-parser-adoption/image-id
+            .artifacts/pdf-parser-adoption/native-report.json
+          compression-level: 0
+          retention-days: 1
+          if-no-files-found: error
+
+  container:
+    needs: image
+    if: github.event.repository.private
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
+        with:
+          name: pdf-proof-image
+          path: .artifacts/pdf-parser-adoption
+      - name: Exact transferred image and existing scoped outer security
+        run: |
+          sha256sum --check .artifacts/pdf-parser-adoption/image.tar.sha256
+          docker image load --input .artifacts/pdf-parser-adoption/image.tar
+          test "$(cat /sys/module/apparmor/parameters/enabled)" = Y
+          sudo apparmor_parser --replace --skip-cache ops/self-host/container/security/apparmor.profile
+          sudo grep -F 'legal-workbench-container-v1 (enforce)' /sys/kernel/security/apparmor/profiles
+          docker run --rm --init --network none --ipc private --cgroupns private --user 10001:10001 --read-only --cap-drop ALL --security-opt no-new-privileges:true --security-opt "seccomp=$GITHUB_WORKSPACE/ops/self-host/container/security/seccomp.json" --security-opt apparmor=legal-workbench-container-v1 --pids-limit 128 --memory 512m --memory-swap 512m --cpus 1 --tmpfs /tmp:rw,noexec,nosuid,nodev,size=16777216,mode=1777 "$(cat .artifacts/pdf-parser-adoption/image-id)" --profile container --bundle /proof --report - > .artifacts/pdf-parser-adoption/container-report.json
+      - name: Compare exact canonical bytes/pages across native and actual proc-less container
+        run: |
+          python3 -I -B - <<'PYTHON'
+          import json,pathlib
+          root=pathlib.Path('.artifacts/pdf-parser-adoption')
+          native=json.loads((root/'native-report.json').read_bytes())
+          container=json.loads((root/'container-report.json').read_bytes())
+          if native['failures'] or container['failures']:
+              raise ValueError('Candidate proof failed')
+          fields=('status','extractorId','extractorVersion','profileId','inputSha256','textSha256','textBytes','pages','resolvedPageSpans','warnings','declaredBeforeVerification','verificationCalls')
+          values=lambda report:{r['case']:{k:r.get('value',{}).get(k) for k in fields} for r in report['results'] if 'case' in r}
+          if len(values(native))!=28 or len(values(container))!=28:
+              raise ValueError('Incomplete frozen corpus')
+          controls=lambda report:{r['controlCase']:{k:r.get('value',{}).get(k) for k in ('status','classification','declaredBeforeVerification','verificationCalls','profileId')} for r in report['results'] if 'controlCase' in r}
+          if len(controls(native))!=4 or controls(native)!=controls(container):
+              raise ValueError('Encryption constructor policy divergence')
+          if values(native)!=values(container):
+              raise ValueError('Native/container canonical divergence')
+          print(json.dumps({'status':'equal','ownedCases':len(values(native)),'scope':'canonical identity and confinement only; remaining gates stay explicit'}))
+          PYTHON
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        if: always()
+        with:
+          name: pdf-container-proof-reports
+          path: |
+            .artifacts/pdf-parser-adoption/native-report.json
+            .artifacts/pdf-parser-adoption/container-report.json
+          retention-days: 1
+          if-no-files-found: error

@@ -1,0 +1,58 @@
+{
+  "$id": "urn:open-legal-workbench:table-assistance-batch-summary:1",
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "additionalProperties": false,
+  "properties": {
+    "cancelledAt": { "anyOf": [{ "format": "date-time", "type": "string" }, { "type": "null" }] },
+    "configurationSha256": { "pattern": "^[a-f0-9]{64}$", "type": "string" },
+    "counts": {
+      "additionalProperties": false,
+      "properties": {
+        "cancelled": { "maximum": 8, "minimum": 0, "type": "integer" },
+        "completed": { "maximum": 8, "minimum": 0, "type": "integer" },
+        "failed": { "maximum": 8, "minimum": 0, "type": "integer" },
+        "queued": { "maximum": 8, "minimum": 0, "type": "integer" },
+        "running": { "maximum": 8, "minimum": 0, "type": "integer" },
+        "unknown": { "maximum": 8, "minimum": 0, "type": "integer" }
+      },
+      "required": ["queued", "running", "completed", "failed", "cancelled", "unknown"],
+      "type": "object"
+    },
+    "createdAt": { "format": "date-time", "type": "string" },
+    "id": { "format": "uuid", "type": "string" },
+    "manifestSha256": { "pattern": "^[a-f0-9]{64}$", "type": "string" },
+    "matterId": { "format": "uuid", "type": "string" },
+    "profileId": {
+      "maxLength": 64,
+      "minLength": 1,
+      "pattern": "^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$",
+      "type": "string"
+    },
+    "requestedBy": { "format": "uuid", "type": "string" },
+    "schemaVersion": { "const": 1, "type": "number" },
+    "selectedCount": { "maximum": 8, "minimum": 1, "type": "integer" },
+    "status": {
+      "anyOf": [
+        { "const": "running", "type": "string" },
+        { "const": "finished", "type": "string" }
+      ]
+    },
+    "tableId": { "format": "uuid", "type": "string" }
+  },
+  "required": [
+    "schemaVersion",
+    "id",
+    "matterId",
+    "tableId",
+    "requestedBy",
+    "profileId",
+    "configurationSha256",
+    "manifestSha256",
+    "createdAt",
+    "cancelledAt",
+    "selectedCount",
+    "status",
+    "counts"
+  ],
+  "type": "object"
+}

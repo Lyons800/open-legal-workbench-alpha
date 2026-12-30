@@ -1,0 +1,55 @@
+{
+  "schemaVersion": 1,
+  "status": "candidate-not-adopted",
+  "wheel": {
+    "name": "pypdf",
+    "version": "7.4.2",
+    "filename": "pypdf-7.4.2-py3-none-any.whl",
+    "url": "https://files.pythonhosted.org/packages/22/9e/d1dfa9f3fe72390050fff365c34137aab93f9d46771046fdd33ba0281ada/pypdf-7.4.2-py3-none-any.whl",
+    "sha256": "50c057d2928b337757944aff50d9da4f72666381f9f94f3684f490f1380bd3f7",
+    "uploaded": "2026-12-19T09:25:08.781512Z",
+    "license_expression": "BSD-3-Clause",
+    "requires_dist": [
+      "typing_extensions>=4.0; python_version < \"3.11\"",
+      "brotli>=1.2.0; extra == \"brotli\"",
+      "cryptography>=43; extra == \"crypto\"",
+      "pycryptodome; extra == \"cryptodome\"",
+      "flit; extra == \"dev\"",
+      "pip-tools; extra == \"dev\"",
+      "pre-commit; extra == \"dev\"",
+      "pytest-cov; extra == \"dev\"",
+      "pytest-socket; extra == \"dev\"",
+      "pytest-timeout; extra == \"dev\"",
+      "pytest-xdist; extra == \"dev\"",
+      "wheel; extra == \"dev\"",
+      "myst-parser; extra == \"docs\"",
+      "sphinx; extra == \"docs\"",
+      "sphinx-rtd-theme; extra == \"docs\"",
+      "fonttools; extra == \"fonts\"",
+      "arabic-reshaper; extra == \"full\"",
+      "brotli>=1.2.0; extra == \"full\"",
+      "cryptography>=43; extra == \"full\"",
+      "fonttools; extra == \"full\"",
+      "pillow>=8.0.0; extra == \"full\"",
+      "python-bidi; extra == \"full\"",
+      "pillow>=8.0.0; extra == \"image\"",
+      "arabic-reshaper; extra == \"rtl-text\"",
+      "python-bidi; extra == \"rtl-text\""
+    ],
+    "licenses": [
+      {
+        "path": "pypdf-7.4.2.dist-info/licenses/LICENSE",
+        "sha256": "a97ac230e5f33ef10a5367a850eb01f91f1a0b064e34742c7794d2294557f524",
+        "bytes": 1605
+      }
+    ],
+    "metadata_url": "https://pypi.org/pypi/pypdf/7.4.2/json"
+  },
+  "noticePolicy": "Retain all original source headers and complete package/embedded data/code notices; BSD metadata alone is incomplete.",
+  "noticeInventory": {
+    "copiedBlocks": 41,
+    "sha256": "6cfe96cafa607bb35f11c878586154f5172e3126a6795a24b2b6436acf75ba55",
+    "auditArtifact": "notices/PYPDF_COMPLETE_EMBEDDED_NOTICES.txt"
+  },
+  "optionalExtras": []
+}

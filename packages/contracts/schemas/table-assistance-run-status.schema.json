@@ -1,0 +1,66 @@
+{
+  "$id": "urn:open-legal-workbench:table-assistance-run-status:1",
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "additionalProperties": false,
+  "properties": {
+    "attempt": { "maximum": 9007199254740991, "minimum": 0, "type": "integer" },
+    "createdAt": { "format": "date-time", "type": "string" },
+    "criterionId": { "format": "uuid", "type": "string" },
+    "errorCode": {
+      "anyOf": [
+        { "const": "PROCESSING_DENIED", "type": "string" },
+        { "const": "PROCESSOR_UNAVAILABLE", "type": "string" },
+        { "const": "BUDGET_UNAVAILABLE", "type": "string" },
+        { "const": "DISPATCH_OUTCOME_UNKNOWN", "type": "string" },
+        { "const": "RESPONSE_INVALID", "type": "string" },
+        { "const": "RESPONSE_LIMIT", "type": "string" },
+        { "const": "ATTEMPTS_EXHAUSTED", "type": "string" },
+        { "const": "ACCESS_REVOKED", "type": "string" },
+        { "const": "INTERNAL_ERROR", "type": "string" },
+        { "const": "PROVIDER_REFUSAL", "type": "string" },
+        { "const": "RESPONSE_INCOMPLETE", "type": "string" },
+        { "const": "PROVIDER_ERROR", "type": "string" },
+        { "const": "INVALID_RESULT", "type": "string" },
+        { "const": "INVALID_EVIDENCE", "type": "string" },
+        { "const": "VALIDATION_FAILED", "type": "string" },
+        { "const": "CELL_CHANGED", "type": "string" }
+      ]
+    },
+    "id": { "format": "uuid", "type": "string" },
+    "matterId": { "format": "uuid", "type": "string" },
+    "phase": {
+      "anyOf": [
+        { "const": "not-dispatched", "type": "string" },
+        { "const": "dispatching", "type": "string" },
+        { "const": "response-recorded", "type": "string" },
+        { "const": "validated", "type": "string" },
+        { "const": "unknown", "type": "string" }
+      ]
+    },
+    "rowDocumentVersionId": { "format": "uuid", "type": "string" },
+    "status": {
+      "anyOf": [
+        { "const": "queued", "type": "string" },
+        { "const": "running", "type": "string" },
+        { "const": "completed", "type": "string" },
+        { "const": "failed", "type": "string" },
+        { "const": "cancelled", "type": "string" }
+      ]
+    },
+    "tableId": { "format": "uuid", "type": "string" },
+    "updatedAt": { "format": "date-time", "type": "string" }
+  },
+  "required": [
+    "id",
+    "matterId",
+    "tableId",
+    "rowDocumentVersionId",
+    "criterionId",
+    "status",
+    "phase",
+    "attempt",
+    "createdAt",
+    "updatedAt"
+  ],
+  "type": "object"
+}

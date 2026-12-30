@@ -1,0 +1,14 @@
+{
+  "$id": "urn:open-legal-workbench:pdf-page-evidence-input:2",
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "additionalProperties": false,
+  "properties": {
+    "endByte": { "maximum": 9007199254740991, "minimum": 1, "type": "integer" },
+    "operationId": { "format": "uuid", "type": "string" },
+    "profile": { "const": "mixed-docx-txt-pdf-v1", "type": "string" },
+    "schemaVersion": { "const": 2, "type": "number" },
+    "startByte": { "maximum": 9007199254740991, "minimum": 0, "type": "integer" }
+  },
+  "required": ["schemaVersion", "profile", "operationId", "startByte", "endByte"],
+  "type": "object"
+}

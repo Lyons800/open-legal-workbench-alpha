@@ -1,0 +1,56 @@
+{
+  "$id": "urn:open-legal-workbench:candidate-comparison:1",
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "additionalProperties": false,
+  "properties": {
+    "approval": { "const": "unapproved", "type": "string" },
+    "binding": { "$ref": "urn:open-legal-workbench:candidate-comparison-binding:1" },
+    "expectedTextSha256": { "pattern": "^[a-f0-9]{64}$", "type": "string" },
+    "extractor": {
+      "additionalProperties": false,
+      "properties": {
+        "configurationSha256": { "pattern": "^[a-f0-9]{64}$", "type": "string" },
+        "id": { "const": "open-legal-workbench-stdlib-text", "type": "string" },
+        "sourceSha256": { "pattern": "^[a-f0-9]{64}$", "type": "string" },
+        "version": { "const": "1.0.0", "type": "string" }
+      },
+      "required": ["id", "version", "configurationSha256", "sourceSha256"],
+      "type": "object"
+    },
+    "observedText": { "maxLength": 2097152, "type": "string" },
+    "observedTextSha256": { "pattern": "^[a-f0-9]{64}$", "type": "string" },
+    "observedWarnings": {
+      "items": { "pattern": "^[A-Z_]{1,128}$", "type": "string" },
+      "maxItems": 32,
+      "type": "array"
+    },
+    "originalPassage": { "maxLength": 2097152, "minLength": 1, "type": "string" },
+    "originalText": { "maxLength": 2097152, "type": "string" },
+    "originalWarnings": {
+      "items": { "pattern": "^[A-Z_]{1,128}$", "type": "string" },
+      "maxItems": 32,
+      "type": "array"
+    },
+    "replacementText": { "maxLength": 16384, "minLength": 1, "type": "string" },
+    "schemaVersion": { "const": 1, "type": "number" },
+    "scope": { "const": "normalized-text-only", "type": "string" },
+    "textMatches": { "type": "boolean" }
+  },
+  "required": [
+    "schemaVersion",
+    "binding",
+    "scope",
+    "approval",
+    "originalText",
+    "originalPassage",
+    "replacementText",
+    "observedText",
+    "expectedTextSha256",
+    "observedTextSha256",
+    "textMatches",
+    "originalWarnings",
+    "observedWarnings",
+    "extractor"
+  ],
+  "type": "object"
+}

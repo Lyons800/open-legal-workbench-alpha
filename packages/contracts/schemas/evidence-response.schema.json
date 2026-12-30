@@ -1,0 +1,8 @@
+{
+  "$id": "urn:open-legal-workbench:evidence-response:1",
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "additionalProperties": false,
+  "properties": { "evidence": { "$ref": "urn:open-legal-workbench:source-span:1" } },
+  "required": ["evidence"],
+  "type": "object"
+}

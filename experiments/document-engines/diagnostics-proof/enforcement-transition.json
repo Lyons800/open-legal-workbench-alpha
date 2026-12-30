@@ -1,0 +1,42 @@
+{
+  "schemaVersion": 1,
+  "basisCommit": "703bceaf12c10305cd859faedbad2134df88f376",
+  "baselineReportSha256": "448ea102d4aea9aa698af83cb6585a2f24bea6cc68825eb0211b914edb04349b",
+  "changes": [
+    {
+      "path": "services/document-candidates/confined-candidate-proof/worker.mjs",
+      "beforeSha256": "f7645145a1dea075cbe43c0aa4748accae39bd00cc791ad958f381f9541a797e",
+      "afterSha256": "df58ea0eb5e7baf50124171c821705fecd55d0524c69c398b7e1be43946be06f"
+    },
+    {
+      "path": "services/document-candidates/confined-runtime-proof/linux.mjs",
+      "beforeSha256": "69a29771841fafa96cf54e268fc5806526063a4ba255b4e8d0c1094277baeeb0",
+      "afterSha256": "4da1b4b0a71c5cd74b9491265d9305b881b359b97376c4298d373a8931146f8c"
+    },
+    {
+      "path": "services/document-candidates/confined-runtime-proof/policy.py",
+      "beforeSha256": "4c0cbf602342122bf7e4e91a4ff8d5d38fc53f49b4c25ac864dc1c3c0cc34ce7",
+      "afterSha256": "d5a2a3894977c87871b747366e90372d8d604bbcebc98bd2d673fdf4f05e1c1f"
+    },
+    {
+      "path": "services/document-candidates/confined-runtime-proof/protocol.mjs",
+      "beforeSha256": "30643e5b6ee4155879cc0162904c05ec81fc73a9b7970a586cc2d5b6fd0554ea",
+      "afterSha256": "7f305555ad615755e862f3f4b86de391e5d41dc16e7ad4a047a2240a01588191"
+    },
+    {
+      "path": "services/document-candidates/confined-runtime-proof/supervisor.py",
+      "beforeSha256": "548565379e83db6bb43529655cecee520d07254d113192ea7de6241874b57c7f",
+      "afterSha256": "cca2147fcbb6ba9a4be2abde4849e15fffcd9af2e58527257c59467277bdf87b"
+    },
+    {
+      "path": "services/document-candidates/confined-runtime-proof/worker.mjs",
+      "beforeSha256": "e3f902dbe0915be7e2639cabbceb0fd19226be6e6a4330e2f1be494d18b300be",
+      "afterSha256": "091790576245800120b94813a638825ef06a5b32a4ce32ca78106e78f9eca0c5"
+    },
+    {
+      "path": "services/document-candidates/saved-candidate-proof/engine.mjs",
+      "beforeSha256": "36f6dbbbd31f6f10b770d18eca05a3632c3003e9b700d58d574f236bb44535f9",
+      "afterSha256": "04d13452531b112ed32b90a9353eb349367c6c881a19d9912bc153a25ecb2d87"
+    }
+  ]
+}

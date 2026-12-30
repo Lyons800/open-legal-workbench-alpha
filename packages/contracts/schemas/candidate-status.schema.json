@@ -1,0 +1,58 @@
+{
+  "$id": "urn:open-legal-workbench:candidate-status:1",
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "additionalProperties": false,
+  "properties": {
+    "attempt": { "maximum": 3, "minimum": 0, "type": "integer" },
+    "candidateId": { "format": "uuid", "type": "string" },
+    "createdAt": { "format": "date-time", "type": "string" },
+    "errorCode": {
+      "anyOf": [
+        { "const": "ACCESS_REVOKED", "type": "string" },
+        { "const": "INPUT_CHANGED", "type": "string" },
+        { "const": "PROFILE_CHANGED", "type": "string" },
+        { "const": "PREPARATION_FAILED", "type": "string" },
+        { "const": "VALIDATION_FAILED", "type": "string" },
+        { "const": "ATTEMPTS_EXHAUSTED", "type": "string" }
+      ]
+    },
+    "id": { "format": "uuid", "type": "string" },
+    "matterId": { "format": "uuid", "type": "string" },
+    "phase": {
+      "anyOf": [
+        { "const": "queued", "type": "string" },
+        { "const": "preparing", "type": "string" },
+        { "const": "produced", "type": "string" },
+        { "const": "committed", "type": "string" },
+        { "const": "failed", "type": "string" },
+        { "const": "cancelled", "type": "string" }
+      ]
+    },
+    "proposalContentVersion": { "maximum": 500, "minimum": 1, "type": "integer" },
+    "proposalId": { "format": "uuid", "type": "string" },
+    "reviewId": { "format": "uuid", "type": "string" },
+    "status": {
+      "anyOf": [
+        { "const": "queued", "type": "string" },
+        { "const": "running", "type": "string" },
+        { "const": "completed", "type": "string" },
+        { "const": "failed", "type": "string" },
+        { "const": "cancelled", "type": "string" }
+      ]
+    },
+    "updatedAt": { "format": "date-time", "type": "string" }
+  },
+  "required": [
+    "id",
+    "matterId",
+    "reviewId",
+    "proposalId",
+    "proposalContentVersion",
+    "status",
+    "phase",
+    "attempt",
+    "createdAt",
+    "updatedAt"
+  ],
+  "type": "object"
+}

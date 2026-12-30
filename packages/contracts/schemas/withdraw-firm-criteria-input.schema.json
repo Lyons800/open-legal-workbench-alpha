@@ -1,0 +1,19 @@
+{
+  "$id": "urn:open-legal-workbench:withdraw-firm-criteria-input:1",
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "additionalProperties": false,
+  "properties": {
+    "expectedRevision": { "maximum": 100, "minimum": 1, "type": "integer" },
+    "note": {
+      "maxLength": 2000,
+      "minLength": 1,
+      "pattern": "^(?=[\\s\\S]*\\S)[^\\u0000\\uD800-\\uDFFF]*$",
+      "type": "string"
+    },
+    "operationId": { "format": "uuid", "type": "string" },
+    "sha256": { "pattern": "^[a-f0-9]{64}$", "type": "string" },
+    "version": { "maximum": 30, "minimum": 1, "type": "integer" }
+  },
+  "required": ["operationId", "expectedRevision", "version", "sha256", "note"],
+  "type": "object"
+}

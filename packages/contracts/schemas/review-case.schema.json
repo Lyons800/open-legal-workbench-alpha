@@ -1,0 +1,35 @@
+{
+  "$id": "urn:open-legal-workbench:review-case:1",
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "additionalProperties": false,
+  "properties": {
+    "createdAt": { "format": "date-time", "type": "string" },
+    "createdBy": { "format": "uuid", "type": "string" },
+    "id": { "format": "uuid", "type": "string" },
+    "inputDocuments": {
+      "items": { "$ref": "urn:open-legal-workbench:review-input-document:1" },
+      "maxItems": 8,
+      "minItems": 1,
+      "type": "array",
+      "uniqueItems": true
+    },
+    "inputSetSha256": { "pattern": "^[a-f0-9]{64}$", "type": "string" },
+    "matterId": { "format": "uuid", "type": "string" },
+    "playbookText": { "maxLength": 12000, "minLength": 1, "pattern": "\\S", "type": "string" },
+    "revision": { "maximum": 9007199254740991, "minimum": 0, "type": "integer" },
+    "schemaVersion": { "const": 1, "type": "number" },
+    "title": { "maxLength": 180, "minLength": 1, "pattern": "\\S", "type": "string" }
+  },
+  "required": [
+    "schemaVersion",
+    "id",
+    "matterId",
+    "title",
+    "inputDocuments",
+    "inputSetSha256",
+    "createdBy",
+    "createdAt",
+    "revision"
+  ],
+  "type": "object"
+}

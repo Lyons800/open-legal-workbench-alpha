@@ -1,0 +1,18 @@
+{
+  "$id": "urn:open-legal-workbench:fidelity-scope:1",
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "additionalProperties": false,
+  "properties": {
+    "contentScope": { "maxLength": 4096, "minLength": 1, "pattern": "\\S", "type": "string" },
+    "revisionNotes": { "maxLength": 4096, "type": "string" },
+    "revisionState": {
+      "anyOf": [
+        { "const": "insertions-included-deletions-omitted", "type": "string" },
+        { "const": "other", "type": "string" },
+        { "const": "unknown", "type": "string" }
+      ]
+    }
+  },
+  "required": ["revisionState", "revisionNotes", "contentScope"],
+  "type": "object"
+}

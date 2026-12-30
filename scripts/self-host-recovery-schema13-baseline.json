@@ -1,0 +1,25 @@
+{
+  "schemaVersion": 1,
+  "kind": "self-host-schema-transition-baseline",
+  "commit": "703bceaf12c10305cd859faedbad2134df88f376",
+  "schema": 13,
+  "claim": "Unreleased schema-13 source baseline; not a previous supported release.",
+  "files": {
+    "migrate.ts": "45e2fccb61abc7d90b7cd545464a8f76ca36121bc2484a4eacb812871b54af3b",
+    "application-role.ts": "376f8674f1c2daf430892fda8573e0732bd9d02014ac9a5a2f9183bee2e27a2c",
+    "migrations/0001-workspace.ts": "a3108af0f3c7791d5c2e59765c23cdf367eaf6acbb786ef7347110bea3132332",
+    "migrations/0002-identity.ts": "10c3564480d197eef620070b4c36369ee84d87832f803bfdec59dddf64d361e3",
+    "migrations/0003-ingestions.ts": "2d374dd5f51c9c5647cd620a6643a7236d8631ef05f9854189cbd1840bae1c12",
+    "migrations/0004-reviews.ts": "692a12cb7efded383aa636d0265c7aef78897231a71df07854043c3a81df4ed1",
+    "migrations/0005-processing.ts": "01192891b561ddc7dff8c0877ff370b1d366fab08d0b3a77aafdbd440e43ec57",
+    "migrations/0006-model-review.ts": "8d2579bbb14e1933fd1b41b34c07d7c150f8d4936626d6b8b83445ded6174c66",
+    "migrations/0007-assessments.ts": "7307a980b25b99db81ab8efb920e5a14101192328e4fdfc37ed7642b4c0bf0fe",
+    "migrations/0008-extraction-fidelity.ts": "b6205cc9ac7ceafe7ab0b7baadef6c02e66e605750b32b1fd8289f1ed478a56f",
+    "migrations/0009-edit-proposals.ts": "a3cad6e2446eb424e7f519b00cfed0f171ae96c47fdf63243987924d9f296a5b",
+    "migrations/0010-candidates.ts": "690509c91764dba95b4a1557eb76c901dc4aabc3e5b3e538777e45ffec52a7be",
+    "migrations/0011-candidate-comparisons.ts": "28083c839b34558701a94b6791574bfb1be7b64560674cf6ed8f96a2c03a4ab1",
+    "migrations/0012-tasks.ts": "4bb765d99951e8a45b83387e2e57f9e61b9f0060330f4c716fd644b8628c16a7",
+    "migrations/0013-review-tables.ts": "415579bcd13b8ec052d4f7b2c8948f66b3625a62ef587f82a5611dd61a73e032",
+    "preflight.ts": "77ad2aa4d2b53fe4aa8311e056ab48c94c8ba5a9043fe6a88163f458be01da41"
+  }
+}

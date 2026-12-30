@@ -1,0 +1,32 @@
+body {
+  margin: 16px;
+  font: 14px system-ui;
+  background: #eee;
+  color: #111;
+}
+main {
+  max-width: 1000px;
+  margin: auto;
+}
+button {
+  margin: 8px 8px 8px 0;
+}
+canvas {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  background: white;
+}
+
+.pdf-owner-realm {
+  display: block;
+  border: 0;
+  background: white;
+  max-width: 100%;
+}
+.pdf-owner-pending {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+  user-select: none;
+}

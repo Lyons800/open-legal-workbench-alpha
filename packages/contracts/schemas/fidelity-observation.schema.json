@@ -1,0 +1,165 @@
+{
+  "$id": "urn:open-legal-workbench:fidelity-observation:1",
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "additionalProperties": false,
+  "properties": {
+    "application": {
+      "additionalProperties": false,
+      "properties": {
+        "name": { "maxLength": 256, "type": "string" },
+        "version": { "maxLength": 256, "type": "string" }
+      },
+      "required": ["name", "version"],
+      "type": "object"
+    },
+    "checks": {
+      "items": {
+        "additionalProperties": false,
+        "properties": {
+          "dimension": {
+            "anyOf": [
+              { "const": "body-and-unicode", "type": "string" },
+              { "const": "reading-order-and-tables", "type": "string" },
+              { "const": "numbering-and-crossrefs", "type": "string" },
+              { "const": "fields", "type": "string" },
+              { "const": "revisions-and-moves", "type": "string" },
+              { "const": "headers-and-footers", "type": "string" },
+              { "const": "notes", "type": "string" },
+              { "const": "comments", "type": "string" },
+              { "const": "drawings-and-textboxes", "type": "string" },
+              { "const": "hidden-and-alternate-content", "type": "string" },
+              { "const": "source-role", "type": "string" }
+            ]
+          },
+          "reason": { "maxLength": 4096, "type": "string" },
+          "status": {
+            "anyOf": [
+              { "const": "matches-for-scope", "type": "string" },
+              { "const": "discrepancy", "type": "string" },
+              { "const": "not-applicable", "type": "string" },
+              { "const": "not-assessed", "type": "string" },
+              { "const": "outside-scope", "type": "string" }
+            ]
+          }
+        },
+        "required": ["dimension", "status", "reason"],
+        "type": "object"
+      },
+      "maxItems": 11,
+      "minItems": 11,
+      "type": "array"
+    },
+    "comparedExactOriginal": { "type": "boolean" },
+    "completion": {
+      "anyOf": [
+        { "const": "not-started", "type": "string" },
+        { "const": "partial", "type": "string" },
+        { "const": "complete", "type": "string" }
+      ]
+    },
+    "coverage": {
+      "anyOf": [
+        { "const": "whole-source", "type": "string" },
+        { "const": "sample", "type": "string" },
+        { "const": "unknown", "type": "string" }
+      ]
+    },
+    "extractedTextRead": { "type": "boolean" },
+    "findings": {
+      "items": {
+        "additionalProperties": false,
+        "properties": {
+          "description": { "maxLength": 12000, "minLength": 1, "pattern": "\\S", "type": "string" },
+          "dimension": {
+            "anyOf": [
+              { "const": "body-and-unicode", "type": "string" },
+              { "const": "reading-order-and-tables", "type": "string" },
+              { "const": "numbering-and-crossrefs", "type": "string" },
+              { "const": "fields", "type": "string" },
+              { "const": "revisions-and-moves", "type": "string" },
+              { "const": "headers-and-footers", "type": "string" },
+              { "const": "notes", "type": "string" },
+              { "const": "comments", "type": "string" },
+              { "const": "drawings-and-textboxes", "type": "string" },
+              { "const": "hidden-and-alternate-content", "type": "string" },
+              { "const": "source-role", "type": "string" }
+            ]
+          },
+          "extractionEvidence": {
+            "anyOf": [
+              { "type": "null" },
+              {
+                "additionalProperties": false,
+                "properties": {
+                  "endByte": { "maximum": 2097152, "minimum": 1, "type": "integer" },
+                  "quote": {
+                    "maxLength": 12000,
+                    "minLength": 1,
+                    "pattern": "\\S",
+                    "type": "string"
+                  },
+                  "startByte": { "maximum": 2097152, "minimum": 0, "type": "integer" }
+                },
+                "required": ["startByte", "endByte", "quote"],
+                "type": "object"
+              }
+            ]
+          },
+          "id": { "format": "uuid", "type": "string" },
+          "originalLocator": {
+            "maxLength": 4096,
+            "minLength": 1,
+            "pattern": "\\S",
+            "type": "string"
+          },
+          "severity": {
+            "anyOf": [
+              { "const": "material", "type": "string" },
+              { "const": "minor", "type": "string" },
+              { "const": "unknown", "type": "string" }
+            ]
+          }
+        },
+        "required": [
+          "id",
+          "dimension",
+          "severity",
+          "originalLocator",
+          "description",
+          "extractionEvidence"
+        ],
+        "type": "object"
+      },
+      "maxItems": 100,
+      "type": "array"
+    },
+    "notes": { "maxLength": 12000, "type": "string" },
+    "originalOpened": { "type": "boolean" },
+    "revisionNotes": { "maxLength": 4096, "type": "string" },
+    "revisionView": {
+      "anyOf": [
+        { "const": "no-markup", "type": "string" },
+        { "const": "all-markup", "type": "string" },
+        { "const": "original", "type": "string" },
+        { "const": "other", "type": "string" },
+        { "const": "unknown", "type": "string" }
+      ]
+    },
+    "warningsReviewed": { "type": "boolean" }
+  },
+  "required": [
+    "completion",
+    "coverage",
+    "application",
+    "revisionView",
+    "revisionNotes",
+    "originalOpened",
+    "extractedTextRead",
+    "warningsReviewed",
+    "comparedExactOriginal",
+    "checks",
+    "findings",
+    "notes"
+  ],
+  "type": "object"
+}

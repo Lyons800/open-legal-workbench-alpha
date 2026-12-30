@@ -1,0 +1,45 @@
+{
+  "$id": "urn:open-legal-workbench:review-table:1",
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "additionalProperties": false,
+  "properties": {
+    "createdAt": { "format": "date-time", "type": "string" },
+    "createdBy": { "format": "uuid", "type": "string" },
+    "criteriaSetId": { "format": "uuid", "type": "string" },
+    "criteriaSha256": { "pattern": "^[a-f0-9]{64}$", "type": "string" },
+    "criteriaVersion": { "maximum": 30, "minimum": 1, "type": "integer" },
+    "id": { "format": "uuid", "type": "string" },
+    "inputDocuments": {
+      "items": { "$ref": "urn:open-legal-workbench:review-input-document:1" },
+      "maxItems": 8,
+      "minItems": 1,
+      "type": "array",
+      "uniqueItems": true
+    },
+    "inputSetSha256": { "pattern": "^[a-f0-9]{64}$", "type": "string" },
+    "matterId": { "format": "uuid", "type": "string" },
+    "revision": { "maximum": 8000, "minimum": 0, "type": "integer" },
+    "schemaVersion": { "const": 1, "type": "number" },
+    "title": {
+      "maxLength": 200,
+      "minLength": 1,
+      "pattern": "^(?=[\\s\\S]*\\S)[^\\u0000\\uD800-\\uDFFF]*$",
+      "type": "string"
+    }
+  },
+  "required": [
+    "schemaVersion",
+    "id",
+    "matterId",
+    "title",
+    "inputDocuments",
+    "criteriaSetId",
+    "criteriaVersion",
+    "criteriaSha256",
+    "inputSetSha256",
+    "revision",
+    "createdBy",
+    "createdAt"
+  ],
+  "type": "object"
+}

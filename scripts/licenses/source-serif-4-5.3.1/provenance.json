@@ -1,0 +1,23 @@
+{
+  "name": "@fontsource/source-serif-4",
+  "version": "5.3.1",
+  "license": "OFL-1.1",
+  "copyright": "© 2014 - 2021 Adobe Systems Incorporated (http://www.adobe.com/), with Reserved Font Name ‘Source’.",
+  "upstream": "https://github.com/adobe-fonts/source-serif/blob/4.004R/LICENSE.md",
+  "licenseSha256": "18aabf190848725e2576eefb5c29ba06aac1029d02132252a7f312eac2e50cf3",
+  "cssSha256": "148fc21fe34352737b0053e95650afe4824224af737e7d68557dccfcbacf2c24",
+  "fonts": {
+    "source-serif-4-cyrillic-400-normal.woff": "501e57ec702ef95929c7a28441cbea2d43e6d76468ec55ef8406e3fe1c70bf0b",
+    "source-serif-4-cyrillic-400-normal.woff2": "4899e71407c11bcafe49dfa3573415740a5b47a87028917eedd39731237369c0",
+    "source-serif-4-cyrillic-ext-400-normal.woff": "09235326f65b91b555d0505b1bd60f9317d4322084a8793b6b2633014bc3abf9",
+    "source-serif-4-cyrillic-ext-400-normal.woff2": "29b1be650eb1ec292046e55b130997dc74cb3983d811c200644afe7176bd97c2",
+    "source-serif-4-greek-400-normal.woff": "a313f94c89bd48438e9f6402bfe2bc9bc88077e6c2f140adb339236e66e9add0",
+    "source-serif-4-greek-400-normal.woff2": "dafafcc62255d676e0a998bb3c926d3ba60c1f8e99638518dbc41a9f8c1b42e3",
+    "source-serif-4-latin-400-normal.woff": "d9e83df242381ae1ecab8238bb865a25b1e9ebe01fe1505a032f12cda6154857",
+    "source-serif-4-latin-400-normal.woff2": "02194deb92d3975dd30e11a3824a1f1db32b48c93654e60560cb81ce8e7b5f95",
+    "source-serif-4-latin-ext-400-normal.woff": "14bf40cec1aaaae5ecb4e7e0bd7572ef6cf74b0346f72df98f0c66f6db26ac94",
+    "source-serif-4-latin-ext-400-normal.woff2": "78ff74ea29d0cc5594ff9efd5c0a30911691b89e9021e7bcf118b95e285e007f",
+    "source-serif-4-vietnamese-400-normal.woff": "e8adfd1f4092215459d4118e06c907751b6add85713a2fc630518010a87bb0f9",
+    "source-serif-4-vietnamese-400-normal.woff2": "58ec5a4fb3472131b1b6ab1ede668f593381249a05069a79048558aa13ed69f6"
+  }
+}

@@ -1,0 +1,52 @@
+{
+  "$id": "urn:open-legal-workbench:matter-home:1",
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "additionalProperties": false,
+  "properties": {
+    "files": {
+      "additionalProperties": false,
+      "properties": {
+        "items": {
+          "items": { "$ref": "urn:open-legal-workbench:document-summary:1" },
+          "maxItems": 5,
+          "type": "array"
+        },
+        "total": { "maximum": 9007199254740991, "minimum": 0, "type": "integer" }
+      },
+      "required": ["total", "items"],
+      "type": "object"
+    },
+    "ingestions": {
+      "additionalProperties": false,
+      "properties": {
+        "items": {
+          "items": { "$ref": "urn:open-legal-workbench:ingestion-job:1" },
+          "maxItems": 5,
+          "type": "array"
+        },
+        "total": { "maximum": 9007199254740991, "minimum": 0, "type": "integer" }
+      },
+      "required": ["total", "items"],
+      "type": "object"
+    },
+    "limit": { "const": 5, "type": "number" },
+    "matter": { "$ref": "urn:open-legal-workbench:matter:1" },
+    "observedAt": { "format": "date-time", "type": "string" },
+    "reviews": {
+      "additionalProperties": false,
+      "properties": {
+        "items": {
+          "items": { "$ref": "urn:open-legal-workbench:review-case:1" },
+          "maxItems": 5,
+          "type": "array"
+        },
+        "total": { "maximum": 9007199254740991, "minimum": 0, "type": "integer" }
+      },
+      "required": ["total", "items"],
+      "type": "object"
+    },
+    "scope": { "const": "current-principal-authorized-rows", "type": "string" }
+  },
+  "required": ["matter", "observedAt", "scope", "limit", "files", "reviews", "ingestions"],
+  "type": "object"
+}

@@ -1,0 +1,19 @@
+{
+  "$id": "urn:open-legal-workbench:create-review-finding-input:1",
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "additionalProperties": false,
+  "properties": {
+    "details": { "maxLength": 12000, "minLength": 1, "pattern": "\\S", "type": "string" },
+    "expectedRevision": { "maximum": 9007199254740991, "minimum": 0, "type": "integer" },
+    "spanIds": {
+      "items": { "format": "uuid", "type": "string" },
+      "maxItems": 8,
+      "minItems": 1,
+      "type": "array",
+      "uniqueItems": true
+    },
+    "title": { "maxLength": 180, "minLength": 1, "pattern": "\\S", "type": "string" }
+  },
+  "required": ["title", "details", "spanIds", "expectedRevision"],
+  "type": "object"
+}

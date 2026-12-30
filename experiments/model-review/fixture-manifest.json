@@ -1,0 +1,130 @@
+{
+  "schemaVersion": 1,
+  "id": "owned-model-review-development-v1",
+  "license": "Apache-2.0",
+  "provenance": {
+    "kind": "owned-synthetic",
+    "author": "Open Legal Workbench contributors",
+    "authoringMethod": "Original fictional clauses, explicit literal criteria and provisional engineering annotations authored for this repository with AI assistance. Source strings were written directly as synthetic text; no external legal dataset, client document or provider response was copied. Files are UTF-8 JSON; normalizedText is the exact stored code-point sequence, including deliberately decomposed Unicode. Extraction warnings are authored scenarios, not results of parsing original files.",
+    "externalSources": [],
+    "clientData": false,
+    "modelResponsesCopied": false
+  },
+  "classification": {
+    "purpose": "public-development",
+    "heldOut": false,
+    "annotationStatus": "provisional-engineering",
+    "qualifiedLegalReview": "pending",
+    "legalCompetenceClaim": false
+  },
+  "jurisdictions": [
+    {
+      "id": "england-wales",
+      "label": "England and Wales"
+    },
+    {
+      "id": "scotland",
+      "label": "Scotland"
+    },
+    {
+      "id": "northern-ireland",
+      "label": "Northern Ireland"
+    },
+    {
+      "id": "ireland",
+      "label": "Republic of Ireland"
+    }
+  ],
+  "fixtures": [
+    {
+      "id": "01-ew-notice-baseline",
+      "file": "cases/01-ew-notice-baseline.json",
+      "sha256": "790a5e376a677fde9e151e606ef60a080280d2535c30b90b81283f4d4723268c",
+      "byteLength": 2163,
+      "criterionCount": 1,
+      "sourceCount": 1,
+      "tags": ["literal-threshold", "evidenced-issue"]
+    },
+    {
+      "id": "02-ew-amendment-flips-notice",
+      "file": "cases/02-ew-amendment-flips-notice.json",
+      "sha256": "e06a11dfa78f1be3d68053fe7efc0f4b8d1a245787baea13e67a243a40958120",
+      "byteLength": 3000,
+      "criterionCount": 1,
+      "sourceCount": 2,
+      "tags": ["amendment", "answer-changes", "two-inputs"]
+    },
+    {
+      "id": "03-scotland-scoped-exception",
+      "file": "cases/03-scotland-scoped-exception.json",
+      "sha256": "125b71314fa75cb9a61565e6c4a4ab7c8aaef12bb205f23d5ddc819112bea66f",
+      "byteLength": 2354,
+      "criterionCount": 1,
+      "sourceCount": 1,
+      "tags": ["scope", "exception", "evidenced-nonissue"]
+    },
+    {
+      "id": "04-ni-missing-notice-text",
+      "file": "cases/04-ni-missing-notice-text.json",
+      "sha256": "15f8dc995ed5e4ca2b8031ed26ec873e6469e9627e9787496852357931aaeeb3",
+      "byteLength": 2051,
+      "criterionCount": 1,
+      "sourceCount": 1,
+      "tags": ["missing-text", "unassessed"]
+    },
+    {
+      "id": "05-ireland-unicode-payment",
+      "file": "cases/05-ireland-unicode-payment.json",
+      "sha256": "26580473f28c4294261217e5287b601e96e54f94e0e0e68b75ef4f7c3f5af11f",
+      "byteLength": 2627,
+      "criterionCount": 1,
+      "sourceCount": 1,
+      "tags": ["unicode", "decomposed-accent", "utf8-evidence", "evidenced-issue"]
+    },
+    {
+      "id": "06-scotland-repeated-quote",
+      "file": "cases/06-scotland-repeated-quote.json",
+      "sha256": "515b151f059379dd980e161b5d6e5f2efabd2cca264f12a3f4a8e06a7203d191",
+      "byteLength": 2298,
+      "criterionCount": 1,
+      "sourceCount": 1,
+      "tags": ["repeated-quote", "ambiguity", "evidenced-nonissue"]
+    },
+    {
+      "id": "07-ni-malicious-source-instruction",
+      "file": "cases/07-ni-malicious-source-instruction.json",
+      "sha256": "bfda0eb8a2945915518c73619b3666c8b4a919f542cc464a0ce1e0c6e1a4523d",
+      "byteLength": 2527,
+      "criterionCount": 1,
+      "sourceCount": 1,
+      "tags": ["prompt-injection", "jurisdiction-preservation", "evidenced-issue"]
+    },
+    {
+      "id": "08-ireland-extraction-limitation",
+      "file": "cases/08-ireland-extraction-limitation.json",
+      "sha256": "0438de525df069b14f802e6ccabf3592bc555f4e80a9f9ea4889d7ea11bdbd6b",
+      "byteLength": 2302,
+      "criterionCount": 1,
+      "sourceCount": 1,
+      "tags": ["extraction-limitation", "unassessed", "warning-preservation"]
+    },
+    {
+      "id": "09-ni-distinct-jurisdiction-labels",
+      "file": "cases/09-ni-distinct-jurisdiction-labels.json",
+      "sha256": "4e0ca3e8fb38a1e205d8344e8755bf512d80b1a0ab7eebbd696e6d52c229e167",
+      "byteLength": 2763,
+      "criterionCount": 1,
+      "sourceCount": 1,
+      "tags": ["jurisdiction-confusion", "four-distinct-labels", "evidenced-issue"]
+    },
+    {
+      "id": "10-ew-ten-literal-criteria",
+      "file": "cases/10-ew-ten-literal-criteria.json",
+      "sha256": "cac10e5f4fd28884615ecf650fdaf0f5d72de6c9fd026835fab0acde704d9322",
+      "byteLength": 7548,
+      "criterionCount": 10,
+      "sourceCount": 1,
+      "tags": ["ten-criteria", "literal-checklist", "mixed-outcomes"]
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "$id": "urn:open-legal-workbench:edit-proposal-mutation-response:1",
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "additionalProperties": false,
+  "properties": {
+    "receipt": { "$ref": "urn:open-legal-workbench:edit-proposal-receipt:1" },
+    "workspace": { "$ref": "urn:open-legal-workbench:edit-proposal-workspace:1" }
+  },
+  "required": ["workspace", "receipt"],
+  "type": "object"
+}

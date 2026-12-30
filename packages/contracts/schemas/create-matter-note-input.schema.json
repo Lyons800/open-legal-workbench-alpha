@@ -1,0 +1,45 @@
+{
+  "$id": "urn:open-legal-workbench:create-matter-note-input:1",
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "additionalProperties": false,
+  "properties": {
+    "body": {
+      "maxLength": 12000,
+      "minLength": 1,
+      "pattern": "^(?=[\\s\\S]*\\S)[^\\u0000\\uD800-\\uDFFF]*$",
+      "type": "string"
+    },
+    "noteId": { "format": "uuid", "type": "string" },
+    "operationId": { "format": "uuid", "type": "string" },
+    "origin": {
+      "anyOf": [
+        { "type": "null" },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "resultContentSha256": { "pattern": "^[a-f0-9]{64}$", "type": "string" },
+            "resultId": { "format": "uuid", "type": "string" },
+            "runId": { "format": "uuid", "type": "string" }
+          },
+          "required": ["runId", "resultId", "resultContentSha256"],
+          "type": "object"
+        }
+      ]
+    },
+    "sources": {
+      "items": { "$ref": "urn:open-legal-workbench:review-input-document:1" },
+      "maxItems": 4,
+      "minItems": 0,
+      "type": "array",
+      "uniqueItems": true
+    },
+    "title": {
+      "maxLength": 200,
+      "minLength": 1,
+      "pattern": "^(?=[\\s\\S]*\\S)[^\\u0000\\uD800-\\uDFFF]*$",
+      "type": "string"
+    }
+  },
+  "required": ["noteId", "operationId", "title", "body", "sources", "origin"],
+  "type": "object"
+}

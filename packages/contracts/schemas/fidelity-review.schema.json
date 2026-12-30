@@ -1,0 +1,55 @@
+{
+  "$id": "urn:open-legal-workbench:fidelity-review:1",
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "additionalProperties": false,
+  "properties": {
+    "binding": { "$ref": "urn:open-legal-workbench:fidelity-binding:1" },
+    "createdAt": { "format": "date-time", "type": "string" },
+    "createdBy": { "format": "uuid", "type": "string" },
+    "display": {
+      "additionalProperties": false,
+      "properties": {
+        "limitationsAcknowledged": { "type": "boolean" },
+        "previewPolicyVersion": { "const": "browser-docx-preview-v1", "type": "string" }
+      },
+      "required": ["limitationsAcknowledged", "previewPolicyVersion"],
+      "type": "object"
+    },
+    "humanReview": { "const": "scope-specific-self-attestation", "type": "string" },
+    "id": { "format": "uuid", "type": "string" },
+    "legalAcceptance": { "const": "not-assessed", "type": "string" },
+    "matterId": { "format": "uuid", "type": "string" },
+    "requestId": { "format": "uuid", "type": "string" },
+    "review": { "$ref": "urn:open-legal-workbench:fidelity-observation:1" },
+    "schemaVersion": { "const": 1, "type": "number" },
+    "scope": { "$ref": "urn:open-legal-workbench:fidelity-scope:1" },
+    "status": {
+      "anyOf": [
+        { "const": "not-reviewed", "type": "string" },
+        { "const": "partial", "type": "string" },
+        { "const": "scope-reviewed-no-discrepancy", "type": "string" },
+        { "const": "sample-reviewed-no-discrepancy", "type": "string" },
+        { "const": "scope-reviewed-with-exclusions", "type": "string" },
+        { "const": "discrepancies-recorded", "type": "string" }
+      ]
+    },
+    "submissionSha256": { "pattern": "^[a-f0-9]{64}$", "type": "string" }
+  },
+  "required": [
+    "schemaVersion",
+    "id",
+    "matterId",
+    "createdBy",
+    "createdAt",
+    "requestId",
+    "submissionSha256",
+    "binding",
+    "scope",
+    "review",
+    "display",
+    "status",
+    "humanReview",
+    "legalAcceptance"
+  ],
+  "type": "object"
+}

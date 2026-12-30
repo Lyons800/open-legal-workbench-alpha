@@ -1,0 +1,12 @@
+{
+  "$id": "urn:open-legal-workbench:matter-conversation-preflight:1",
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "additionalProperties": false,
+  "properties": {
+    "conversation": { "$ref": "urn:open-legal-workbench:matter-conversation:1" },
+    "plan": { "$ref": "urn:open-legal-workbench:matter-conversation-plan:1" },
+    "preflight": { "$ref": "urn:open-legal-workbench:matter-conversation-preflight-value:1" }
+  },
+  "required": ["conversation", "plan", "preflight"],
+  "type": "object"
+}

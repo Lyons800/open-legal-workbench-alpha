@@ -1,0 +1,23 @@
+{
+  "$id": "urn:open-legal-workbench:firm-criteria-adoption-mutation:1",
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "additionalProperties": false,
+  "properties": {
+    "criteria": { "$ref": "urn:open-legal-workbench:review-criteria-detail:1" },
+    "origin": { "$ref": "urn:open-legal-workbench:firm-criteria-adoption:1" },
+    "receipt": {
+      "additionalProperties": false,
+      "properties": {
+        "appliedRevision": { "const": 1, "type": "number" },
+        "kind": { "const": "criteria", "type": "string" },
+        "operationId": { "format": "uuid", "type": "string" },
+        "resourceId": { "format": "uuid", "type": "string" }
+      },
+      "required": ["kind", "operationId", "resourceId", "appliedRevision"],
+      "type": "object"
+    },
+    "replay": { "type": "boolean" }
+  },
+  "required": ["criteria", "origin", "receipt", "replay"],
+  "type": "object"
+}

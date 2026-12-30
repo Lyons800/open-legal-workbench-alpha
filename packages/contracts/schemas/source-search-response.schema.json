@@ -1,0 +1,47 @@
+{
+  "$id": "urn:open-legal-workbench:source-search-response:1",
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "additionalProperties": false,
+  "properties": {
+    "coverage": {
+      "additionalProperties": false,
+      "properties": {
+        "capped": { "type": "boolean" },
+        "failed": { "maximum": 500, "minimum": 0, "type": "integer" },
+        "pending": { "maximum": 500, "minimum": 0, "type": "integer" },
+        "ready": { "maximum": 500, "minimum": 0, "type": "integer" },
+        "total": { "maximum": 500, "minimum": 0, "type": "integer" }
+      },
+      "required": ["total", "ready", "pending", "failed", "capped"],
+      "type": "object"
+    },
+    "items": {
+      "items": { "$ref": "urn:open-legal-workbench:source-search-hit:1" },
+      "maxItems": 20,
+      "type": "array"
+    },
+    "limit": { "const": 20, "type": "number" },
+    "matterId": { "format": "uuid", "type": "string" },
+    "next": {
+      "anyOf": [{ "$ref": "urn:open-legal-workbench:source-search-cursor:1" }, { "type": "null" }]
+    },
+    "observedAt": { "format": "date-time", "type": "string" },
+    "profile": { "const": "pg-simple-words-v1", "type": "string" },
+    "query": { "maxLength": 200, "minLength": 1, "type": "string" },
+    "schemaVersion": { "const": 1, "type": "number" },
+    "scope": { "const": "current-principal-authorized-ready-sources", "type": "string" }
+  },
+  "required": [
+    "schemaVersion",
+    "matterId",
+    "query",
+    "profile",
+    "scope",
+    "observedAt",
+    "coverage",
+    "items",
+    "limit",
+    "next"
+  ],
+  "type": "object"
+}

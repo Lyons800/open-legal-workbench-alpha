@@ -1,0 +1,254 @@
+{
+  "$id": "urn:open-legal-workbench:matter-assistant-result:1",
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "anyOf": [
+    {
+      "additionalProperties": false,
+      "properties": {
+        "answer": {
+          "maxLength": 12000,
+          "minLength": 1,
+          "pattern": "^(?=[\\s\\S]*\\S)[^\\u0000\\uD800-\\uDFFF]*$",
+          "type": "string"
+        },
+        "contentSha256": { "pattern": "^[a-f0-9]{64}$", "type": "string" },
+        "contextSha256": { "pattern": "^[a-f0-9]{64}$", "type": "string" },
+        "createdAt": { "format": "date-time", "type": "string" },
+        "explanation": {
+          "maxLength": 4000,
+          "minLength": 1,
+          "pattern": "^(?=[\\s\\S]*\\S)[^\\u0000\\uD800-\\uDFFF]*$",
+          "type": "string"
+        },
+        "id": { "format": "uuid", "type": "string" },
+        "invocationId": { "format": "uuid", "type": "string" },
+        "limitations": {
+          "items": {
+            "maxLength": 2048,
+            "minLength": 1,
+            "pattern": "^(?=[\\s\\S]*\\S)[^\\u0000\\uD800-\\uDFFF]*$",
+            "type": "string"
+          },
+          "maxItems": 8,
+          "type": "array"
+        },
+        "manifestSha256": { "pattern": "^[a-f0-9]{64}$", "type": "string" },
+        "matterId": { "format": "uuid", "type": "string" },
+        "outcome": { "const": "answered", "type": "string" },
+        "processor": { "$ref": "urn:open-legal-workbench:assessment-processor:1" },
+        "providerRequestId": {
+          "anyOf": [
+            {
+              "maxLength": 180,
+              "minLength": 1,
+              "pattern": "^(?=[\\s\\S]*\\S)[^\\u0000\\uD800-\\uDFFF]*$",
+              "type": "string"
+            },
+            { "type": "null" }
+          ]
+        },
+        "providerResponseId": {
+          "maxLength": 256,
+          "minLength": 1,
+          "pattern": "^(?=[\\s\\S]*\\S)[^\\u0000\\uD800-\\uDFFF]*$",
+          "type": "string"
+        },
+        "question": {
+          "maxLength": 2000,
+          "minLength": 1,
+          "pattern": "^(?=[\\s\\S]*\\S)[^\\u0000\\uD800-\\uDFFF]*$",
+          "type": "string"
+        },
+        "responseSha256": { "pattern": "^[a-f0-9]{64}$", "type": "string" },
+        "runId": { "format": "uuid", "type": "string" },
+        "schemaVersion": { "const": 1, "type": "number" },
+        "sources": {
+          "items": { "$ref": "urn:open-legal-workbench:review-input-document:1" },
+          "maxItems": 4,
+          "minItems": 1,
+          "type": "array",
+          "uniqueItems": true
+        },
+        "spans": {
+          "items": { "$ref": "urn:open-legal-workbench:source-span:1" },
+          "maxItems": 16,
+          "minItems": 1,
+          "type": "array",
+          "uniqueItems": true
+        },
+        "usage": {
+          "anyOf": [
+            {
+              "additionalProperties": false,
+              "properties": {
+                "inputTokens": { "maximum": 9007199254740991, "minimum": 0, "type": "integer" },
+                "outputTokens": { "maximum": 9007199254740991, "minimum": 0, "type": "integer" }
+              },
+              "required": ["inputTokens", "outputTokens"],
+              "type": "object"
+            },
+            { "type": "null" }
+          ]
+        },
+        "warnings": {
+          "items": {
+            "maxLength": 512,
+            "pattern": "^[^\\u0000\\uD800-\\uDFFF]*$",
+            "type": "string"
+          },
+          "maxItems": 128,
+          "type": "array"
+        }
+      },
+      "required": [
+        "schemaVersion",
+        "id",
+        "runId",
+        "matterId",
+        "question",
+        "sources",
+        "manifestSha256",
+        "contextSha256",
+        "invocationId",
+        "responseSha256",
+        "providerResponseId",
+        "providerRequestId",
+        "usage",
+        "processor",
+        "explanation",
+        "limitations",
+        "warnings",
+        "createdAt",
+        "contentSha256",
+        "outcome",
+        "answer",
+        "spans"
+      ],
+      "type": "object"
+    },
+    {
+      "additionalProperties": false,
+      "properties": {
+        "answer": { "type": "null" },
+        "contentSha256": { "pattern": "^[a-f0-9]{64}$", "type": "string" },
+        "contextSha256": { "pattern": "^[a-f0-9]{64}$", "type": "string" },
+        "createdAt": { "format": "date-time", "type": "string" },
+        "explanation": {
+          "maxLength": 4000,
+          "minLength": 1,
+          "pattern": "^(?=[\\s\\S]*\\S)[^\\u0000\\uD800-\\uDFFF]*$",
+          "type": "string"
+        },
+        "id": { "format": "uuid", "type": "string" },
+        "invocationId": { "format": "uuid", "type": "string" },
+        "limitations": {
+          "items": {
+            "maxLength": 2048,
+            "minLength": 1,
+            "pattern": "^(?=[\\s\\S]*\\S)[^\\u0000\\uD800-\\uDFFF]*$",
+            "type": "string"
+          },
+          "maxItems": 8,
+          "type": "array"
+        },
+        "manifestSha256": { "pattern": "^[a-f0-9]{64}$", "type": "string" },
+        "matterId": { "format": "uuid", "type": "string" },
+        "outcome": { "const": "unassessed", "type": "string" },
+        "processor": { "$ref": "urn:open-legal-workbench:assessment-processor:1" },
+        "providerRequestId": {
+          "anyOf": [
+            {
+              "maxLength": 180,
+              "minLength": 1,
+              "pattern": "^(?=[\\s\\S]*\\S)[^\\u0000\\uD800-\\uDFFF]*$",
+              "type": "string"
+            },
+            { "type": "null" }
+          ]
+        },
+        "providerResponseId": {
+          "maxLength": 256,
+          "minLength": 1,
+          "pattern": "^(?=[\\s\\S]*\\S)[^\\u0000\\uD800-\\uDFFF]*$",
+          "type": "string"
+        },
+        "question": {
+          "maxLength": 2000,
+          "minLength": 1,
+          "pattern": "^(?=[\\s\\S]*\\S)[^\\u0000\\uD800-\\uDFFF]*$",
+          "type": "string"
+        },
+        "reason": {
+          "anyOf": [
+            { "const": "insufficient-evidence", "type": "string" },
+            { "const": "not-found", "type": "string" }
+          ]
+        },
+        "responseSha256": { "pattern": "^[a-f0-9]{64}$", "type": "string" },
+        "runId": { "format": "uuid", "type": "string" },
+        "schemaVersion": { "const": 1, "type": "number" },
+        "sources": {
+          "items": { "$ref": "urn:open-legal-workbench:review-input-document:1" },
+          "maxItems": 4,
+          "minItems": 1,
+          "type": "array",
+          "uniqueItems": true
+        },
+        "spans": {
+          "items": { "$ref": "urn:open-legal-workbench:source-span:1" },
+          "maxItems": 0,
+          "type": "array"
+        },
+        "usage": {
+          "anyOf": [
+            {
+              "additionalProperties": false,
+              "properties": {
+                "inputTokens": { "maximum": 9007199254740991, "minimum": 0, "type": "integer" },
+                "outputTokens": { "maximum": 9007199254740991, "minimum": 0, "type": "integer" }
+              },
+              "required": ["inputTokens", "outputTokens"],
+              "type": "object"
+            },
+            { "type": "null" }
+          ]
+        },
+        "warnings": {
+          "items": {
+            "maxLength": 512,
+            "pattern": "^[^\\u0000\\uD800-\\uDFFF]*$",
+            "type": "string"
+          },
+          "maxItems": 128,
+          "type": "array"
+        }
+      },
+      "required": [
+        "schemaVersion",
+        "id",
+        "runId",
+        "matterId",
+        "question",
+        "sources",
+        "manifestSha256",
+        "contextSha256",
+        "invocationId",
+        "responseSha256",
+        "providerResponseId",
+        "providerRequestId",
+        "usage",
+        "processor",
+        "explanation",
+        "limitations",
+        "warnings",
+        "createdAt",
+        "contentSha256",
+        "outcome",
+        "reason",
+        "answer",
+        "spans"
+      ],
+      "type": "object"
+    }
+  ]
+}

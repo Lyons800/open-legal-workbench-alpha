@@ -1,0 +1,11 @@
+{
+  "$id": "urn:open-legal-workbench:matter-retrieval-preflight:1",
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "additionalProperties": false,
+  "properties": {
+    "plan": { "$ref": "urn:open-legal-workbench:matter-retrieval-plan:1" },
+    "preflight": { "$ref": "urn:open-legal-workbench:matter-assistant-preflight:1" }
+  },
+  "required": ["plan", "preflight"],
+  "type": "object"
+}

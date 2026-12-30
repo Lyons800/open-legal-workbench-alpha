@@ -1,0 +1,65 @@
+{
+  "renderer": "bundled Poppler26.05.0,72dpi",
+  "humanVisualCheck": "Root inspected8 representative PNGs: staticAP,unappliedRedact,form,actions,valid5MiB,page128,blankpage2 andpage3. No incidental clipping/overlap observed. Stress2MiB originals intentionally off-page and excluded from visual fidelity.",
+  "blueAppearanceCenterRgb": [
+    31,
+    89,
+    204
+  ],
+  "redactAppearanceBlackFraction": 1.0,
+  "hiddenAnnotationBlackFraction": 0.010617760617760617,
+  "blankPhysicalPage2AllWhite": true,
+  "scope": "Owned control verification only; no product renderer/parser/legal acceptance",
+  "images": [
+    {
+      "filename": "acroform-page-1.png",
+      "bytes": 19438,
+      "sha256": "f4f512c6679b70960cca5b622a10169d02fa4e934a1727d92c7c7f8426b83875"
+    },
+    {
+      "filename": "blank-interleaved-page-2.png",
+      "bytes": 2506,
+      "sha256": "5acf719f59e9bd5ed9cebc9ada2ba3401e9d3d16d2a1ed00ea32d2e0515f6ab1"
+    },
+    {
+      "filename": "blank-interleaved-page-3.png",
+      "bytes": 15545,
+      "sha256": "19a873e6bea644747c93f7aebe2fcb19219179b5175d5524f7da3a0df47b15fb"
+    },
+    {
+      "filename": "inert-actions-page-1.png",
+      "bytes": 23470,
+      "sha256": "de62a82987c647fdf906d892aeb8d618695a7aa7a1b627ab8526a5f9df40865b"
+    },
+    {
+      "filename": "input-exact-5mib-page-1.png",
+      "bytes": 19018,
+      "sha256": "e345501adf9e03af345589ef11bf2d01dedd99a52093f50c9a57c6583e3cd222"
+    },
+    {
+      "filename": "pages-128-page-128.png",
+      "bytes": 15732,
+      "sha256": "50f8159ff226d932cb9868a362345435e7986cbb73dd95308a5a3e71d33e3a10"
+    },
+    {
+      "filename": "static-appearance-annotations-hidden.png",
+      "bytes": 21447,
+      "sha256": "eeb4d9bd595984276d377742ed1eb1fb6d0ab473c01ee4c5950e85d6a1d0fdf7"
+    },
+    {
+      "filename": "static-appearance-page-1.png",
+      "bytes": 21468,
+      "sha256": "44747495656fa4e720e2000a3719b9c717494d3ac21a70fbbdcf898db07d1f09"
+    },
+    {
+      "filename": "unapplied-redaction-annotations-hidden.png",
+      "bytes": 25198,
+      "sha256": "07bd9b35794dfd932f87f4d37420c193400296175725b2f795c0dc20cd14461e"
+    },
+    {
+      "filename": "unapplied-redaction-page-1.png",
+      "bytes": 21690,
+      "sha256": "b303090193b30c39e2ca4f53a1135b92e66fa06f1d3f96b969b699cb82326721"
+    }
+  ]
+}

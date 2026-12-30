@@ -1,0 +1,255 @@
+{
+  "schemaVersion": 1,
+  "experiment": "exact-structural-handle-bridge-v1",
+  "harnessStatus": "passed",
+  "capabilityStatus": "blocked",
+  "candidateProduced": false,
+  "fixtureCount": 4,
+  "legacyFixtureHashesVerified": 40,
+  "legacyReportsModified": false,
+  "resolvedBindings": 0,
+  "unresolvedBindings": 15,
+  "node": "v24.22.1",
+  "scope": "Four first-gate controls; no 50-input editing matrix, artifact persistence, tracked batch or Word acceptance.",
+  "records": [
+    {
+      "fixture": "41-repeated-body",
+      "sourceProjectionVerified": true,
+      "sourceAnchorCount": 4,
+      "schemaVersion": 1,
+      "engine": {
+        "name": "docxodus",
+        "packageVersion": "14.2.0",
+        "runtime": {
+          "library": "Docxodus WASM",
+          "dotnetVersion": "10.0.14",
+          "platform": "browser-wasm"
+        }
+      },
+      "inputSha256": "544d1b0611792a790c8f2660390f736e494c4eca5ff5172cce602f1644be8602",
+      "persistAnchorIds": false,
+      "status": "blocked",
+      "code": "structural_handle_bridge_unavailable",
+      "sourceBindingsValidated": false,
+      "candidateProduced": false,
+      "mutationAttempted": false,
+      "saveAttempted": false,
+      "observations": {
+        "structureElementCount": 9,
+        "structureElementsWithAnchorId": 0,
+        "structureHandleMembership": 0,
+        "sessionHandleCount": 5,
+        "sessionParagraphHandles": 4,
+        "projectionTargetFields": ["kind", "partUri", "scope", "textPreview", "unid"],
+        "anchorInfoFields": ["contentHash", "id", "kind", "scope", "textPreview", "visibleText"],
+        "repeatedParagraphGroups": [
+          {
+            "partUri": "/word/document.xml",
+            "textSha256": "1b15398707a27b88f0238532f5b11e86c752769acc5d3ec4d35472f5047dcabc",
+            "engineContentHash": "20b60e8ca61cf7b6",
+            "handleCount": 2,
+            "distinctRawXmlCount": 2
+          }
+        ],
+        "versionBefore": 0,
+        "versionAfter": 0
+      },
+      "bindings": [
+        {
+          "anchorId": "c3d0e8e3-e524-50b0-8ea4-521e995e5386",
+          "status": "unresolved",
+          "reason": "no_verified_source_path_to_live_session_handle"
+        },
+        {
+          "anchorId": "235bf013-f70c-5df9-b43d-4c61a68346b7",
+          "status": "unresolved",
+          "reason": "no_verified_source_path_to_live_session_handle"
+        },
+        {
+          "anchorId": "1d5c1afe-9d3b-54cf-b1be-ffc3c5873499",
+          "status": "unresolved",
+          "reason": "no_verified_source_path_to_live_session_handle"
+        },
+        {
+          "anchorId": "9abf097e-11f2-50d4-a86c-e3ad7ec8eee7",
+          "status": "unresolved",
+          "reason": "no_verified_source_path_to_live_session_handle"
+        }
+      ]
+    },
+    {
+      "fixture": "42-repeated-cells",
+      "sourceProjectionVerified": true,
+      "sourceAnchorCount": 4,
+      "schemaVersion": 1,
+      "engine": {
+        "name": "docxodus",
+        "packageVersion": "14.2.0",
+        "runtime": {
+          "library": "Docxodus WASM",
+          "dotnetVersion": "10.0.14",
+          "platform": "browser-wasm"
+        }
+      },
+      "inputSha256": "695358b171b7a4a0a100dd3bc958d579867b1bb8031297857154c60fad7a13c2",
+      "persistAnchorIds": false,
+      "status": "blocked",
+      "code": "structural_handle_bridge_unavailable",
+      "sourceBindingsValidated": false,
+      "candidateProduced": false,
+      "mutationAttempted": false,
+      "saveAttempted": false,
+      "observations": {
+        "structureElementCount": 13,
+        "structureElementsWithAnchorId": 0,
+        "structureHandleMembership": 0,
+        "sessionHandleCount": 11,
+        "sessionParagraphHandles": 4,
+        "projectionTargetFields": ["kind", "partUri", "scope", "textPreview", "unid"],
+        "anchorInfoFields": ["contentHash", "id", "kind", "scope", "textPreview", "visibleText"],
+        "repeatedParagraphGroups": [
+          {
+            "partUri": "/word/document.xml",
+            "textSha256": "1b15398707a27b88f0238532f5b11e86c752769acc5d3ec4d35472f5047dcabc",
+            "engineContentHash": "20b60e8ca61cf7b6",
+            "handleCount": 2,
+            "distinctRawXmlCount": 2
+          }
+        ],
+        "versionBefore": 0,
+        "versionAfter": 0
+      },
+      "bindings": [
+        {
+          "anchorId": "b9d8e847-0030-5b94-a3d4-be902b574f32",
+          "status": "unresolved",
+          "reason": "no_verified_source_path_to_live_session_handle"
+        },
+        {
+          "anchorId": "af985a54-7062-5a43-8c88-5957697f8efa",
+          "status": "unresolved",
+          "reason": "no_verified_source_path_to_live_session_handle"
+        },
+        {
+          "anchorId": "85eada59-2c36-53af-a6d1-b951091419de",
+          "status": "unresolved",
+          "reason": "no_verified_source_path_to_live_session_handle"
+        },
+        {
+          "anchorId": "faf670c4-ef02-55b2-8a7a-af1a8281f59d",
+          "status": "unresolved",
+          "reason": "no_verified_source_path_to_live_session_handle"
+        }
+      ]
+    },
+    {
+      "fixture": "43-repeated-stories",
+      "sourceProjectionVerified": true,
+      "sourceAnchorCount": 4,
+      "schemaVersion": 1,
+      "engine": {
+        "name": "docxodus",
+        "packageVersion": "14.2.0",
+        "runtime": {
+          "library": "Docxodus WASM",
+          "dotnetVersion": "10.0.14",
+          "platform": "browser-wasm"
+        }
+      },
+      "inputSha256": "1758c2016eedcfaf9a6dba7ba3843558d869143dbdc8e3901e14c0e9af13da31",
+      "persistAnchorIds": false,
+      "status": "blocked",
+      "code": "structural_handle_bridge_unavailable",
+      "sourceBindingsValidated": false,
+      "candidateProduced": false,
+      "mutationAttempted": false,
+      "saveAttempted": false,
+      "observations": {
+        "structureElementCount": 7,
+        "structureElementsWithAnchorId": 0,
+        "structureHandleMembership": 0,
+        "sessionHandleCount": 5,
+        "sessionParagraphHandles": 4,
+        "projectionTargetFields": ["kind", "partUri", "scope", "textPreview", "unid"],
+        "anchorInfoFields": ["contentHash", "id", "kind", "scope", "textPreview", "visibleText"],
+        "repeatedParagraphGroups": [],
+        "versionBefore": 0,
+        "versionAfter": 0
+      },
+      "bindings": [
+        {
+          "anchorId": "d7a38163-1a57-5890-b845-9c59f726e761",
+          "status": "unresolved",
+          "reason": "no_verified_source_path_to_live_session_handle"
+        },
+        {
+          "anchorId": "e62c1577-b639-57e7-83bf-713ded698cc4",
+          "status": "unresolved",
+          "reason": "no_verified_source_path_to_live_session_handle"
+        },
+        {
+          "anchorId": "ca3eaed7-087d-5ad7-a272-802feeca3358",
+          "status": "unresolved",
+          "reason": "no_verified_source_path_to_live_session_handle"
+        },
+        {
+          "anchorId": "3c63e5d3-605b-5316-8b13-3bed14b875a0",
+          "status": "unresolved",
+          "reason": "no_verified_source_path_to_live_session_handle"
+        }
+      ]
+    },
+    {
+      "fixture": "44-unicode-split-runs",
+      "sourceProjectionVerified": true,
+      "sourceAnchorCount": 3,
+      "schemaVersion": 1,
+      "engine": {
+        "name": "docxodus",
+        "packageVersion": "14.2.0",
+        "runtime": {
+          "library": "Docxodus WASM",
+          "dotnetVersion": "10.0.14",
+          "platform": "browser-wasm"
+        }
+      },
+      "inputSha256": "fa522cfd5cb9c3758c4fe5a68a7d9d091ab3773d14571bdd6233280cfe34b306",
+      "persistAnchorIds": false,
+      "status": "blocked",
+      "code": "structural_handle_bridge_unavailable",
+      "sourceBindingsValidated": false,
+      "candidateProduced": false,
+      "mutationAttempted": false,
+      "saveAttempted": false,
+      "observations": {
+        "structureElementCount": 9,
+        "structureElementsWithAnchorId": 0,
+        "structureHandleMembership": 0,
+        "sessionHandleCount": 4,
+        "sessionParagraphHandles": 3,
+        "projectionTargetFields": ["kind", "partUri", "scope", "textPreview", "unid"],
+        "anchorInfoFields": ["contentHash", "id", "kind", "scope", "textPreview", "visibleText"],
+        "repeatedParagraphGroups": [],
+        "versionBefore": 0,
+        "versionAfter": 0
+      },
+      "bindings": [
+        {
+          "anchorId": "76639072-a7f7-5820-97bd-f2a244737d10",
+          "status": "unresolved",
+          "reason": "no_verified_source_path_to_live_session_handle"
+        },
+        {
+          "anchorId": "88074057-404e-5eec-9dc3-aa223806aee4",
+          "status": "unresolved",
+          "reason": "no_verified_source_path_to_live_session_handle"
+        },
+        {
+          "anchorId": "7d1ada69-35d5-55e9-adcb-d693580521ca",
+          "status": "unresolved",
+          "reason": "no_verified_source_path_to_live_session_handle"
+        }
+      ]
+    }
+  ]
+}

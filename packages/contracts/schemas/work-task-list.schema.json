@@ -1,0 +1,18 @@
+{
+  "$id": "urn:open-legal-workbench:work-task-list:1",
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "additionalProperties": false,
+  "properties": {
+    "hasMore": { "type": "boolean" },
+    "limit": { "const": 100, "type": "number" },
+    "observedAt": { "format": "date-time", "type": "string" },
+    "scope": { "const": "current-principal-owned-authorized", "type": "string" },
+    "tasks": {
+      "items": { "$ref": "urn:open-legal-workbench:work-task:1" },
+      "maxItems": 100,
+      "type": "array"
+    }
+  },
+  "required": ["tasks", "scope", "limit", "hasMore", "observedAt"],
+  "type": "object"
+}

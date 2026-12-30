@@ -1,0 +1,87 @@
+{
+  "$id": "urn:open-legal-workbench:matter-conversation-run-status:1",
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "additionalProperties": false,
+  "properties": {
+    "attempt": { "maximum": 9007199254740991, "minimum": 0, "type": "integer" },
+    "configurationSha256": { "pattern": "^[a-f0-9]{64}$", "type": "string" },
+    "createdAt": { "format": "date-time", "type": "string" },
+    "errorCode": {
+      "anyOf": [
+        { "const": "PROCESSING_DENIED", "type": "string" },
+        { "const": "PROCESSOR_UNAVAILABLE", "type": "string" },
+        { "const": "BUDGET_UNAVAILABLE", "type": "string" },
+        { "const": "DISPATCH_OUTCOME_UNKNOWN", "type": "string" },
+        { "const": "RESPONSE_INVALID", "type": "string" },
+        { "const": "RESPONSE_LIMIT", "type": "string" },
+        { "const": "ATTEMPTS_EXHAUSTED", "type": "string" },
+        { "const": "ACCESS_REVOKED", "type": "string" },
+        { "const": "INTERNAL_ERROR", "type": "string" },
+        { "const": "PROVIDER_REFUSAL", "type": "string" },
+        { "const": "RESPONSE_INCOMPLETE", "type": "string" },
+        { "const": "PROVIDER_ERROR", "type": "string" },
+        { "const": "INVALID_RESULT", "type": "string" },
+        { "const": "INVALID_EVIDENCE", "type": "string" },
+        { "const": "VALIDATION_FAILED", "type": "string" }
+      ]
+    },
+    "id": { "format": "uuid", "type": "string" },
+    "manifestSha256": { "pattern": "^[a-f0-9]{64}$", "type": "string" },
+    "matterId": { "format": "uuid", "type": "string" },
+    "phase": {
+      "anyOf": [
+        { "const": "not-dispatched", "type": "string" },
+        { "const": "dispatching", "type": "string" },
+        { "const": "response-recorded", "type": "string" },
+        { "const": "validated", "type": "string" },
+        { "const": "unknown", "type": "string" }
+      ]
+    },
+    "profileId": {
+      "maxLength": 64,
+      "minLength": 1,
+      "pattern": "^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$",
+      "type": "string"
+    },
+    "question": {
+      "maxLength": 2000,
+      "minLength": 1,
+      "pattern": "^(?=[\\s\\S]*\\S)[^\\u0000\\uD800-\\uDFFF]*$",
+      "type": "string"
+    },
+    "requestedBy": { "format": "uuid", "type": "string" },
+    "sources": {
+      "items": { "$ref": "urn:open-legal-workbench:review-input-document:1" },
+      "maxItems": 32,
+      "minItems": 1,
+      "type": "array",
+      "uniqueItems": true
+    },
+    "status": {
+      "anyOf": [
+        { "const": "queued", "type": "string" },
+        { "const": "running", "type": "string" },
+        { "const": "completed", "type": "string" },
+        { "const": "failed", "type": "string" },
+        { "const": "cancelled", "type": "string" }
+      ]
+    },
+    "updatedAt": { "format": "date-time", "type": "string" }
+  },
+  "required": [
+    "id",
+    "matterId",
+    "requestedBy",
+    "profileId",
+    "configurationSha256",
+    "question",
+    "sources",
+    "manifestSha256",
+    "status",
+    "phase",
+    "attempt",
+    "createdAt",
+    "updatedAt"
+  ],
+  "type": "object"
+}

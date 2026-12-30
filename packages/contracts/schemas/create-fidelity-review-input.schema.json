@@ -1,0 +1,19 @@
+{
+  "$id": "urn:open-legal-workbench:create-fidelity-review-input:1",
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "additionalProperties": false,
+  "properties": {
+    "binding": { "$ref": "urn:open-legal-workbench:fidelity-binding:1" },
+    "display": {
+      "additionalProperties": false,
+      "properties": { "limitationsAcknowledged": { "type": "boolean" } },
+      "required": ["limitationsAcknowledged"],
+      "type": "object"
+    },
+    "requestId": { "format": "uuid", "type": "string" },
+    "review": { "$ref": "urn:open-legal-workbench:fidelity-observation:1" },
+    "scope": { "$ref": "urn:open-legal-workbench:fidelity-scope:1" }
+  },
+  "required": ["requestId", "binding", "scope", "review", "display"],
+  "type": "object"
+}

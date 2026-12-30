@@ -1,0 +1,2611 @@
+{
+  "schemaVersion": 1,
+  "experiment": "confined-untracked-literal-candidate-v1",
+  "harnessStatus": "passed",
+  "capabilityStatus": "passed-within-owned-confined-touched-leaf-space-profile",
+  "nodeProfileId": "linux-docx-node-wasm-v1",
+  "validatorProfileId": "linux-docx-python-candidate-v1",
+  "node": "v24.22.1",
+  "host": {
+    "platform": "linux",
+    "architecture": "x64",
+    "kernel": "6.12.113+deb13-amd64",
+    "bubblewrap": "bubblewrap 0.12.0",
+    "systemd": "systemd 257 (257.13-1~deb13u1)",
+    "python": "Python 3.13.5"
+  },
+  "engine": {
+    "sourceCommit": "ceb5cde9dfc767a6ecc4726e06456f15b1249213",
+    "sourceArchiveSha256": "dc787abb3b735a6b82ad4e0e1c4d0cc0887f237a7104b2dc1a406dec55d49515",
+    "patchSha256": "8e717fa74b0803ecabac972706926cb4dca2b1929ffb450fe4d8ca97c6565a55",
+    "profile": "upstream-release-profiled-aot-sdk10.0.301-workload10.0.300",
+    "sdkVersion": "10.0.301",
+    "workloadSet": "10.0.300",
+    "artifactCount": 227,
+    "artifactManifestSha256": "2c5f8179b26362752d8c280d9af74226013a1ad3bf436ace4911a36372cbe074"
+  },
+  "candidateRuntimeManifestSha256": "2ddfbce32d2b049f11faea1cea19b2939c5425d7117647093a48cde79b5d3185",
+  "readonlyRuntimeManifestSha256": "3adbed3382eae275ee992afff692bbc462bff90f842173f0ad1935695a1a69e3",
+  "stagedCandidateAssetCount": 246,
+  "stagedReadonlyAssetCount": 241,
+  "enforcementSources": [
+    {
+      "path": "experiments/document-engines/confined-candidate-proof/bundle.mjs",
+      "sha256": "90e3aa5091a8e2c315b2496bdbd67be95755ecb9a4f6de281661df78cf5c1e8c"
+    },
+    {
+      "path": "experiments/document-engines/confined-candidate-proof/protocol.mjs",
+      "sha256": "6594b47b733e8f4f539d80cfd15a0390c6b8dffc9427d33bda12b8e8026556bb"
+    },
+    {
+      "path": "experiments/document-engines/confined-candidate-proof/worker.mjs",
+      "sha256": "f7645145a1dea075cbe43c0aa4748accae39bd00cc791ad958f381f9541a797e"
+    },
+    {
+      "path": "experiments/document-engines/confined-candidate-proof/pipeline.mjs",
+      "sha256": "f69ab695798f11a28ce75ab2f4accb392eb7c2477efa1f20f2cf28842bb64b19"
+    },
+    {
+      "path": "experiments/document-engines/confined-candidate-proof/controls.mjs",
+      "sha256": "e051b79173860f5d7bd68d56d0ea3c14a6820b59502c6b5653fc4bbe526fb072"
+    },
+    {
+      "path": "experiments/document-engines/confined-candidate-proof/run.mjs",
+      "sha256": "31eff2e767f782adbfc6f4fb00cf46d27b5e6f5aeb3f32f39d617a5a043ee397"
+    },
+    {
+      "path": "experiments/document-engines/confined-candidate-proof/validation.mjs",
+      "sha256": "0c82cc72f46dbb0599423f958060e0955e9177eddb7c0f2a751ce0a813c21d54"
+    },
+    {
+      "path": "experiments/document-engines/confined-candidate-proof/validation_policy.mjs",
+      "sha256": "3e3a1a2d205a6a1eb0cea796e86b6214c8098e4ed9abf88567038cef1474c5b5"
+    },
+    {
+      "path": "experiments/document-engines/confined-candidate-proof/validation_worker.py",
+      "sha256": "f111a1340cc910302e29f7623cb8a775417831a91fa7a05300fee39d3eb64802"
+    },
+    {
+      "path": "experiments/document-engines/confined-candidate-proof/validation_bootstrap.py",
+      "sha256": "e376fa05bfdfdd2919f77e127f406f6da3932737c5028d51c4b263ff760d4031"
+    },
+    {
+      "path": "experiments/document-engines/confined-candidate-proof/validation_probe.py",
+      "sha256": "f8a2b525fb04e186bca2c77f26fddf5d83a82ad4f0eeadbbf21aa8f3c7a5577b"
+    },
+    {
+      "path": "experiments/document-engines/confined-runtime-proof/bundle.mjs",
+      "sha256": "4675050388524390858695ff592d70745f7a2450ea64d679254a7c0b90fbb001"
+    },
+    {
+      "path": "experiments/document-engines/confined-runtime-proof/protocol.mjs",
+      "sha256": "30643e5b6ee4155879cc0162904c05ec81fc73a9b7970a586cc2d5b6fd0554ea"
+    },
+    {
+      "path": "experiments/document-engines/confined-runtime-proof/worker.mjs",
+      "sha256": "e3f902dbe0915be7e2639cabbceb0fd19226be6e6a4330e2f1be494d18b300be"
+    },
+    {
+      "path": "experiments/document-engines/confined-runtime-proof/linux.mjs",
+      "sha256": "4581644bfb7c76f47353188308ad58a2d8c9554a22d786a20263d3333533b39b"
+    },
+    {
+      "path": "experiments/document-engines/confined-runtime-proof/supervisor.py",
+      "sha256": "b3de00763b4eee85e0dc6bd63fcd53d95b5cebfdc08902cd9ae704e1c0d09c99"
+    },
+    {
+      "path": "experiments/document-engines/confined-runtime-proof/policy.py",
+      "sha256": "4c0cbf602342122bf7e4e91a4ff8d5d38fc53f49b4c25ac864dc1c3c0cc34ce7"
+    },
+    {
+      "path": "experiments/document-engines/confined-runtime-proof/bootstrap.c",
+      "sha256": "70ae202c3bbcad265e6e1dd369fea855040a5e32e0dd4e1d65f94ff3e126a298"
+    },
+    {
+      "path": "experiments/document-engines/saved-candidate-proof/engine.mjs",
+      "sha256": "36f6dbbbd31f6f10b770d18eca05a3632c3003e9b700d58d574f236bb44535f9"
+    },
+    {
+      "path": "experiments/document-engines/saved-candidate-proof/validation.py",
+      "sha256": "4b5a9cae051b7ebbd5dc6b07d486f471fde7899a59470ab0fdcd334822ef8ec5"
+    },
+    {
+      "path": "experiments/document-engines/saved-candidate-proof/declaration.py",
+      "sha256": "025af2ac0e2381189ef4eb727ee85f300982e661e541ebebcaf2d062150cd185"
+    },
+    {
+      "path": "experiments/document-engines/live-session-proof/bindings.mjs",
+      "sha256": "56b03b1d8c79c733a0e34afa075618c7ab24b2815b541b087a7c1bf3d3453f70"
+    },
+    {
+      "path": "experiments/document-engines/live-session-proof/controls.mjs",
+      "sha256": "dacf8605f72689b605be9d8aedd42d198ac5d2ae2f859465d1d3f89a118c1e84"
+    },
+    {
+      "path": "experiments/document-engines/structural-proof/opc.py",
+      "sha256": "1b98cf012bbcfae4750306f2ff1d6e270cde2cafd0253aeb6050a7711b87a23b"
+    }
+  ],
+  "enforcementSourceSha256": "0303cc8e98762c2e3b374b90a41cb6a35d1fde3c3d9c88b8268f8e7ef51d2f46",
+  "provenanceStatus": "local-measured-source-inventory-not-a-signature",
+  "fixtureCount": 4,
+  "operationCount": 11,
+  "saveOnlyCases": 4,
+  "literalCases": 7,
+  "rawStrictPasses": 0,
+  "exactAttributeFinalPasses": 8,
+  "spacePolicyFinalPasses": 11,
+  "exactAttributeProfileStatus": "blocked",
+  "freshConfinedFinalReopens": 11,
+  "legacyFixtureHashesVerified": 40,
+  "structuralFixtureHashesVerified": 4,
+  "historicalReports": [
+    {
+      "path": "structural-proof/results/bridge-proof.json",
+      "sha256": "4d9fa1b82fa23ca13c74b6592d3a513669f2bf34f4eaeefc8ba64c16af6ee46e"
+    },
+    {
+      "path": "live-session-proof/results/live-session-proof.json",
+      "sha256": "1b0a8675e59ffcefc333255511991bf4b2cd11df3649cc8b9878a825252bed0c"
+    },
+    {
+      "path": "saved-candidate-proof/results/saved-candidate-proof.json",
+      "sha256": "d1eaaee6167b82f58f6ae7e458751dc73d008ecf07ec6795b365cd7ec7cd1f41"
+    },
+    {
+      "path": "tracked-batch-proof/results/tracked-batch-proof.json",
+      "sha256": "1c467d39e1b1a1553282b48e3472206a116e6bcf6626ec5e3718c30a8202a40a"
+    },
+    {
+      "path": "confined-runtime-proof/results/confined-runtime-proof.json",
+      "sha256": "4ec9f9250c3c0836f3cea09e1cf998b3002355967b8f0e1a8f9f68a17edb16e0"
+    }
+  ],
+  "historicalReportsModified": false,
+  "candidateBytesProduced": true,
+  "productCandidateCommitted": false,
+  "artifactApproved": false,
+  "privateHandlesRetained": false,
+  "trackedEditsVerified": false,
+  "wordCompatibilityVerified": false,
+  "scope": "Owned synthetic controls only. Raw/final bytes remain distinct; explicit declaration transform, independent strict package validation and fresh confined final-byte reopens. No product persistence, approval/download, tracked delivery, supported installation, Word acceptance or general engine adoption.",
+  "records": [
+    {
+      "id": "41-repeated-body-noop",
+      "fixture": "41-repeated-body",
+      "operation": "save-only",
+      "requestSha256": "263ce0f4866e1654c7b1e41e4b88342f8ef595ec329614c8c8d131f69bfcedcd",
+      "sourceProjectionPayloadSha256": "e537d755bd6e923e4ccde10f39f809e0be413a458f407955db012ddb0093e33e",
+      "sourceVersionId": "3ad76214-5b2c-567f-b169-70060825e04f",
+      "sourceSha256": "544d1b0611792a790c8f2660390f736e494c4eca5ff5172cce602f1644be8602",
+      "targetNodeSha256": null,
+      "rawCandidateSha256": "fd54b83dcb8508ff560f06959e9411a13458806d6640a2b5a19a784d94dce90b",
+      "rawCandidateByteLength": 2559,
+      "finalCandidateSha256": "d36842a76f3bb4e4f8968322417696029e5f8ecf864b835b0ee049600dca0e5d",
+      "finalCandidateByteLength": 2536,
+      "validationRequestSha256": "7e1fa7f494120dde7051ad1649473157e5e6a214a38b2240b37ab8d3af6aa6f1",
+      "operationSha256": "c769c10a29fc6f05ca2164d2b3ccd6668b633a29c99c9e758ec09ab09c03cdbf",
+      "rawValidation": {
+        "reason": "xml_document_metadata_changed",
+        "schemaVersion": 1,
+        "status": "refused"
+      },
+      "transform": {
+        "adapter": "utf8-declaration-label-restoration-v1",
+        "changedParts": [
+          {
+            "derivedPartSha256": "b72fb7c6b7ddde78251a352cc34e96ee796bb9215c69122de4c8ba1eb7c257f8",
+            "partUri": "/word/document.xml",
+            "rawPartSha256": "baaaf2c52a77f470d43a69954fd45cfa67f17cc55d1aa9642e6d6ba7b951ff83"
+          },
+          {
+            "derivedPartSha256": "1012de6ca783b75f6fe41b0c1e057327ec2e1119cbddda026ea8f1306493d7df",
+            "partUri": "/word/settings.xml",
+            "rawPartSha256": "811384997ac51f2e6a0b08d568ac5311d6616f52673cbcba8c3b69130590a3f8"
+          },
+          {
+            "derivedPartSha256": "cae7caba2c4f5a1c3fa2acc32bf0bb1a5761c2a34af83250e2c077c045a101ec",
+            "partUri": "/word/styles.xml",
+            "rawPartSha256": "8a2a577dcf666d72e715a06af84fbca835a034b160ce45d308a0575af0be99ff"
+          }
+        ],
+        "derivedCandidateSha256": "d36842a76f3bb4e4f8968322417696029e5f8ecf864b835b0ee049600dca0e5d",
+        "originalSha256": "544d1b0611792a790c8f2660390f736e494c4eca5ff5172cce602f1644be8602",
+        "rawCandidateSha256": "fd54b83dcb8508ff560f06959e9411a13458806d6640a2b5a19a784d94dce90b",
+        "schemaVersion": 1,
+        "status": "derived",
+        "substantiveValidationPerformed": false
+      },
+      "exactAttributeValidation": {
+        "inputSha256": "544d1b0611792a790c8f2660390f736e494c4eca5ff5172cce602f1644be8602",
+        "outputSha256": "d36842a76f3bb4e4f8968322417696029e5f8ecf864b835b0ee049600dca0e5d",
+        "partCount": 7,
+        "schemaVersion": 1,
+        "status": "passed",
+        "validator": "whole-package-noop-v1",
+        "wholePackageCompared": true,
+        "wordCompatibilityVerified": false
+      },
+      "finalValidation": {
+        "inputSha256": "544d1b0611792a790c8f2660390f736e494c4eca5ff5172cce602f1644be8602",
+        "outputSha256": "d36842a76f3bb4e4f8968322417696029e5f8ecf864b835b0ee049600dca0e5d",
+        "partCount": 7,
+        "schemaVersion": 1,
+        "status": "passed",
+        "validator": "whole-package-noop-v1",
+        "wholePackageCompared": true,
+        "wordCompatibilityVerified": false
+      },
+      "finalProjection": {
+        "inputVersionId": "a9b9e1d2-45bf-56c7-bbbf-c04f757a1d56",
+        "inputSha256": "d36842a76f3bb4e4f8968322417696029e5f8ecf864b835b0ee049600dca0e5d",
+        "projectionSha256": "1920e509581e5da9ba251ba5b756ef073a3e06534f1e78fe8c4434616e59e3f7",
+        "payloadSha256": "9cb8a2dd9811c47e2fc7f24ed2249ca9b6f4b3f29d0ab043d7cca041c202e092",
+        "anchorCount": 4,
+        "excludedCount": 0,
+        "originalAnchorIdsReused": false
+      },
+      "rebound": {
+        "inputVersionId": "a9b9e1d2-45bf-56c7-bbbf-c04f757a1d56",
+        "inputSha256": "d36842a76f3bb4e4f8968322417696029e5f8ecf864b835b0ee049600dca0e5d",
+        "resolvedBindings": 4,
+        "sourceOutOfProfileCount": 0,
+        "versionBefore": 0,
+        "versionAfter": 0,
+        "sameSessionInfoCrosscheck": true,
+        "candidateProduced": false,
+        "saveAttempted": false
+      },
+      "confinement": {
+        "mutation": {
+          "profileId": "linux-docx-node-wasm-v1",
+          "manifestSha256": "2ddfbce32d2b049f11faea1cea19b2939c5425d7117647093a48cde79b5d3185",
+          "scopeMemoryMax": 1610612736,
+          "scopeTasksMax": 96,
+          "jobMemoryMax": 1073741824,
+          "jobTasksMax": 64,
+          "cpuMax": "100000 100000",
+          "memorySwapMax": 0,
+          "wallSeconds": 20,
+          "started": true,
+          "probeStarted": false,
+          "candidateStarted": true,
+          "timedOut": false,
+          "outputLimit": false,
+          "empty": true,
+          "reaped": true,
+          "exitCode": 0,
+          "signal": null,
+          "memoryEvents": {
+            "low": 0,
+            "high": 0,
+            "max": 0,
+            "oom": 0,
+            "oom_kill": 0,
+            "oom_group_kill": 0
+          },
+          "pidsEvents": {
+            "max": 0
+          },
+          "cpuUsageUsec": 1409317,
+          "scopeStopped": true
+        },
+        "validation": {
+          "profileId": "linux-docx-python-candidate-v1",
+          "completed": true,
+          "diagnosticClean": true,
+          "started": true,
+          "reaped": true,
+          "timedOut": false,
+          "outputLimit": false,
+          "memoryAddressSpaceMax": 268435456,
+          "cpuSeconds": 3,
+          "wallMilliseconds": 5000,
+          "descriptorLimit": 32,
+          "exitCode": 0,
+          "signal": null
+        },
+        "reopen": {
+          "profileId": "linux-docx-node-wasm-v1",
+          "manifestSha256": "3adbed3382eae275ee992afff692bbc462bff90f842173f0ad1935695a1a69e3",
+          "scopeMemoryMax": 1610612736,
+          "scopeTasksMax": 96,
+          "jobMemoryMax": 1073741824,
+          "jobTasksMax": 64,
+          "cpuMax": "100000 100000",
+          "memorySwapMax": 0,
+          "wallSeconds": 20,
+          "started": true,
+          "probeStarted": false,
+          "candidateStarted": false,
+          "timedOut": false,
+          "outputLimit": false,
+          "empty": true,
+          "reaped": true,
+          "exitCode": 0,
+          "signal": null,
+          "memoryEvents": {
+            "low": 0,
+            "high": 0,
+            "max": 0,
+            "oom": 0,
+            "oom_kill": 0,
+            "oom_group_kill": 0
+          },
+          "pidsEvents": {
+            "max": 0
+          },
+          "cpuUsageUsec": 1651251,
+          "scopeStopped": true
+        }
+      },
+      "validatorIdentity": {
+        "profileId": "linux-docx-python-candidate-v1",
+        "files": [
+          {
+            "path": "./validation.mjs",
+            "sha256": "0c82cc72f46dbb0599423f958060e0955e9177eddb7c0f2a751ce0a813c21d54"
+          },
+          {
+            "path": "./validation_policy.mjs",
+            "sha256": "3e3a1a2d205a6a1eb0cea796e86b6214c8098e4ed9abf88567038cef1474c5b5"
+          },
+          {
+            "path": "./validation_worker.py",
+            "sha256": "f111a1340cc910302e29f7623cb8a775417831a91fa7a05300fee39d3eb64802"
+          },
+          {
+            "path": "./validation_bootstrap.py",
+            "sha256": "e376fa05bfdfdd2919f77e127f406f6da3932737c5028d51c4b263ff760d4031"
+          },
+          {
+            "path": "./validation_probe.py",
+            "sha256": "f8a2b525fb04e186bca2c77f26fddf5d83a82ad4f0eeadbbf21aa8f3c7a5577b"
+          },
+          {
+            "path": "../saved-candidate-proof/validation.py",
+            "sha256": "4b5a9cae051b7ebbd5dc6b07d486f471fde7899a59470ab0fdcd334822ef8ec5"
+          },
+          {
+            "path": "../saved-candidate-proof/declaration.py",
+            "sha256": "025af2ac0e2381189ef4eb727ee85f300982e661e541ebebcaf2d062150cd185"
+          },
+          {
+            "path": "../structural-proof/opc.py",
+            "sha256": "1b98cf012bbcfae4750306f2ff1d6e270cde2cafd0253aeb6050a7711b87a23b"
+          }
+        ],
+        "sourceSha256": "cd4265383f828da31cbeccfb6c77ba9567298b68835e7741c7beeab38756a51d"
+      },
+      "originalUnchanged": true,
+      "candidateProduced": true,
+      "productCandidateCommitted": false,
+      "artifactApproved": false,
+      "privateHandlesRetained": false,
+      "wordCompatibilityVerified": false
+    },
+    {
+      "id": "42-repeated-cells-noop",
+      "fixture": "42-repeated-cells",
+      "operation": "save-only",
+      "requestSha256": "4f55cacfccfe8a4adba5e2c66fe5d77bd371c3bf06a8448269d237ea7db6a1f5",
+      "sourceProjectionPayloadSha256": "de32bbb3436f3d4d915574046982e142a37aba3507b5391fe24a94b866e86722",
+      "sourceVersionId": "58ad2f9e-6aee-5339-af2b-b690234226f7",
+      "sourceSha256": "695358b171b7a4a0a100dd3bc958d579867b1bb8031297857154c60fad7a13c2",
+      "targetNodeSha256": null,
+      "rawCandidateSha256": "d1f347971543b5a88686fa85020f70f97896651626a42daa24a80161ee397448",
+      "rawCandidateByteLength": 2612,
+      "finalCandidateSha256": "061894171156be4a070daf8694eab354e525bfcd8f760f790a378656026a0c56",
+      "finalCandidateByteLength": 2589,
+      "validationRequestSha256": "e7b05a4f2c6bfc647254735ab3cc087c5c2fcf70bafa09e9673eed13f73bfa9a",
+      "operationSha256": "c769c10a29fc6f05ca2164d2b3ccd6668b633a29c99c9e758ec09ab09c03cdbf",
+      "rawValidation": {
+        "reason": "xml_document_metadata_changed",
+        "schemaVersion": 1,
+        "status": "refused"
+      },
+      "transform": {
+        "adapter": "utf8-declaration-label-restoration-v1",
+        "changedParts": [
+          {
+            "derivedPartSha256": "6da2be8a9ba1b611eb39d728423afeea35a2c61312c9f45b1a2b1ce4f5300615",
+            "partUri": "/word/document.xml",
+            "rawPartSha256": "3fc5af5fbde29a048f694eb7567c0be8ade626dbd3762eae229cb2bb5ddb58fa"
+          },
+          {
+            "derivedPartSha256": "1012de6ca783b75f6fe41b0c1e057327ec2e1119cbddda026ea8f1306493d7df",
+            "partUri": "/word/settings.xml",
+            "rawPartSha256": "811384997ac51f2e6a0b08d568ac5311d6616f52673cbcba8c3b69130590a3f8"
+          },
+          {
+            "derivedPartSha256": "cae7caba2c4f5a1c3fa2acc32bf0bb1a5761c2a34af83250e2c077c045a101ec",
+            "partUri": "/word/styles.xml",
+            "rawPartSha256": "8a2a577dcf666d72e715a06af84fbca835a034b160ce45d308a0575af0be99ff"
+          }
+        ],
+        "derivedCandidateSha256": "061894171156be4a070daf8694eab354e525bfcd8f760f790a378656026a0c56",
+        "originalSha256": "695358b171b7a4a0a100dd3bc958d579867b1bb8031297857154c60fad7a13c2",
+        "rawCandidateSha256": "d1f347971543b5a88686fa85020f70f97896651626a42daa24a80161ee397448",
+        "schemaVersion": 1,
+        "status": "derived",
+        "substantiveValidationPerformed": false
+      },
+      "exactAttributeValidation": {
+        "inputSha256": "695358b171b7a4a0a100dd3bc958d579867b1bb8031297857154c60fad7a13c2",
+        "outputSha256": "061894171156be4a070daf8694eab354e525bfcd8f760f790a378656026a0c56",
+        "partCount": 7,
+        "schemaVersion": 1,
+        "status": "passed",
+        "validator": "whole-package-noop-v1",
+        "wholePackageCompared": true,
+        "wordCompatibilityVerified": false
+      },
+      "finalValidation": {
+        "inputSha256": "695358b171b7a4a0a100dd3bc958d579867b1bb8031297857154c60fad7a13c2",
+        "outputSha256": "061894171156be4a070daf8694eab354e525bfcd8f760f790a378656026a0c56",
+        "partCount": 7,
+        "schemaVersion": 1,
+        "status": "passed",
+        "validator": "whole-package-noop-v1",
+        "wholePackageCompared": true,
+        "wordCompatibilityVerified": false
+      },
+      "finalProjection": {
+        "inputVersionId": "ba5dfa39-9eda-5db4-af49-517f13a259ef",
+        "inputSha256": "061894171156be4a070daf8694eab354e525bfcd8f760f790a378656026a0c56",
+        "projectionSha256": "1920e509581e5da9ba251ba5b756ef073a3e06534f1e78fe8c4434616e59e3f7",
+        "payloadSha256": "930323273046bb10276777dedd50d036638e82a9bb70018e1f09f2df23144a63",
+        "anchorCount": 4,
+        "excludedCount": 0,
+        "originalAnchorIdsReused": false
+      },
+      "rebound": {
+        "inputVersionId": "ba5dfa39-9eda-5db4-af49-517f13a259ef",
+        "inputSha256": "061894171156be4a070daf8694eab354e525bfcd8f760f790a378656026a0c56",
+        "resolvedBindings": 4,
+        "sourceOutOfProfileCount": 0,
+        "versionBefore": 0,
+        "versionAfter": 0,
+        "sameSessionInfoCrosscheck": true,
+        "candidateProduced": false,
+        "saveAttempted": false
+      },
+      "confinement": {
+        "mutation": {
+          "profileId": "linux-docx-node-wasm-v1",
+          "manifestSha256": "2ddfbce32d2b049f11faea1cea19b2939c5425d7117647093a48cde79b5d3185",
+          "scopeMemoryMax": 1610612736,
+          "scopeTasksMax": 96,
+          "jobMemoryMax": 1073741824,
+          "jobTasksMax": 64,
+          "cpuMax": "100000 100000",
+          "memorySwapMax": 0,
+          "wallSeconds": 20,
+          "started": true,
+          "probeStarted": false,
+          "candidateStarted": true,
+          "timedOut": false,
+          "outputLimit": false,
+          "empty": true,
+          "reaped": true,
+          "exitCode": 0,
+          "signal": null,
+          "memoryEvents": {
+            "low": 0,
+            "high": 0,
+            "max": 0,
+            "oom": 0,
+            "oom_kill": 0,
+            "oom_group_kill": 0
+          },
+          "pidsEvents": {
+            "max": 0
+          },
+          "cpuUsageUsec": 1398164,
+          "scopeStopped": true
+        },
+        "validation": {
+          "profileId": "linux-docx-python-candidate-v1",
+          "completed": true,
+          "diagnosticClean": true,
+          "started": true,
+          "reaped": true,
+          "timedOut": false,
+          "outputLimit": false,
+          "memoryAddressSpaceMax": 268435456,
+          "cpuSeconds": 3,
+          "wallMilliseconds": 5000,
+          "descriptorLimit": 32,
+          "exitCode": 0,
+          "signal": null
+        },
+        "reopen": {
+          "profileId": "linux-docx-node-wasm-v1",
+          "manifestSha256": "3adbed3382eae275ee992afff692bbc462bff90f842173f0ad1935695a1a69e3",
+          "scopeMemoryMax": 1610612736,
+          "scopeTasksMax": 96,
+          "jobMemoryMax": 1073741824,
+          "jobTasksMax": 64,
+          "cpuMax": "100000 100000",
+          "memorySwapMax": 0,
+          "wallSeconds": 20,
+          "started": true,
+          "probeStarted": false,
+          "candidateStarted": false,
+          "timedOut": false,
+          "outputLimit": false,
+          "empty": true,
+          "reaped": true,
+          "exitCode": 0,
+          "signal": null,
+          "memoryEvents": {
+            "low": 0,
+            "high": 0,
+            "max": 0,
+            "oom": 0,
+            "oom_kill": 0,
+            "oom_group_kill": 0
+          },
+          "pidsEvents": {
+            "max": 0
+          },
+          "cpuUsageUsec": 1646281,
+          "scopeStopped": true
+        }
+      },
+      "validatorIdentity": {
+        "profileId": "linux-docx-python-candidate-v1",
+        "files": [
+          {
+            "path": "./validation.mjs",
+            "sha256": "0c82cc72f46dbb0599423f958060e0955e9177eddb7c0f2a751ce0a813c21d54"
+          },
+          {
+            "path": "./validation_policy.mjs",
+            "sha256": "3e3a1a2d205a6a1eb0cea796e86b6214c8098e4ed9abf88567038cef1474c5b5"
+          },
+          {
+            "path": "./validation_worker.py",
+            "sha256": "f111a1340cc910302e29f7623cb8a775417831a91fa7a05300fee39d3eb64802"
+          },
+          {
+            "path": "./validation_bootstrap.py",
+            "sha256": "e376fa05bfdfdd2919f77e127f406f6da3932737c5028d51c4b263ff760d4031"
+          },
+          {
+            "path": "./validation_probe.py",
+            "sha256": "f8a2b525fb04e186bca2c77f26fddf5d83a82ad4f0eeadbbf21aa8f3c7a5577b"
+          },
+          {
+            "path": "../saved-candidate-proof/validation.py",
+            "sha256": "4b5a9cae051b7ebbd5dc6b07d486f471fde7899a59470ab0fdcd334822ef8ec5"
+          },
+          {
+            "path": "../saved-candidate-proof/declaration.py",
+            "sha256": "025af2ac0e2381189ef4eb727ee85f300982e661e541ebebcaf2d062150cd185"
+          },
+          {
+            "path": "../structural-proof/opc.py",
+            "sha256": "1b98cf012bbcfae4750306f2ff1d6e270cde2cafd0253aeb6050a7711b87a23b"
+          }
+        ],
+        "sourceSha256": "cd4265383f828da31cbeccfb6c77ba9567298b68835e7741c7beeab38756a51d"
+      },
+      "originalUnchanged": true,
+      "candidateProduced": true,
+      "productCandidateCommitted": false,
+      "artifactApproved": false,
+      "privateHandlesRetained": false,
+      "wordCompatibilityVerified": false
+    },
+    {
+      "id": "43-repeated-stories-noop",
+      "fixture": "43-repeated-stories",
+      "operation": "save-only",
+      "requestSha256": "822e01f280e7f513ce34ae58bf0e62caf9e3650b8015498e7ee9525b35f86033",
+      "sourceProjectionPayloadSha256": "70103d348b868575bf17d503cfba6fed845c31380c109c11e6133076519a07de",
+      "sourceVersionId": "a8348932-1c59-5f20-b3cd-b68680c65929",
+      "sourceSha256": "1758c2016eedcfaf9a6dba7ba3843558d869143dbdc8e3901e14c0e9af13da31",
+      "targetNodeSha256": null,
+      "rawCandidateSha256": "8aea42d68d9e513627046c1b876b97fa31676769a8d436ddb7baa434fb5caaad",
+      "rawCandidateByteLength": 2900,
+      "finalCandidateSha256": "8e42f663383f7a901be2ad8269556fc01b718f1ccd01f220a4ea9d7c395ed279",
+      "finalCandidateByteLength": 2883,
+      "validationRequestSha256": "38d92bc6e16dea442b0dd638907c47e406aaba9d5e553b12d3a04de6f81962e4",
+      "operationSha256": "c769c10a29fc6f05ca2164d2b3ccd6668b633a29c99c9e758ec09ab09c03cdbf",
+      "rawValidation": {
+        "reason": "xml_document_metadata_changed",
+        "schemaVersion": 1,
+        "status": "refused"
+      },
+      "transform": {
+        "adapter": "utf8-declaration-label-restoration-v1",
+        "changedParts": [
+          {
+            "derivedPartSha256": "e0be38d128b3f5b483477e94a0415725616f426a2f8e36d998d370f7907eaaa6",
+            "partUri": "/word/document.xml",
+            "rawPartSha256": "2cf37603cf5585975f5969a29f703b44ea39633ece5e66e94d32425f082bd73c"
+          },
+          {
+            "derivedPartSha256": "1b62416547ac31d43e092caf0923925a7c4e6d1d165e267077daa4d89f3fb901",
+            "partUri": "/word/header1.xml",
+            "rawPartSha256": "f00bb3c691baa093ae55550cae6e6dcee7f387ae17a7a5b10983d11a8e0b3424"
+          },
+          {
+            "derivedPartSha256": "1012de6ca783b75f6fe41b0c1e057327ec2e1119cbddda026ea8f1306493d7df",
+            "partUri": "/word/settings.xml",
+            "rawPartSha256": "811384997ac51f2e6a0b08d568ac5311d6616f52673cbcba8c3b69130590a3f8"
+          },
+          {
+            "derivedPartSha256": "cae7caba2c4f5a1c3fa2acc32bf0bb1a5761c2a34af83250e2c077c045a101ec",
+            "partUri": "/word/styles.xml",
+            "rawPartSha256": "8a2a577dcf666d72e715a06af84fbca835a034b160ce45d308a0575af0be99ff"
+          }
+        ],
+        "derivedCandidateSha256": "8e42f663383f7a901be2ad8269556fc01b718f1ccd01f220a4ea9d7c395ed279",
+        "originalSha256": "1758c2016eedcfaf9a6dba7ba3843558d869143dbdc8e3901e14c0e9af13da31",
+        "rawCandidateSha256": "8aea42d68d9e513627046c1b876b97fa31676769a8d436ddb7baa434fb5caaad",
+        "schemaVersion": 1,
+        "status": "derived",
+        "substantiveValidationPerformed": false
+      },
+      "exactAttributeValidation": {
+        "inputSha256": "1758c2016eedcfaf9a6dba7ba3843558d869143dbdc8e3901e14c0e9af13da31",
+        "outputSha256": "8e42f663383f7a901be2ad8269556fc01b718f1ccd01f220a4ea9d7c395ed279",
+        "partCount": 8,
+        "schemaVersion": 1,
+        "status": "passed",
+        "validator": "whole-package-noop-v1",
+        "wholePackageCompared": true,
+        "wordCompatibilityVerified": false
+      },
+      "finalValidation": {
+        "inputSha256": "1758c2016eedcfaf9a6dba7ba3843558d869143dbdc8e3901e14c0e9af13da31",
+        "outputSha256": "8e42f663383f7a901be2ad8269556fc01b718f1ccd01f220a4ea9d7c395ed279",
+        "partCount": 8,
+        "schemaVersion": 1,
+        "status": "passed",
+        "validator": "whole-package-noop-v1",
+        "wholePackageCompared": true,
+        "wordCompatibilityVerified": false
+      },
+      "finalProjection": {
+        "inputVersionId": "2b843e75-c560-5cee-b42c-8c10aeb2d0d9",
+        "inputSha256": "8e42f663383f7a901be2ad8269556fc01b718f1ccd01f220a4ea9d7c395ed279",
+        "projectionSha256": "1920e509581e5da9ba251ba5b756ef073a3e06534f1e78fe8c4434616e59e3f7",
+        "payloadSha256": "ef0aa6aff9b19446d3c2962a1602f9438e25c89cf4cca5ba2b3f7fe410e29574",
+        "anchorCount": 4,
+        "excludedCount": 0,
+        "originalAnchorIdsReused": false
+      },
+      "rebound": {
+        "inputVersionId": "2b843e75-c560-5cee-b42c-8c10aeb2d0d9",
+        "inputSha256": "8e42f663383f7a901be2ad8269556fc01b718f1ccd01f220a4ea9d7c395ed279",
+        "resolvedBindings": 3,
+        "sourceOutOfProfileCount": 1,
+        "versionBefore": 0,
+        "versionAfter": 0,
+        "sameSessionInfoCrosscheck": true,
+        "candidateProduced": false,
+        "saveAttempted": false
+      },
+      "confinement": {
+        "mutation": {
+          "profileId": "linux-docx-node-wasm-v1",
+          "manifestSha256": "2ddfbce32d2b049f11faea1cea19b2939c5425d7117647093a48cde79b5d3185",
+          "scopeMemoryMax": 1610612736,
+          "scopeTasksMax": 96,
+          "jobMemoryMax": 1073741824,
+          "jobTasksMax": 64,
+          "cpuMax": "100000 100000",
+          "memorySwapMax": 0,
+          "wallSeconds": 20,
+          "started": true,
+          "probeStarted": false,
+          "candidateStarted": true,
+          "timedOut": false,
+          "outputLimit": false,
+          "empty": true,
+          "reaped": true,
+          "exitCode": 0,
+          "signal": null,
+          "memoryEvents": {
+            "low": 0,
+            "high": 0,
+            "max": 0,
+            "oom": 0,
+            "oom_kill": 0,
+            "oom_group_kill": 0
+          },
+          "pidsEvents": {
+            "max": 0
+          },
+          "cpuUsageUsec": 1457619,
+          "scopeStopped": true
+        },
+        "validation": {
+          "profileId": "linux-docx-python-candidate-v1",
+          "completed": true,
+          "diagnosticClean": true,
+          "started": true,
+          "reaped": true,
+          "timedOut": false,
+          "outputLimit": false,
+          "memoryAddressSpaceMax": 268435456,
+          "cpuSeconds": 3,
+          "wallMilliseconds": 5000,
+          "descriptorLimit": 32,
+          "exitCode": 0,
+          "signal": null
+        },
+        "reopen": {
+          "profileId": "linux-docx-node-wasm-v1",
+          "manifestSha256": "3adbed3382eae275ee992afff692bbc462bff90f842173f0ad1935695a1a69e3",
+          "scopeMemoryMax": 1610612736,
+          "scopeTasksMax": 96,
+          "jobMemoryMax": 1073741824,
+          "jobTasksMax": 64,
+          "cpuMax": "100000 100000",
+          "memorySwapMax": 0,
+          "wallSeconds": 20,
+          "started": true,
+          "probeStarted": false,
+          "candidateStarted": false,
+          "timedOut": false,
+          "outputLimit": false,
+          "empty": true,
+          "reaped": true,
+          "exitCode": 0,
+          "signal": null,
+          "memoryEvents": {
+            "low": 0,
+            "high": 0,
+            "max": 0,
+            "oom": 0,
+            "oom_kill": 0,
+            "oom_group_kill": 0
+          },
+          "pidsEvents": {
+            "max": 0
+          },
+          "cpuUsageUsec": 1651799,
+          "scopeStopped": true
+        }
+      },
+      "validatorIdentity": {
+        "profileId": "linux-docx-python-candidate-v1",
+        "files": [
+          {
+            "path": "./validation.mjs",
+            "sha256": "0c82cc72f46dbb0599423f958060e0955e9177eddb7c0f2a751ce0a813c21d54"
+          },
+          {
+            "path": "./validation_policy.mjs",
+            "sha256": "3e3a1a2d205a6a1eb0cea796e86b6214c8098e4ed9abf88567038cef1474c5b5"
+          },
+          {
+            "path": "./validation_worker.py",
+            "sha256": "f111a1340cc910302e29f7623cb8a775417831a91fa7a05300fee39d3eb64802"
+          },
+          {
+            "path": "./validation_bootstrap.py",
+            "sha256": "e376fa05bfdfdd2919f77e127f406f6da3932737c5028d51c4b263ff760d4031"
+          },
+          {
+            "path": "./validation_probe.py",
+            "sha256": "f8a2b525fb04e186bca2c77f26fddf5d83a82ad4f0eeadbbf21aa8f3c7a5577b"
+          },
+          {
+            "path": "../saved-candidate-proof/validation.py",
+            "sha256": "4b5a9cae051b7ebbd5dc6b07d486f471fde7899a59470ab0fdcd334822ef8ec5"
+          },
+          {
+            "path": "../saved-candidate-proof/declaration.py",
+            "sha256": "025af2ac0e2381189ef4eb727ee85f300982e661e541ebebcaf2d062150cd185"
+          },
+          {
+            "path": "../structural-proof/opc.py",
+            "sha256": "1b98cf012bbcfae4750306f2ff1d6e270cde2cafd0253aeb6050a7711b87a23b"
+          }
+        ],
+        "sourceSha256": "cd4265383f828da31cbeccfb6c77ba9567298b68835e7741c7beeab38756a51d"
+      },
+      "originalUnchanged": true,
+      "candidateProduced": true,
+      "productCandidateCommitted": false,
+      "artifactApproved": false,
+      "privateHandlesRetained": false,
+      "wordCompatibilityVerified": false
+    },
+    {
+      "id": "44-unicode-split-runs-noop",
+      "fixture": "44-unicode-split-runs",
+      "operation": "save-only",
+      "requestSha256": "b79769c7e641b337c867bfd23cf0eaf21294f6fbf8e1e606f0fa9736ba98511b",
+      "sourceProjectionPayloadSha256": "5c1a743610c584f971f7f1281a63858c6e3446ea50548a33dd180de0b866be13",
+      "sourceVersionId": "689eef05-5356-5cf0-a3a4-319ff4fe5e97",
+      "sourceSha256": "fa522cfd5cb9c3758c4fe5a68a7d9d091ab3773d14571bdd6233280cfe34b306",
+      "targetNodeSha256": null,
+      "rawCandidateSha256": "254737844d011d131ea978e6d1a73c989b8c2a2d6e59a9688149af01f322452c",
+      "rawCandidateByteLength": 2590,
+      "finalCandidateSha256": "e3a7b85f3c38916383f4dbb15083bb0f6bc4598e327543c16ca3c7f00e55b890",
+      "finalCandidateByteLength": 2568,
+      "validationRequestSha256": "704933cccbadbf3c9772b33632326b848c486ced428b4fe9f0507d52ba2690e5",
+      "operationSha256": "c769c10a29fc6f05ca2164d2b3ccd6668b633a29c99c9e758ec09ab09c03cdbf",
+      "rawValidation": {
+        "reason": "xml_document_metadata_changed",
+        "schemaVersion": 1,
+        "status": "refused"
+      },
+      "transform": {
+        "adapter": "utf8-declaration-label-restoration-v1",
+        "changedParts": [
+          {
+            "derivedPartSha256": "de4c034ae72ce967e89099d5c1f58ef4160e9b05a4ffa962a1f913ea7e99a726",
+            "partUri": "/word/document.xml",
+            "rawPartSha256": "a25023481bedffece181b5277a762a85bdc237dc4df6a74d5e6d4c3628f8eceb"
+          },
+          {
+            "derivedPartSha256": "1012de6ca783b75f6fe41b0c1e057327ec2e1119cbddda026ea8f1306493d7df",
+            "partUri": "/word/settings.xml",
+            "rawPartSha256": "811384997ac51f2e6a0b08d568ac5311d6616f52673cbcba8c3b69130590a3f8"
+          },
+          {
+            "derivedPartSha256": "cae7caba2c4f5a1c3fa2acc32bf0bb1a5761c2a34af83250e2c077c045a101ec",
+            "partUri": "/word/styles.xml",
+            "rawPartSha256": "8a2a577dcf666d72e715a06af84fbca835a034b160ce45d308a0575af0be99ff"
+          }
+        ],
+        "derivedCandidateSha256": "e3a7b85f3c38916383f4dbb15083bb0f6bc4598e327543c16ca3c7f00e55b890",
+        "originalSha256": "fa522cfd5cb9c3758c4fe5a68a7d9d091ab3773d14571bdd6233280cfe34b306",
+        "rawCandidateSha256": "254737844d011d131ea978e6d1a73c989b8c2a2d6e59a9688149af01f322452c",
+        "schemaVersion": 1,
+        "status": "derived",
+        "substantiveValidationPerformed": false
+      },
+      "exactAttributeValidation": {
+        "inputSha256": "fa522cfd5cb9c3758c4fe5a68a7d9d091ab3773d14571bdd6233280cfe34b306",
+        "outputSha256": "e3a7b85f3c38916383f4dbb15083bb0f6bc4598e327543c16ca3c7f00e55b890",
+        "partCount": 7,
+        "schemaVersion": 1,
+        "status": "passed",
+        "validator": "whole-package-noop-v1",
+        "wholePackageCompared": true,
+        "wordCompatibilityVerified": false
+      },
+      "finalValidation": {
+        "inputSha256": "fa522cfd5cb9c3758c4fe5a68a7d9d091ab3773d14571bdd6233280cfe34b306",
+        "outputSha256": "e3a7b85f3c38916383f4dbb15083bb0f6bc4598e327543c16ca3c7f00e55b890",
+        "partCount": 7,
+        "schemaVersion": 1,
+        "status": "passed",
+        "validator": "whole-package-noop-v1",
+        "wholePackageCompared": true,
+        "wordCompatibilityVerified": false
+      },
+      "finalProjection": {
+        "inputVersionId": "a74bbf60-c1d7-5b8e-b0d1-50bbdfb5534a",
+        "inputSha256": "e3a7b85f3c38916383f4dbb15083bb0f6bc4598e327543c16ca3c7f00e55b890",
+        "projectionSha256": "1920e509581e5da9ba251ba5b756ef073a3e06534f1e78fe8c4434616e59e3f7",
+        "payloadSha256": "34736e30ed5f7c04fd46c3ea3f715a052f35981fe2e39063497e5c0959a6247e",
+        "anchorCount": 3,
+        "excludedCount": 0,
+        "originalAnchorIdsReused": false
+      },
+      "rebound": {
+        "inputVersionId": "a74bbf60-c1d7-5b8e-b0d1-50bbdfb5534a",
+        "inputSha256": "e3a7b85f3c38916383f4dbb15083bb0f6bc4598e327543c16ca3c7f00e55b890",
+        "resolvedBindings": 3,
+        "sourceOutOfProfileCount": 0,
+        "versionBefore": 0,
+        "versionAfter": 0,
+        "sameSessionInfoCrosscheck": true,
+        "candidateProduced": false,
+        "saveAttempted": false
+      },
+      "confinement": {
+        "mutation": {
+          "profileId": "linux-docx-node-wasm-v1",
+          "manifestSha256": "2ddfbce32d2b049f11faea1cea19b2939c5425d7117647093a48cde79b5d3185",
+          "scopeMemoryMax": 1610612736,
+          "scopeTasksMax": 96,
+          "jobMemoryMax": 1073741824,
+          "jobTasksMax": 64,
+          "cpuMax": "100000 100000",
+          "memorySwapMax": 0,
+          "wallSeconds": 20,
+          "started": true,
+          "probeStarted": false,
+          "candidateStarted": true,
+          "timedOut": false,
+          "outputLimit": false,
+          "empty": true,
+          "reaped": true,
+          "exitCode": 0,
+          "signal": null,
+          "memoryEvents": {
+            "low": 0,
+            "high": 0,
+            "max": 0,
+            "oom": 0,
+            "oom_kill": 0,
+            "oom_group_kill": 0
+          },
+          "pidsEvents": {
+            "max": 0
+          },
+          "cpuUsageUsec": 1451362,
+          "scopeStopped": true
+        },
+        "validation": {
+          "profileId": "linux-docx-python-candidate-v1",
+          "completed": true,
+          "diagnosticClean": true,
+          "started": true,
+          "reaped": true,
+          "timedOut": false,
+          "outputLimit": false,
+          "memoryAddressSpaceMax": 268435456,
+          "cpuSeconds": 3,
+          "wallMilliseconds": 5000,
+          "descriptorLimit": 32,
+          "exitCode": 0,
+          "signal": null
+        },
+        "reopen": {
+          "profileId": "linux-docx-node-wasm-v1",
+          "manifestSha256": "3adbed3382eae275ee992afff692bbc462bff90f842173f0ad1935695a1a69e3",
+          "scopeMemoryMax": 1610612736,
+          "scopeTasksMax": 96,
+          "jobMemoryMax": 1073741824,
+          "jobTasksMax": 64,
+          "cpuMax": "100000 100000",
+          "memorySwapMax": 0,
+          "wallSeconds": 20,
+          "started": true,
+          "probeStarted": false,
+          "candidateStarted": false,
+          "timedOut": false,
+          "outputLimit": false,
+          "empty": true,
+          "reaped": true,
+          "exitCode": 0,
+          "signal": null,
+          "memoryEvents": {
+            "low": 0,
+            "high": 0,
+            "max": 0,
+            "oom": 0,
+            "oom_kill": 0,
+            "oom_group_kill": 0
+          },
+          "pidsEvents": {
+            "max": 0
+          },
+          "cpuUsageUsec": 1650455,
+          "scopeStopped": true
+        }
+      },
+      "validatorIdentity": {
+        "profileId": "linux-docx-python-candidate-v1",
+        "files": [
+          {
+            "path": "./validation.mjs",
+            "sha256": "0c82cc72f46dbb0599423f958060e0955e9177eddb7c0f2a751ce0a813c21d54"
+          },
+          {
+            "path": "./validation_policy.mjs",
+            "sha256": "3e3a1a2d205a6a1eb0cea796e86b6214c8098e4ed9abf88567038cef1474c5b5"
+          },
+          {
+            "path": "./validation_worker.py",
+            "sha256": "f111a1340cc910302e29f7623cb8a775417831a91fa7a05300fee39d3eb64802"
+          },
+          {
+            "path": "./validation_bootstrap.py",
+            "sha256": "e376fa05bfdfdd2919f77e127f406f6da3932737c5028d51c4b263ff760d4031"
+          },
+          {
+            "path": "./validation_probe.py",
+            "sha256": "f8a2b525fb04e186bca2c77f26fddf5d83a82ad4f0eeadbbf21aa8f3c7a5577b"
+          },
+          {
+            "path": "../saved-candidate-proof/validation.py",
+            "sha256": "4b5a9cae051b7ebbd5dc6b07d486f471fde7899a59470ab0fdcd334822ef8ec5"
+          },
+          {
+            "path": "../saved-candidate-proof/declaration.py",
+            "sha256": "025af2ac0e2381189ef4eb727ee85f300982e661e541ebebcaf2d062150cd185"
+          },
+          {
+            "path": "../structural-proof/opc.py",
+            "sha256": "1b98cf012bbcfae4750306f2ff1d6e270cde2cafd0253aeb6050a7711b87a23b"
+          }
+        ],
+        "sourceSha256": "cd4265383f828da31cbeccfb6c77ba9567298b68835e7741c7beeab38756a51d"
+      },
+      "originalUnchanged": true,
+      "candidateProduced": true,
+      "productCandidateCommitted": false,
+      "artifactApproved": false,
+      "privateHandlesRetained": false,
+      "wordCompatibilityVerified": false
+    },
+    {
+      "id": "41-repeated-body-literal",
+      "fixture": "41-repeated-body",
+      "operation": "literal-edit",
+      "requestSha256": "b8e6fe8b59717e00dbf56dc5eaa434c5914246a9484ab1636c3527e577c112cf",
+      "sourceProjectionPayloadSha256": "e537d755bd6e923e4ccde10f39f809e0be413a458f407955db012ddb0093e33e",
+      "sourceVersionId": "3ad76214-5b2c-567f-b169-70060825e04f",
+      "sourceSha256": "544d1b0611792a790c8f2660390f736e494c4eca5ff5172cce602f1644be8602",
+      "targetNodeSha256": "d9b0843986b5f4690e67b3056fd7cc535f1c4fafe351fda7bafb357813fa755a",
+      "rawCandidateSha256": "c39fa04851d22cbd695fecf6a8fe749b7805c48cb0d6e9d13af676929945171f",
+      "rawCandidateByteLength": 2563,
+      "finalCandidateSha256": "442b1e15f04fa37047ab221b49fa65ef652ba089583632ea89a50f50d0463a30",
+      "finalCandidateByteLength": 2539,
+      "validationRequestSha256": "015cd185eadca6c6f4efa72451a2f1e2f76136e8d74c14112472a10f7ff470ea",
+      "operationSha256": "d73a1f405d8dc35f09a3b587c391e697e5ba7664a17b19fda32560f2556db0b5",
+      "rawValidation": {
+        "reason": "xml_document_metadata_changed",
+        "schemaVersion": 1,
+        "status": "refused"
+      },
+      "transform": {
+        "adapter": "utf8-declaration-label-restoration-v1",
+        "changedParts": [
+          {
+            "derivedPartSha256": "939e6ecab9497c262e2ad7c300063c9daa13cc1383b7ccfb5a46d039bd7549ed",
+            "partUri": "/word/document.xml",
+            "rawPartSha256": "55c1e87e273557b8edbb373a77ea4f6806747e18534f410a5d3bfb8d3eb1b565"
+          },
+          {
+            "derivedPartSha256": "1012de6ca783b75f6fe41b0c1e057327ec2e1119cbddda026ea8f1306493d7df",
+            "partUri": "/word/settings.xml",
+            "rawPartSha256": "811384997ac51f2e6a0b08d568ac5311d6616f52673cbcba8c3b69130590a3f8"
+          },
+          {
+            "derivedPartSha256": "cae7caba2c4f5a1c3fa2acc32bf0bb1a5761c2a34af83250e2c077c045a101ec",
+            "partUri": "/word/styles.xml",
+            "rawPartSha256": "8a2a577dcf666d72e715a06af84fbca835a034b160ce45d308a0575af0be99ff"
+          }
+        ],
+        "derivedCandidateSha256": "442b1e15f04fa37047ab221b49fa65ef652ba089583632ea89a50f50d0463a30",
+        "originalSha256": "544d1b0611792a790c8f2660390f736e494c4eca5ff5172cce602f1644be8602",
+        "rawCandidateSha256": "c39fa04851d22cbd695fecf6a8fe749b7805c48cb0d6e9d13af676929945171f",
+        "schemaVersion": 1,
+        "status": "derived",
+        "substantiveValidationPerformed": false
+      },
+      "exactAttributeValidation": {
+        "afterNodeSha256": "e6df1735c9b3c7f1e931f200e76a502012142084e5e3c7542fc09de942bb4d77",
+        "afterTextSha256": "8007e896990155a5d23a4c95380c8d5aea0ab11f2f22cd0a52bf276a45586b76",
+        "beforeNodeSha256": "d9b0843986b5f4690e67b3056fd7cc535f1c4fafe351fda7bafb357813fa755a",
+        "endUtf8": 39,
+        "formattingPolicy": "replacement-inherits-first-matched-run; exact original run and text-leaf topology",
+        "inputSha256": "544d1b0611792a790c8f2660390f736e494c4eca5ff5172cce602f1644be8602",
+        "intraTargetFormattingVerified": true,
+        "outputSha256": "442b1e15f04fa37047ab221b49fa65ef652ba089583632ea89a50f50d0463a30",
+        "replacementSha256": "39fa9ec190eee7b6f4dff1100d6343e10918d044c75eac8f9e9a2596173f80c9",
+        "schemaVersion": 1,
+        "scope": "one literal edit in an ordinary paragraph; exact package delta and unchanged run structure; not Word compatibility",
+        "startUtf8": 37,
+        "status": "passed",
+        "targetPartUri": "/word/document.xml",
+        "validator": "literal-first-matched-run-exact-topology-v1",
+        "wordCompatibilityVerified": false
+      },
+      "finalValidation": {
+        "afterNodeSha256": "e6df1735c9b3c7f1e931f200e76a502012142084e5e3c7542fc09de942bb4d77",
+        "afterTextSha256": "8007e896990155a5d23a4c95380c8d5aea0ab11f2f22cd0a52bf276a45586b76",
+        "beforeNodeSha256": "d9b0843986b5f4690e67b3056fd7cc535f1c4fafe351fda7bafb357813fa755a",
+        "endUtf8": 39,
+        "formattingPolicy": "replacement-inherits-first-matched-run; exact original run and text-leaf topology; xml:space=preserve required on precisely touched text leaves",
+        "inputSha256": "544d1b0611792a790c8f2660390f736e494c4eca5ff5172cce602f1644be8602",
+        "intraTargetFormattingVerified": true,
+        "outputSha256": "442b1e15f04fa37047ab221b49fa65ef652ba089583632ea89a50f50d0463a30",
+        "replacementSha256": "39fa9ec190eee7b6f4dff1100d6343e10918d044c75eac8f9e9a2596173f80c9",
+        "schemaVersion": 1,
+        "scope": "one literal edit in an ordinary paragraph; exact package delta and unchanged run structure; not Word compatibility; explicit touched-leaf whitespace policy with ambiguous original whitespace refused",
+        "startUtf8": 37,
+        "status": "passed",
+        "targetPartUri": "/word/document.xml",
+        "validator": "literal-touched-leaf-space-preserve-v2",
+        "wordCompatibilityVerified": false
+      },
+      "finalProjection": {
+        "inputVersionId": "86219635-7552-5d7e-beb7-d5535d3cd9ab",
+        "inputSha256": "442b1e15f04fa37047ab221b49fa65ef652ba089583632ea89a50f50d0463a30",
+        "projectionSha256": "1920e509581e5da9ba251ba5b756ef073a3e06534f1e78fe8c4434616e59e3f7",
+        "payloadSha256": "4269790daddd6ed05069d4cb075d2ddc7be6add271209ab59304f525c7c07356",
+        "anchorCount": 4,
+        "excludedCount": 0,
+        "originalAnchorIdsReused": false
+      },
+      "rebound": {
+        "inputVersionId": "86219635-7552-5d7e-beb7-d5535d3cd9ab",
+        "inputSha256": "442b1e15f04fa37047ab221b49fa65ef652ba089583632ea89a50f50d0463a30",
+        "resolvedBindings": 4,
+        "sourceOutOfProfileCount": 0,
+        "versionBefore": 0,
+        "versionAfter": 0,
+        "sameSessionInfoCrosscheck": true,
+        "candidateProduced": false,
+        "saveAttempted": false
+      },
+      "confinement": {
+        "mutation": {
+          "profileId": "linux-docx-node-wasm-v1",
+          "manifestSha256": "2ddfbce32d2b049f11faea1cea19b2939c5425d7117647093a48cde79b5d3185",
+          "scopeMemoryMax": 1610612736,
+          "scopeTasksMax": 96,
+          "jobMemoryMax": 1073741824,
+          "jobTasksMax": 64,
+          "cpuMax": "100000 100000",
+          "memorySwapMax": 0,
+          "wallSeconds": 20,
+          "started": true,
+          "probeStarted": false,
+          "candidateStarted": true,
+          "timedOut": false,
+          "outputLimit": false,
+          "empty": true,
+          "reaped": true,
+          "exitCode": 0,
+          "signal": null,
+          "memoryEvents": {
+            "low": 0,
+            "high": 0,
+            "max": 0,
+            "oom": 0,
+            "oom_kill": 0,
+            "oom_group_kill": 0
+          },
+          "pidsEvents": {
+            "max": 0
+          },
+          "cpuUsageUsec": 1592062,
+          "scopeStopped": true
+        },
+        "validation": {
+          "profileId": "linux-docx-python-candidate-v1",
+          "completed": true,
+          "diagnosticClean": true,
+          "started": true,
+          "reaped": true,
+          "timedOut": false,
+          "outputLimit": false,
+          "memoryAddressSpaceMax": 268435456,
+          "cpuSeconds": 3,
+          "wallMilliseconds": 5000,
+          "descriptorLimit": 32,
+          "exitCode": 0,
+          "signal": null
+        },
+        "reopen": {
+          "profileId": "linux-docx-node-wasm-v1",
+          "manifestSha256": "3adbed3382eae275ee992afff692bbc462bff90f842173f0ad1935695a1a69e3",
+          "scopeMemoryMax": 1610612736,
+          "scopeTasksMax": 96,
+          "jobMemoryMax": 1073741824,
+          "jobTasksMax": 64,
+          "cpuMax": "100000 100000",
+          "memorySwapMax": 0,
+          "wallSeconds": 20,
+          "started": true,
+          "probeStarted": false,
+          "candidateStarted": false,
+          "timedOut": false,
+          "outputLimit": false,
+          "empty": true,
+          "reaped": true,
+          "exitCode": 0,
+          "signal": null,
+          "memoryEvents": {
+            "low": 0,
+            "high": 0,
+            "max": 0,
+            "oom": 0,
+            "oom_kill": 0,
+            "oom_group_kill": 0
+          },
+          "pidsEvents": {
+            "max": 0
+          },
+          "cpuUsageUsec": 1638052,
+          "scopeStopped": true
+        }
+      },
+      "validatorIdentity": {
+        "profileId": "linux-docx-python-candidate-v1",
+        "files": [
+          {
+            "path": "./validation.mjs",
+            "sha256": "0c82cc72f46dbb0599423f958060e0955e9177eddb7c0f2a751ce0a813c21d54"
+          },
+          {
+            "path": "./validation_policy.mjs",
+            "sha256": "3e3a1a2d205a6a1eb0cea796e86b6214c8098e4ed9abf88567038cef1474c5b5"
+          },
+          {
+            "path": "./validation_worker.py",
+            "sha256": "f111a1340cc910302e29f7623cb8a775417831a91fa7a05300fee39d3eb64802"
+          },
+          {
+            "path": "./validation_bootstrap.py",
+            "sha256": "e376fa05bfdfdd2919f77e127f406f6da3932737c5028d51c4b263ff760d4031"
+          },
+          {
+            "path": "./validation_probe.py",
+            "sha256": "f8a2b525fb04e186bca2c77f26fddf5d83a82ad4f0eeadbbf21aa8f3c7a5577b"
+          },
+          {
+            "path": "../saved-candidate-proof/validation.py",
+            "sha256": "4b5a9cae051b7ebbd5dc6b07d486f471fde7899a59470ab0fdcd334822ef8ec5"
+          },
+          {
+            "path": "../saved-candidate-proof/declaration.py",
+            "sha256": "025af2ac0e2381189ef4eb727ee85f300982e661e541ebebcaf2d062150cd185"
+          },
+          {
+            "path": "../structural-proof/opc.py",
+            "sha256": "1b98cf012bbcfae4750306f2ff1d6e270cde2cafd0253aeb6050a7711b87a23b"
+          }
+        ],
+        "sourceSha256": "cd4265383f828da31cbeccfb6c77ba9567298b68835e7741c7beeab38756a51d"
+      },
+      "originalUnchanged": true,
+      "candidateProduced": true,
+      "productCandidateCommitted": false,
+      "artifactApproved": false,
+      "privateHandlesRetained": false,
+      "wordCompatibilityVerified": false
+    },
+    {
+      "id": "42-repeated-cells-literal",
+      "fixture": "42-repeated-cells",
+      "operation": "literal-edit",
+      "requestSha256": "245b2bb8d94767cff0ecffdfb22d8b3c6bdc8c34d7b10247a0080faf9fa467a6",
+      "sourceProjectionPayloadSha256": "de32bbb3436f3d4d915574046982e142a37aba3507b5391fe24a94b866e86722",
+      "sourceVersionId": "58ad2f9e-6aee-5339-af2b-b690234226f7",
+      "sourceSha256": "695358b171b7a4a0a100dd3bc958d579867b1bb8031297857154c60fad7a13c2",
+      "targetNodeSha256": "d9b0843986b5f4690e67b3056fd7cc535f1c4fafe351fda7bafb357813fa755a",
+      "rawCandidateSha256": "4f3d241d86334cb3e9048057190aa1a607a96477e17f23d9041aca4d34a2d8b0",
+      "rawCandidateByteLength": 2618,
+      "finalCandidateSha256": "0b144ab82eb6db62e86c89017f07f9b3c8795777008cfa7ff08bb63869005794",
+      "finalCandidateByteLength": 2591,
+      "validationRequestSha256": "d7e0c22d981182ade4753f0c22c9ddb87d2fdf84e9de39f809eab0e3912cf992",
+      "operationSha256": "263c7c1ac9d99a449f820d3e658e0792dc81345838e17fc5535c6f4c5b766e20",
+      "rawValidation": {
+        "reason": "xml_document_metadata_changed",
+        "schemaVersion": 1,
+        "status": "refused"
+      },
+      "transform": {
+        "adapter": "utf8-declaration-label-restoration-v1",
+        "changedParts": [
+          {
+            "derivedPartSha256": "fb1e8ff2f8408775b4617322b7a9bc6daf1fcb0a569a831350f24bb10a8ce998",
+            "partUri": "/word/document.xml",
+            "rawPartSha256": "188b1f4cdc153b897764441917b86e8fae93632e67d42a609ab154950a06c433"
+          },
+          {
+            "derivedPartSha256": "1012de6ca783b75f6fe41b0c1e057327ec2e1119cbddda026ea8f1306493d7df",
+            "partUri": "/word/settings.xml",
+            "rawPartSha256": "811384997ac51f2e6a0b08d568ac5311d6616f52673cbcba8c3b69130590a3f8"
+          },
+          {
+            "derivedPartSha256": "cae7caba2c4f5a1c3fa2acc32bf0bb1a5761c2a34af83250e2c077c045a101ec",
+            "partUri": "/word/styles.xml",
+            "rawPartSha256": "8a2a577dcf666d72e715a06af84fbca835a034b160ce45d308a0575af0be99ff"
+          }
+        ],
+        "derivedCandidateSha256": "0b144ab82eb6db62e86c89017f07f9b3c8795777008cfa7ff08bb63869005794",
+        "originalSha256": "695358b171b7a4a0a100dd3bc958d579867b1bb8031297857154c60fad7a13c2",
+        "rawCandidateSha256": "4f3d241d86334cb3e9048057190aa1a607a96477e17f23d9041aca4d34a2d8b0",
+        "schemaVersion": 1,
+        "status": "derived",
+        "substantiveValidationPerformed": false
+      },
+      "exactAttributeValidation": {
+        "afterNodeSha256": "e6df1735c9b3c7f1e931f200e76a502012142084e5e3c7542fc09de942bb4d77",
+        "afterTextSha256": "8007e896990155a5d23a4c95380c8d5aea0ab11f2f22cd0a52bf276a45586b76",
+        "beforeNodeSha256": "d9b0843986b5f4690e67b3056fd7cc535f1c4fafe351fda7bafb357813fa755a",
+        "endUtf8": 39,
+        "formattingPolicy": "replacement-inherits-first-matched-run; exact original run and text-leaf topology",
+        "inputSha256": "695358b171b7a4a0a100dd3bc958d579867b1bb8031297857154c60fad7a13c2",
+        "intraTargetFormattingVerified": true,
+        "outputSha256": "0b144ab82eb6db62e86c89017f07f9b3c8795777008cfa7ff08bb63869005794",
+        "replacementSha256": "39fa9ec190eee7b6f4dff1100d6343e10918d044c75eac8f9e9a2596173f80c9",
+        "schemaVersion": 1,
+        "scope": "one literal edit in an ordinary paragraph; exact package delta and unchanged run structure; not Word compatibility",
+        "startUtf8": 37,
+        "status": "passed",
+        "targetPartUri": "/word/document.xml",
+        "validator": "literal-first-matched-run-exact-topology-v1",
+        "wordCompatibilityVerified": false
+      },
+      "finalValidation": {
+        "afterNodeSha256": "e6df1735c9b3c7f1e931f200e76a502012142084e5e3c7542fc09de942bb4d77",
+        "afterTextSha256": "8007e896990155a5d23a4c95380c8d5aea0ab11f2f22cd0a52bf276a45586b76",
+        "beforeNodeSha256": "d9b0843986b5f4690e67b3056fd7cc535f1c4fafe351fda7bafb357813fa755a",
+        "endUtf8": 39,
+        "formattingPolicy": "replacement-inherits-first-matched-run; exact original run and text-leaf topology; xml:space=preserve required on precisely touched text leaves",
+        "inputSha256": "695358b171b7a4a0a100dd3bc958d579867b1bb8031297857154c60fad7a13c2",
+        "intraTargetFormattingVerified": true,
+        "outputSha256": "0b144ab82eb6db62e86c89017f07f9b3c8795777008cfa7ff08bb63869005794",
+        "replacementSha256": "39fa9ec190eee7b6f4dff1100d6343e10918d044c75eac8f9e9a2596173f80c9",
+        "schemaVersion": 1,
+        "scope": "one literal edit in an ordinary paragraph; exact package delta and unchanged run structure; not Word compatibility; explicit touched-leaf whitespace policy with ambiguous original whitespace refused",
+        "startUtf8": 37,
+        "status": "passed",
+        "targetPartUri": "/word/document.xml",
+        "validator": "literal-touched-leaf-space-preserve-v2",
+        "wordCompatibilityVerified": false
+      },
+      "finalProjection": {
+        "inputVersionId": "5005b6b5-8bf3-5160-91a8-ff0bdf48e7ac",
+        "inputSha256": "0b144ab82eb6db62e86c89017f07f9b3c8795777008cfa7ff08bb63869005794",
+        "projectionSha256": "1920e509581e5da9ba251ba5b756ef073a3e06534f1e78fe8c4434616e59e3f7",
+        "payloadSha256": "d404c9982c20e3da3d10a7c6ec6a0bbf6b552780e0a272f4e41fdb825513f42a",
+        "anchorCount": 4,
+        "excludedCount": 0,
+        "originalAnchorIdsReused": false
+      },
+      "rebound": {
+        "inputVersionId": "5005b6b5-8bf3-5160-91a8-ff0bdf48e7ac",
+        "inputSha256": "0b144ab82eb6db62e86c89017f07f9b3c8795777008cfa7ff08bb63869005794",
+        "resolvedBindings": 4,
+        "sourceOutOfProfileCount": 0,
+        "versionBefore": 0,
+        "versionAfter": 0,
+        "sameSessionInfoCrosscheck": true,
+        "candidateProduced": false,
+        "saveAttempted": false
+      },
+      "confinement": {
+        "mutation": {
+          "profileId": "linux-docx-node-wasm-v1",
+          "manifestSha256": "2ddfbce32d2b049f11faea1cea19b2939c5425d7117647093a48cde79b5d3185",
+          "scopeMemoryMax": 1610612736,
+          "scopeTasksMax": 96,
+          "jobMemoryMax": 1073741824,
+          "jobTasksMax": 64,
+          "cpuMax": "100000 100000",
+          "memorySwapMax": 0,
+          "wallSeconds": 20,
+          "started": true,
+          "probeStarted": false,
+          "candidateStarted": true,
+          "timedOut": false,
+          "outputLimit": false,
+          "empty": true,
+          "reaped": true,
+          "exitCode": 0,
+          "signal": null,
+          "memoryEvents": {
+            "low": 0,
+            "high": 0,
+            "max": 0,
+            "oom": 0,
+            "oom_kill": 0,
+            "oom_group_kill": 0
+          },
+          "pidsEvents": {
+            "max": 0
+          },
+          "cpuUsageUsec": 1591446,
+          "scopeStopped": true
+        },
+        "validation": {
+          "profileId": "linux-docx-python-candidate-v1",
+          "completed": true,
+          "diagnosticClean": true,
+          "started": true,
+          "reaped": true,
+          "timedOut": false,
+          "outputLimit": false,
+          "memoryAddressSpaceMax": 268435456,
+          "cpuSeconds": 3,
+          "wallMilliseconds": 5000,
+          "descriptorLimit": 32,
+          "exitCode": 0,
+          "signal": null
+        },
+        "reopen": {
+          "profileId": "linux-docx-node-wasm-v1",
+          "manifestSha256": "3adbed3382eae275ee992afff692bbc462bff90f842173f0ad1935695a1a69e3",
+          "scopeMemoryMax": 1610612736,
+          "scopeTasksMax": 96,
+          "jobMemoryMax": 1073741824,
+          "jobTasksMax": 64,
+          "cpuMax": "100000 100000",
+          "memorySwapMax": 0,
+          "wallSeconds": 20,
+          "started": true,
+          "probeStarted": false,
+          "candidateStarted": false,
+          "timedOut": false,
+          "outputLimit": false,
+          "empty": true,
+          "reaped": true,
+          "exitCode": 0,
+          "signal": null,
+          "memoryEvents": {
+            "low": 0,
+            "high": 0,
+            "max": 0,
+            "oom": 0,
+            "oom_kill": 0,
+            "oom_group_kill": 0
+          },
+          "pidsEvents": {
+            "max": 0
+          },
+          "cpuUsageUsec": 1629439,
+          "scopeStopped": true
+        }
+      },
+      "validatorIdentity": {
+        "profileId": "linux-docx-python-candidate-v1",
+        "files": [
+          {
+            "path": "./validation.mjs",
+            "sha256": "0c82cc72f46dbb0599423f958060e0955e9177eddb7c0f2a751ce0a813c21d54"
+          },
+          {
+            "path": "./validation_policy.mjs",
+            "sha256": "3e3a1a2d205a6a1eb0cea796e86b6214c8098e4ed9abf88567038cef1474c5b5"
+          },
+          {
+            "path": "./validation_worker.py",
+            "sha256": "f111a1340cc910302e29f7623cb8a775417831a91fa7a05300fee39d3eb64802"
+          },
+          {
+            "path": "./validation_bootstrap.py",
+            "sha256": "e376fa05bfdfdd2919f77e127f406f6da3932737c5028d51c4b263ff760d4031"
+          },
+          {
+            "path": "./validation_probe.py",
+            "sha256": "f8a2b525fb04e186bca2c77f26fddf5d83a82ad4f0eeadbbf21aa8f3c7a5577b"
+          },
+          {
+            "path": "../saved-candidate-proof/validation.py",
+            "sha256": "4b5a9cae051b7ebbd5dc6b07d486f471fde7899a59470ab0fdcd334822ef8ec5"
+          },
+          {
+            "path": "../saved-candidate-proof/declaration.py",
+            "sha256": "025af2ac0e2381189ef4eb727ee85f300982e661e541ebebcaf2d062150cd185"
+          },
+          {
+            "path": "../structural-proof/opc.py",
+            "sha256": "1b98cf012bbcfae4750306f2ff1d6e270cde2cafd0253aeb6050a7711b87a23b"
+          }
+        ],
+        "sourceSha256": "cd4265383f828da31cbeccfb6c77ba9567298b68835e7741c7beeab38756a51d"
+      },
+      "originalUnchanged": true,
+      "candidateProduced": true,
+      "productCandidateCommitted": false,
+      "artifactApproved": false,
+      "privateHandlesRetained": false,
+      "wordCompatibilityVerified": false
+    },
+    {
+      "id": "43-repeated-stories-literal",
+      "fixture": "43-repeated-stories",
+      "operation": "literal-edit",
+      "requestSha256": "c99a00dca1fcd38cb55c16277d78187635fc11772c142cee26722834505eeffb",
+      "sourceProjectionPayloadSha256": "70103d348b868575bf17d503cfba6fed845c31380c109c11e6133076519a07de",
+      "sourceVersionId": "a8348932-1c59-5f20-b3cd-b68680c65929",
+      "sourceSha256": "1758c2016eedcfaf9a6dba7ba3843558d869143dbdc8e3901e14c0e9af13da31",
+      "targetNodeSha256": "d9b0843986b5f4690e67b3056fd7cc535f1c4fafe351fda7bafb357813fa755a",
+      "rawCandidateSha256": "69edde8a4d07d6cbb00bdcb7618663b1bd5ed0cd40c2aaca815508ed80efd1f4",
+      "rawCandidateByteLength": 2900,
+      "finalCandidateSha256": "ca71450a7884174315c4826c34773107365e1a2a2427d7a58ef87aa374cb9cf6",
+      "finalCandidateByteLength": 2883,
+      "validationRequestSha256": "211fd1cd0cda69daf1397aa75866e55c42d60a066e6e259460cb2ea881a84879",
+      "operationSha256": "6beacf3c0f01daf5f9f0a18a0742cbd5f69531d023720c540ef7a863ef0ecab3",
+      "rawValidation": {
+        "reason": "xml_document_metadata_changed",
+        "schemaVersion": 1,
+        "status": "refused"
+      },
+      "transform": {
+        "adapter": "utf8-declaration-label-restoration-v1",
+        "changedParts": [
+          {
+            "derivedPartSha256": "f8a99c0441542394341f7cd70efc826ffbf1dcc550f0e785f3d8a5c6efd28440",
+            "partUri": "/word/document.xml",
+            "rawPartSha256": "43b74b39a40568198f1d30f95a18dc3d92052c2019297a9cc0bcb1a77961b863"
+          },
+          {
+            "derivedPartSha256": "1b62416547ac31d43e092caf0923925a7c4e6d1d165e267077daa4d89f3fb901",
+            "partUri": "/word/header1.xml",
+            "rawPartSha256": "f00bb3c691baa093ae55550cae6e6dcee7f387ae17a7a5b10983d11a8e0b3424"
+          },
+          {
+            "derivedPartSha256": "1012de6ca783b75f6fe41b0c1e057327ec2e1119cbddda026ea8f1306493d7df",
+            "partUri": "/word/settings.xml",
+            "rawPartSha256": "811384997ac51f2e6a0b08d568ac5311d6616f52673cbcba8c3b69130590a3f8"
+          },
+          {
+            "derivedPartSha256": "cae7caba2c4f5a1c3fa2acc32bf0bb1a5761c2a34af83250e2c077c045a101ec",
+            "partUri": "/word/styles.xml",
+            "rawPartSha256": "8a2a577dcf666d72e715a06af84fbca835a034b160ce45d308a0575af0be99ff"
+          }
+        ],
+        "derivedCandidateSha256": "ca71450a7884174315c4826c34773107365e1a2a2427d7a58ef87aa374cb9cf6",
+        "originalSha256": "1758c2016eedcfaf9a6dba7ba3843558d869143dbdc8e3901e14c0e9af13da31",
+        "rawCandidateSha256": "69edde8a4d07d6cbb00bdcb7618663b1bd5ed0cd40c2aaca815508ed80efd1f4",
+        "schemaVersion": 1,
+        "status": "derived",
+        "substantiveValidationPerformed": false
+      },
+      "exactAttributeValidation": {
+        "afterNodeSha256": "e6df1735c9b3c7f1e931f200e76a502012142084e5e3c7542fc09de942bb4d77",
+        "afterTextSha256": "8007e896990155a5d23a4c95380c8d5aea0ab11f2f22cd0a52bf276a45586b76",
+        "beforeNodeSha256": "d9b0843986b5f4690e67b3056fd7cc535f1c4fafe351fda7bafb357813fa755a",
+        "endUtf8": 39,
+        "formattingPolicy": "replacement-inherits-first-matched-run; exact original run and text-leaf topology",
+        "inputSha256": "1758c2016eedcfaf9a6dba7ba3843558d869143dbdc8e3901e14c0e9af13da31",
+        "intraTargetFormattingVerified": true,
+        "outputSha256": "ca71450a7884174315c4826c34773107365e1a2a2427d7a58ef87aa374cb9cf6",
+        "replacementSha256": "39fa9ec190eee7b6f4dff1100d6343e10918d044c75eac8f9e9a2596173f80c9",
+        "schemaVersion": 1,
+        "scope": "one literal edit in an ordinary paragraph; exact package delta and unchanged run structure; not Word compatibility",
+        "startUtf8": 37,
+        "status": "passed",
+        "targetPartUri": "/word/document.xml",
+        "validator": "literal-first-matched-run-exact-topology-v1",
+        "wordCompatibilityVerified": false
+      },
+      "finalValidation": {
+        "afterNodeSha256": "e6df1735c9b3c7f1e931f200e76a502012142084e5e3c7542fc09de942bb4d77",
+        "afterTextSha256": "8007e896990155a5d23a4c95380c8d5aea0ab11f2f22cd0a52bf276a45586b76",
+        "beforeNodeSha256": "d9b0843986b5f4690e67b3056fd7cc535f1c4fafe351fda7bafb357813fa755a",
+        "endUtf8": 39,
+        "formattingPolicy": "replacement-inherits-first-matched-run; exact original run and text-leaf topology; xml:space=preserve required on precisely touched text leaves",
+        "inputSha256": "1758c2016eedcfaf9a6dba7ba3843558d869143dbdc8e3901e14c0e9af13da31",
+        "intraTargetFormattingVerified": true,
+        "outputSha256": "ca71450a7884174315c4826c34773107365e1a2a2427d7a58ef87aa374cb9cf6",
+        "replacementSha256": "39fa9ec190eee7b6f4dff1100d6343e10918d044c75eac8f9e9a2596173f80c9",
+        "schemaVersion": 1,
+        "scope": "one literal edit in an ordinary paragraph; exact package delta and unchanged run structure; not Word compatibility; explicit touched-leaf whitespace policy with ambiguous original whitespace refused",
+        "startUtf8": 37,
+        "status": "passed",
+        "targetPartUri": "/word/document.xml",
+        "validator": "literal-touched-leaf-space-preserve-v2",
+        "wordCompatibilityVerified": false
+      },
+      "finalProjection": {
+        "inputVersionId": "fe59704c-b1b2-593a-9dba-836a111cf5d3",
+        "inputSha256": "ca71450a7884174315c4826c34773107365e1a2a2427d7a58ef87aa374cb9cf6",
+        "projectionSha256": "1920e509581e5da9ba251ba5b756ef073a3e06534f1e78fe8c4434616e59e3f7",
+        "payloadSha256": "f39c178160cfbfb8415c4b62f57a6f414c7f2a1a15ed182bf232c64476ec68f0",
+        "anchorCount": 4,
+        "excludedCount": 0,
+        "originalAnchorIdsReused": false
+      },
+      "rebound": {
+        "inputVersionId": "fe59704c-b1b2-593a-9dba-836a111cf5d3",
+        "inputSha256": "ca71450a7884174315c4826c34773107365e1a2a2427d7a58ef87aa374cb9cf6",
+        "resolvedBindings": 3,
+        "sourceOutOfProfileCount": 1,
+        "versionBefore": 0,
+        "versionAfter": 0,
+        "sameSessionInfoCrosscheck": true,
+        "candidateProduced": false,
+        "saveAttempted": false
+      },
+      "confinement": {
+        "mutation": {
+          "profileId": "linux-docx-node-wasm-v1",
+          "manifestSha256": "2ddfbce32d2b049f11faea1cea19b2939c5425d7117647093a48cde79b5d3185",
+          "scopeMemoryMax": 1610612736,
+          "scopeTasksMax": 96,
+          "jobMemoryMax": 1073741824,
+          "jobTasksMax": 64,
+          "cpuMax": "100000 100000",
+          "memorySwapMax": 0,
+          "wallSeconds": 20,
+          "started": true,
+          "probeStarted": false,
+          "candidateStarted": true,
+          "timedOut": false,
+          "outputLimit": false,
+          "empty": true,
+          "reaped": true,
+          "exitCode": 0,
+          "signal": null,
+          "memoryEvents": {
+            "low": 0,
+            "high": 0,
+            "max": 0,
+            "oom": 0,
+            "oom_kill": 0,
+            "oom_group_kill": 0
+          },
+          "pidsEvents": {
+            "max": 0
+          },
+          "cpuUsageUsec": 1665132,
+          "scopeStopped": true
+        },
+        "validation": {
+          "profileId": "linux-docx-python-candidate-v1",
+          "completed": true,
+          "diagnosticClean": true,
+          "started": true,
+          "reaped": true,
+          "timedOut": false,
+          "outputLimit": false,
+          "memoryAddressSpaceMax": 268435456,
+          "cpuSeconds": 3,
+          "wallMilliseconds": 5000,
+          "descriptorLimit": 32,
+          "exitCode": 0,
+          "signal": null
+        },
+        "reopen": {
+          "profileId": "linux-docx-node-wasm-v1",
+          "manifestSha256": "3adbed3382eae275ee992afff692bbc462bff90f842173f0ad1935695a1a69e3",
+          "scopeMemoryMax": 1610612736,
+          "scopeTasksMax": 96,
+          "jobMemoryMax": 1073741824,
+          "jobTasksMax": 64,
+          "cpuMax": "100000 100000",
+          "memorySwapMax": 0,
+          "wallSeconds": 20,
+          "started": true,
+          "probeStarted": false,
+          "candidateStarted": false,
+          "timedOut": false,
+          "outputLimit": false,
+          "empty": true,
+          "reaped": true,
+          "exitCode": 0,
+          "signal": null,
+          "memoryEvents": {
+            "low": 0,
+            "high": 0,
+            "max": 0,
+            "oom": 0,
+            "oom_kill": 0,
+            "oom_group_kill": 0
+          },
+          "pidsEvents": {
+            "max": 0
+          },
+          "cpuUsageUsec": 1691636,
+          "scopeStopped": true
+        }
+      },
+      "validatorIdentity": {
+        "profileId": "linux-docx-python-candidate-v1",
+        "files": [
+          {
+            "path": "./validation.mjs",
+            "sha256": "0c82cc72f46dbb0599423f958060e0955e9177eddb7c0f2a751ce0a813c21d54"
+          },
+          {
+            "path": "./validation_policy.mjs",
+            "sha256": "3e3a1a2d205a6a1eb0cea796e86b6214c8098e4ed9abf88567038cef1474c5b5"
+          },
+          {
+            "path": "./validation_worker.py",
+            "sha256": "f111a1340cc910302e29f7623cb8a775417831a91fa7a05300fee39d3eb64802"
+          },
+          {
+            "path": "./validation_bootstrap.py",
+            "sha256": "e376fa05bfdfdd2919f77e127f406f6da3932737c5028d51c4b263ff760d4031"
+          },
+          {
+            "path": "./validation_probe.py",
+            "sha256": "f8a2b525fb04e186bca2c77f26fddf5d83a82ad4f0eeadbbf21aa8f3c7a5577b"
+          },
+          {
+            "path": "../saved-candidate-proof/validation.py",
+            "sha256": "4b5a9cae051b7ebbd5dc6b07d486f471fde7899a59470ab0fdcd334822ef8ec5"
+          },
+          {
+            "path": "../saved-candidate-proof/declaration.py",
+            "sha256": "025af2ac0e2381189ef4eb727ee85f300982e661e541ebebcaf2d062150cd185"
+          },
+          {
+            "path": "../structural-proof/opc.py",
+            "sha256": "1b98cf012bbcfae4750306f2ff1d6e270cde2cafd0253aeb6050a7711b87a23b"
+          }
+        ],
+        "sourceSha256": "cd4265383f828da31cbeccfb6c77ba9567298b68835e7741c7beeab38756a51d"
+      },
+      "originalUnchanged": true,
+      "candidateProduced": true,
+      "productCandidateCommitted": false,
+      "artifactApproved": false,
+      "privateHandlesRetained": false,
+      "wordCompatibilityVerified": false
+    },
+    {
+      "id": "44-unicode-split-runs-literal",
+      "fixture": "44-unicode-split-runs",
+      "operation": "literal-edit",
+      "requestSha256": "1607ab3f7123a95c39770d608fa6523db9e1ff21df9347a2db8fb82927f33a00",
+      "sourceProjectionPayloadSha256": "5c1a743610c584f971f7f1281a63858c6e3446ea50548a33dd180de0b866be13",
+      "sourceVersionId": "689eef05-5356-5cf0-a3a4-319ff4fe5e97",
+      "sourceSha256": "fa522cfd5cb9c3758c4fe5a68a7d9d091ab3773d14571bdd6233280cfe34b306",
+      "targetNodeSha256": "dacf9769598628a3e89d381e690c4f7e1fc94051af3254009455aee6c97b669e",
+      "rawCandidateSha256": "53f5bae0821b958dabd35c9708ec65f66153ce6b060beb4c0b301981d6fbf6cc",
+      "rawCandidateByteLength": 2592,
+      "finalCandidateSha256": "755939e1665baa6186feb98f72dcfaffaec21ee2c6f70ce9ab923218734ea8de",
+      "finalCandidateByteLength": 2569,
+      "validationRequestSha256": "db225d5ff2eb9d16d69da6ecbb918e0259a9d22d3f9008da8520607e3130f3a5",
+      "operationSha256": "752b8f68c69112033a801031916969560682d4899fe5ed5a56cf7c5e267f5556",
+      "rawValidation": {
+        "reason": "xml_document_metadata_changed",
+        "schemaVersion": 1,
+        "status": "refused"
+      },
+      "transform": {
+        "adapter": "utf8-declaration-label-restoration-v1",
+        "changedParts": [
+          {
+            "derivedPartSha256": "4327a7de8c7f0767072940c8db4cf87b7bc4aa3a4667b73d6aee5b38fd3301cb",
+            "partUri": "/word/document.xml",
+            "rawPartSha256": "e07627019c3289ab7548f31b58f1fe510202940579f7c53344afee249ec346a8"
+          },
+          {
+            "derivedPartSha256": "1012de6ca783b75f6fe41b0c1e057327ec2e1119cbddda026ea8f1306493d7df",
+            "partUri": "/word/settings.xml",
+            "rawPartSha256": "811384997ac51f2e6a0b08d568ac5311d6616f52673cbcba8c3b69130590a3f8"
+          },
+          {
+            "derivedPartSha256": "cae7caba2c4f5a1c3fa2acc32bf0bb1a5761c2a34af83250e2c077c045a101ec",
+            "partUri": "/word/styles.xml",
+            "rawPartSha256": "8a2a577dcf666d72e715a06af84fbca835a034b160ce45d308a0575af0be99ff"
+          }
+        ],
+        "derivedCandidateSha256": "755939e1665baa6186feb98f72dcfaffaec21ee2c6f70ce9ab923218734ea8de",
+        "originalSha256": "fa522cfd5cb9c3758c4fe5a68a7d9d091ab3773d14571bdd6233280cfe34b306",
+        "rawCandidateSha256": "53f5bae0821b958dabd35c9708ec65f66153ce6b060beb4c0b301981d6fbf6cc",
+        "schemaVersion": 1,
+        "status": "derived",
+        "substantiveValidationPerformed": false
+      },
+      "exactAttributeValidation": {
+        "reason": "intra_target_changed",
+        "schemaVersion": 1,
+        "status": "refused"
+      },
+      "finalValidation": {
+        "afterNodeSha256": "728c28c5984810fff1ec9895894791babdbd5c6a96dba9da3061f25059014e28",
+        "afterTextSha256": "387fa1e148fa0a6e5b02258247be8db2dfaaced148abf2a393800a9f0612b093",
+        "beforeNodeSha256": "dacf9769598628a3e89d381e690c4f7e1fc94051af3254009455aee6c97b669e",
+        "endUtf8": 28,
+        "formattingPolicy": "replacement-inherits-first-matched-run; exact original run and text-leaf topology; xml:space=preserve required on precisely touched text leaves",
+        "inputSha256": "fa522cfd5cb9c3758c4fe5a68a7d9d091ab3773d14571bdd6233280cfe34b306",
+        "intraTargetFormattingVerified": true,
+        "outputSha256": "755939e1665baa6186feb98f72dcfaffaec21ee2c6f70ce9ab923218734ea8de",
+        "replacementSha256": "39fa9ec190eee7b6f4dff1100d6343e10918d044c75eac8f9e9a2596173f80c9",
+        "schemaVersion": 1,
+        "scope": "one literal edit in an ordinary paragraph; exact package delta and unchanged run structure; not Word compatibility; explicit touched-leaf whitespace policy with ambiguous original whitespace refused",
+        "startUtf8": 26,
+        "status": "passed",
+        "targetPartUri": "/word/document.xml",
+        "validator": "literal-touched-leaf-space-preserve-v2",
+        "wordCompatibilityVerified": false
+      },
+      "finalProjection": {
+        "inputVersionId": "8fddf17f-41ab-5781-8779-81c65734c325",
+        "inputSha256": "755939e1665baa6186feb98f72dcfaffaec21ee2c6f70ce9ab923218734ea8de",
+        "projectionSha256": "1920e509581e5da9ba251ba5b756ef073a3e06534f1e78fe8c4434616e59e3f7",
+        "payloadSha256": "d079beb65b4a9f16d66c6fc27be180a64852465777e1182be132940d6c1c91d5",
+        "anchorCount": 3,
+        "excludedCount": 0,
+        "originalAnchorIdsReused": false
+      },
+      "rebound": {
+        "inputVersionId": "8fddf17f-41ab-5781-8779-81c65734c325",
+        "inputSha256": "755939e1665baa6186feb98f72dcfaffaec21ee2c6f70ce9ab923218734ea8de",
+        "resolvedBindings": 3,
+        "sourceOutOfProfileCount": 0,
+        "versionBefore": 0,
+        "versionAfter": 0,
+        "sameSessionInfoCrosscheck": true,
+        "candidateProduced": false,
+        "saveAttempted": false
+      },
+      "confinement": {
+        "mutation": {
+          "profileId": "linux-docx-node-wasm-v1",
+          "manifestSha256": "2ddfbce32d2b049f11faea1cea19b2939c5425d7117647093a48cde79b5d3185",
+          "scopeMemoryMax": 1610612736,
+          "scopeTasksMax": 96,
+          "jobMemoryMax": 1073741824,
+          "jobTasksMax": 64,
+          "cpuMax": "100000 100000",
+          "memorySwapMax": 0,
+          "wallSeconds": 20,
+          "started": true,
+          "probeStarted": false,
+          "candidateStarted": true,
+          "timedOut": false,
+          "outputLimit": false,
+          "empty": true,
+          "reaped": true,
+          "exitCode": 0,
+          "signal": null,
+          "memoryEvents": {
+            "low": 0,
+            "high": 0,
+            "max": 0,
+            "oom": 0,
+            "oom_kill": 0,
+            "oom_group_kill": 0
+          },
+          "pidsEvents": {
+            "max": 0
+          },
+          "cpuUsageUsec": 1671570,
+          "scopeStopped": true
+        },
+        "validation": {
+          "profileId": "linux-docx-python-candidate-v1",
+          "completed": true,
+          "diagnosticClean": true,
+          "started": true,
+          "reaped": true,
+          "timedOut": false,
+          "outputLimit": false,
+          "memoryAddressSpaceMax": 268435456,
+          "cpuSeconds": 3,
+          "wallMilliseconds": 5000,
+          "descriptorLimit": 32,
+          "exitCode": 0,
+          "signal": null
+        },
+        "reopen": {
+          "profileId": "linux-docx-node-wasm-v1",
+          "manifestSha256": "3adbed3382eae275ee992afff692bbc462bff90f842173f0ad1935695a1a69e3",
+          "scopeMemoryMax": 1610612736,
+          "scopeTasksMax": 96,
+          "jobMemoryMax": 1073741824,
+          "jobTasksMax": 64,
+          "cpuMax": "100000 100000",
+          "memorySwapMax": 0,
+          "wallSeconds": 20,
+          "started": true,
+          "probeStarted": false,
+          "candidateStarted": false,
+          "timedOut": false,
+          "outputLimit": false,
+          "empty": true,
+          "reaped": true,
+          "exitCode": 0,
+          "signal": null,
+          "memoryEvents": {
+            "low": 0,
+            "high": 0,
+            "max": 0,
+            "oom": 0,
+            "oom_kill": 0,
+            "oom_group_kill": 0
+          },
+          "pidsEvents": {
+            "max": 0
+          },
+          "cpuUsageUsec": 1650756,
+          "scopeStopped": true
+        }
+      },
+      "validatorIdentity": {
+        "profileId": "linux-docx-python-candidate-v1",
+        "files": [
+          {
+            "path": "./validation.mjs",
+            "sha256": "0c82cc72f46dbb0599423f958060e0955e9177eddb7c0f2a751ce0a813c21d54"
+          },
+          {
+            "path": "./validation_policy.mjs",
+            "sha256": "3e3a1a2d205a6a1eb0cea796e86b6214c8098e4ed9abf88567038cef1474c5b5"
+          },
+          {
+            "path": "./validation_worker.py",
+            "sha256": "f111a1340cc910302e29f7623cb8a775417831a91fa7a05300fee39d3eb64802"
+          },
+          {
+            "path": "./validation_bootstrap.py",
+            "sha256": "e376fa05bfdfdd2919f77e127f406f6da3932737c5028d51c4b263ff760d4031"
+          },
+          {
+            "path": "./validation_probe.py",
+            "sha256": "f8a2b525fb04e186bca2c77f26fddf5d83a82ad4f0eeadbbf21aa8f3c7a5577b"
+          },
+          {
+            "path": "../saved-candidate-proof/validation.py",
+            "sha256": "4b5a9cae051b7ebbd5dc6b07d486f471fde7899a59470ab0fdcd334822ef8ec5"
+          },
+          {
+            "path": "../saved-candidate-proof/declaration.py",
+            "sha256": "025af2ac0e2381189ef4eb727ee85f300982e661e541ebebcaf2d062150cd185"
+          },
+          {
+            "path": "../structural-proof/opc.py",
+            "sha256": "1b98cf012bbcfae4750306f2ff1d6e270cde2cafd0253aeb6050a7711b87a23b"
+          }
+        ],
+        "sourceSha256": "cd4265383f828da31cbeccfb6c77ba9567298b68835e7741c7beeab38756a51d"
+      },
+      "originalUnchanged": true,
+      "candidateProduced": true,
+      "productCandidateCommitted": false,
+      "artifactApproved": false,
+      "privateHandlesRetained": false,
+      "wordCompatibilityVerified": false
+    },
+    {
+      "id": "44-cross-run-literal",
+      "fixture": "44-unicode-split-runs",
+      "operation": "literal-edit",
+      "requestSha256": "7ae4bda000b90459e09d54d4694b975b0f80c7edcc15b882de11fb76c64c0260",
+      "sourceProjectionPayloadSha256": "5c1a743610c584f971f7f1281a63858c6e3446ea50548a33dd180de0b866be13",
+      "sourceVersionId": "689eef05-5356-5cf0-a3a4-319ff4fe5e97",
+      "sourceSha256": "fa522cfd5cb9c3758c4fe5a68a7d9d091ab3773d14571bdd6233280cfe34b306",
+      "targetNodeSha256": "dacf9769598628a3e89d381e690c4f7e1fc94051af3254009455aee6c97b669e",
+      "rawCandidateSha256": "0817a6ce0b684cbe98a415361134d2a3da3d99d13be50b3d5b1563af95e43419",
+      "rawCandidateByteLength": 2601,
+      "finalCandidateSha256": "2a54d9b5a5c50a8552c8cbdbb4936b214519cdb4e3fe4849307b09f5661db0e9",
+      "finalCandidateByteLength": 2578,
+      "validationRequestSha256": "2be198e7a37bcafe7ec8ec8297e3d24912fa264704b2683e83081f465616eee7",
+      "operationSha256": "57277dd264127cc517b00a5b4858fb01cd66507a78768e0f4bdf44d00ec9f14d",
+      "rawValidation": {
+        "reason": "xml_document_metadata_changed",
+        "schemaVersion": 1,
+        "status": "refused"
+      },
+      "transform": {
+        "adapter": "utf8-declaration-label-restoration-v1",
+        "changedParts": [
+          {
+            "derivedPartSha256": "b96109f6ed2b2b33eadcabde5d5c5cc49f006a211de2bfdc7cfca7311284c196",
+            "partUri": "/word/document.xml",
+            "rawPartSha256": "bdc881c67c61bb4ee09ca624135d7240bf7015f4d542fe136246a85bbb73bd5e"
+          },
+          {
+            "derivedPartSha256": "1012de6ca783b75f6fe41b0c1e057327ec2e1119cbddda026ea8f1306493d7df",
+            "partUri": "/word/settings.xml",
+            "rawPartSha256": "811384997ac51f2e6a0b08d568ac5311d6616f52673cbcba8c3b69130590a3f8"
+          },
+          {
+            "derivedPartSha256": "cae7caba2c4f5a1c3fa2acc32bf0bb1a5761c2a34af83250e2c077c045a101ec",
+            "partUri": "/word/styles.xml",
+            "rawPartSha256": "8a2a577dcf666d72e715a06af84fbca835a034b160ce45d308a0575af0be99ff"
+          }
+        ],
+        "derivedCandidateSha256": "2a54d9b5a5c50a8552c8cbdbb4936b214519cdb4e3fe4849307b09f5661db0e9",
+        "originalSha256": "fa522cfd5cb9c3758c4fe5a68a7d9d091ab3773d14571bdd6233280cfe34b306",
+        "rawCandidateSha256": "0817a6ce0b684cbe98a415361134d2a3da3d99d13be50b3d5b1563af95e43419",
+        "schemaVersion": 1,
+        "status": "derived",
+        "substantiveValidationPerformed": false
+      },
+      "exactAttributeValidation": {
+        "reason": "intra_target_changed",
+        "schemaVersion": 1,
+        "status": "refused"
+      },
+      "finalValidation": {
+        "afterNodeSha256": "30c456b3ccdc0ecefc153c7ac760b1caea27bf2fbf8196807019920f45b3e851",
+        "afterTextSha256": "cd172c8b44f84adb7e4eb62b18211cf743b6f864ffdc8e15fbcf6f12f0818a0b",
+        "beforeNodeSha256": "dacf9769598628a3e89d381e690c4f7e1fc94051af3254009455aee6c97b669e",
+        "endUtf8": 28,
+        "formattingPolicy": "replacement-inherits-first-matched-run; exact original run and text-leaf topology; xml:space=preserve required on precisely touched text leaves",
+        "inputSha256": "fa522cfd5cb9c3758c4fe5a68a7d9d091ab3773d14571bdd6233280cfe34b306",
+        "intraTargetFormattingVerified": true,
+        "outputSha256": "2a54d9b5a5c50a8552c8cbdbb4936b214519cdb4e3fe4849307b09f5661db0e9",
+        "replacementSha256": "0f8485b58e54e2eb54630516584da4d9e9bfd99ac9efa20d2a12be51251fe7e7",
+        "schemaVersion": 1,
+        "scope": "one literal edit in an ordinary paragraph; exact package delta and unchanged run structure; not Word compatibility; explicit touched-leaf whitespace policy with ambiguous original whitespace refused",
+        "startUtf8": 23,
+        "status": "passed",
+        "targetPartUri": "/word/document.xml",
+        "validator": "literal-touched-leaf-space-preserve-v2",
+        "wordCompatibilityVerified": false
+      },
+      "finalProjection": {
+        "inputVersionId": "1baf4dd6-1476-513b-b716-863e8c93578b",
+        "inputSha256": "2a54d9b5a5c50a8552c8cbdbb4936b214519cdb4e3fe4849307b09f5661db0e9",
+        "projectionSha256": "1920e509581e5da9ba251ba5b756ef073a3e06534f1e78fe8c4434616e59e3f7",
+        "payloadSha256": "48b7db4224e2e0beee1e2da7d3122a24498d923ac07ba4e7dfbbb81926caab66",
+        "anchorCount": 3,
+        "excludedCount": 0,
+        "originalAnchorIdsReused": false
+      },
+      "rebound": {
+        "inputVersionId": "1baf4dd6-1476-513b-b716-863e8c93578b",
+        "inputSha256": "2a54d9b5a5c50a8552c8cbdbb4936b214519cdb4e3fe4849307b09f5661db0e9",
+        "resolvedBindings": 3,
+        "sourceOutOfProfileCount": 0,
+        "versionBefore": 0,
+        "versionAfter": 0,
+        "sameSessionInfoCrosscheck": true,
+        "candidateProduced": false,
+        "saveAttempted": false
+      },
+      "confinement": {
+        "mutation": {
+          "profileId": "linux-docx-node-wasm-v1",
+          "manifestSha256": "2ddfbce32d2b049f11faea1cea19b2939c5425d7117647093a48cde79b5d3185",
+          "scopeMemoryMax": 1610612736,
+          "scopeTasksMax": 96,
+          "jobMemoryMax": 1073741824,
+          "jobTasksMax": 64,
+          "cpuMax": "100000 100000",
+          "memorySwapMax": 0,
+          "wallSeconds": 20,
+          "started": true,
+          "probeStarted": false,
+          "candidateStarted": true,
+          "timedOut": false,
+          "outputLimit": false,
+          "empty": true,
+          "reaped": true,
+          "exitCode": 0,
+          "signal": null,
+          "memoryEvents": {
+            "low": 0,
+            "high": 0,
+            "max": 0,
+            "oom": 0,
+            "oom_kill": 0,
+            "oom_group_kill": 0
+          },
+          "pidsEvents": {
+            "max": 0
+          },
+          "cpuUsageUsec": 1566924,
+          "scopeStopped": true
+        },
+        "validation": {
+          "profileId": "linux-docx-python-candidate-v1",
+          "completed": true,
+          "diagnosticClean": true,
+          "started": true,
+          "reaped": true,
+          "timedOut": false,
+          "outputLimit": false,
+          "memoryAddressSpaceMax": 268435456,
+          "cpuSeconds": 3,
+          "wallMilliseconds": 5000,
+          "descriptorLimit": 32,
+          "exitCode": 0,
+          "signal": null
+        },
+        "reopen": {
+          "profileId": "linux-docx-node-wasm-v1",
+          "manifestSha256": "3adbed3382eae275ee992afff692bbc462bff90f842173f0ad1935695a1a69e3",
+          "scopeMemoryMax": 1610612736,
+          "scopeTasksMax": 96,
+          "jobMemoryMax": 1073741824,
+          "jobTasksMax": 64,
+          "cpuMax": "100000 100000",
+          "memorySwapMax": 0,
+          "wallSeconds": 20,
+          "started": true,
+          "probeStarted": false,
+          "candidateStarted": false,
+          "timedOut": false,
+          "outputLimit": false,
+          "empty": true,
+          "reaped": true,
+          "exitCode": 0,
+          "signal": null,
+          "memoryEvents": {
+            "low": 0,
+            "high": 0,
+            "max": 0,
+            "oom": 0,
+            "oom_kill": 0,
+            "oom_group_kill": 0
+          },
+          "pidsEvents": {
+            "max": 0
+          },
+          "cpuUsageUsec": 1625246,
+          "scopeStopped": true
+        }
+      },
+      "validatorIdentity": {
+        "profileId": "linux-docx-python-candidate-v1",
+        "files": [
+          {
+            "path": "./validation.mjs",
+            "sha256": "0c82cc72f46dbb0599423f958060e0955e9177eddb7c0f2a751ce0a813c21d54"
+          },
+          {
+            "path": "./validation_policy.mjs",
+            "sha256": "3e3a1a2d205a6a1eb0cea796e86b6214c8098e4ed9abf88567038cef1474c5b5"
+          },
+          {
+            "path": "./validation_worker.py",
+            "sha256": "f111a1340cc910302e29f7623cb8a775417831a91fa7a05300fee39d3eb64802"
+          },
+          {
+            "path": "./validation_bootstrap.py",
+            "sha256": "e376fa05bfdfdd2919f77e127f406f6da3932737c5028d51c4b263ff760d4031"
+          },
+          {
+            "path": "./validation_probe.py",
+            "sha256": "f8a2b525fb04e186bca2c77f26fddf5d83a82ad4f0eeadbbf21aa8f3c7a5577b"
+          },
+          {
+            "path": "../saved-candidate-proof/validation.py",
+            "sha256": "4b5a9cae051b7ebbd5dc6b07d486f471fde7899a59470ab0fdcd334822ef8ec5"
+          },
+          {
+            "path": "../saved-candidate-proof/declaration.py",
+            "sha256": "025af2ac0e2381189ef4eb727ee85f300982e661e541ebebcaf2d062150cd185"
+          },
+          {
+            "path": "../structural-proof/opc.py",
+            "sha256": "1b98cf012bbcfae4750306f2ff1d6e270cde2cafd0253aeb6050a7711b87a23b"
+          }
+        ],
+        "sourceSha256": "cd4265383f828da31cbeccfb6c77ba9567298b68835e7741c7beeab38756a51d"
+      },
+      "originalUnchanged": true,
+      "candidateProduced": true,
+      "productCandidateCommitted": false,
+      "artifactApproved": false,
+      "privateHandlesRetained": false,
+      "wordCompatibilityVerified": false
+    },
+    {
+      "id": "44-deletion",
+      "fixture": "44-unicode-split-runs",
+      "operation": "literal-edit",
+      "requestSha256": "0c3fa35590b0b4b93c1b4bb19d0bcb17d5254113631a9311e2197225eafd7399",
+      "sourceProjectionPayloadSha256": "5c1a743610c584f971f7f1281a63858c6e3446ea50548a33dd180de0b866be13",
+      "sourceVersionId": "689eef05-5356-5cf0-a3a4-319ff4fe5e97",
+      "sourceSha256": "fa522cfd5cb9c3758c4fe5a68a7d9d091ab3773d14571bdd6233280cfe34b306",
+      "targetNodeSha256": "dacf9769598628a3e89d381e690c4f7e1fc94051af3254009455aee6c97b669e",
+      "rawCandidateSha256": "bb5cc522dae2f6ea84d5816d7de29adc68f0162256959b1bf55663aced25755d",
+      "rawCandidateByteLength": 2590,
+      "finalCandidateSha256": "7572614028070de9b9299a5322453137ff725b955f757dec0890f3b424cc9be7",
+      "finalCandidateByteLength": 2567,
+      "validationRequestSha256": "2f317d75a74279a0656e6b141218917c6e38fe1df14b86183a667e663ea078cd",
+      "operationSha256": "8a9e183ce30de1438bd40b07c9cc6c1925e3adea0b22e902ae27d59aa6d5d4e7",
+      "rawValidation": {
+        "reason": "xml_document_metadata_changed",
+        "schemaVersion": 1,
+        "status": "refused"
+      },
+      "transform": {
+        "adapter": "utf8-declaration-label-restoration-v1",
+        "changedParts": [
+          {
+            "derivedPartSha256": "a2401fb862650ac7e529bbefcd7cdba2e38712adf990fb000f0be58ff06cb757",
+            "partUri": "/word/document.xml",
+            "rawPartSha256": "ddbb067a60e01cd6d244306e68f8a618c0953e8d5ab70e5f9d722c9d3b32e2a6"
+          },
+          {
+            "derivedPartSha256": "1012de6ca783b75f6fe41b0c1e057327ec2e1119cbddda026ea8f1306493d7df",
+            "partUri": "/word/settings.xml",
+            "rawPartSha256": "811384997ac51f2e6a0b08d568ac5311d6616f52673cbcba8c3b69130590a3f8"
+          },
+          {
+            "derivedPartSha256": "cae7caba2c4f5a1c3fa2acc32bf0bb1a5761c2a34af83250e2c077c045a101ec",
+            "partUri": "/word/styles.xml",
+            "rawPartSha256": "8a2a577dcf666d72e715a06af84fbca835a034b160ce45d308a0575af0be99ff"
+          }
+        ],
+        "derivedCandidateSha256": "7572614028070de9b9299a5322453137ff725b955f757dec0890f3b424cc9be7",
+        "originalSha256": "fa522cfd5cb9c3758c4fe5a68a7d9d091ab3773d14571bdd6233280cfe34b306",
+        "rawCandidateSha256": "bb5cc522dae2f6ea84d5816d7de29adc68f0162256959b1bf55663aced25755d",
+        "schemaVersion": 1,
+        "status": "derived",
+        "substantiveValidationPerformed": false
+      },
+      "exactAttributeValidation": {
+        "reason": "intra_target_changed",
+        "schemaVersion": 1,
+        "status": "refused"
+      },
+      "finalValidation": {
+        "afterNodeSha256": "3b86573edc4c4a6f30e367807c352f8d6288fb2f7357845107d186483ec91c43",
+        "afterTextSha256": "5b6a09a026341407f72e1da183ca8510c1f5fa83a12bcaa225a139773930bf6d",
+        "beforeNodeSha256": "dacf9769598628a3e89d381e690c4f7e1fc94051af3254009455aee6c97b669e",
+        "endUtf8": 28,
+        "formattingPolicy": "replacement-inherits-first-matched-run; exact original run and text-leaf topology; xml:space=preserve required on precisely touched text leaves",
+        "inputSha256": "fa522cfd5cb9c3758c4fe5a68a7d9d091ab3773d14571bdd6233280cfe34b306",
+        "intraTargetFormattingVerified": true,
+        "outputSha256": "7572614028070de9b9299a5322453137ff725b955f757dec0890f3b424cc9be7",
+        "replacementSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "schemaVersion": 1,
+        "scope": "one literal edit in an ordinary paragraph; exact package delta and unchanged run structure; not Word compatibility; explicit touched-leaf whitespace policy with ambiguous original whitespace refused",
+        "startUtf8": 26,
+        "status": "passed",
+        "targetPartUri": "/word/document.xml",
+        "validator": "literal-touched-leaf-space-preserve-v2",
+        "wordCompatibilityVerified": false
+      },
+      "finalProjection": {
+        "inputVersionId": "a2fc6a52-56a2-5358-bb52-fd9dc7eb95e1",
+        "inputSha256": "7572614028070de9b9299a5322453137ff725b955f757dec0890f3b424cc9be7",
+        "projectionSha256": "1920e509581e5da9ba251ba5b756ef073a3e06534f1e78fe8c4434616e59e3f7",
+        "payloadSha256": "a38cfe95e845e7dfaf8f305843f786233667d07ea46dfc72fdfc78f8e4fa4b9f",
+        "anchorCount": 3,
+        "excludedCount": 0,
+        "originalAnchorIdsReused": false
+      },
+      "rebound": {
+        "inputVersionId": "a2fc6a52-56a2-5358-bb52-fd9dc7eb95e1",
+        "inputSha256": "7572614028070de9b9299a5322453137ff725b955f757dec0890f3b424cc9be7",
+        "resolvedBindings": 3,
+        "sourceOutOfProfileCount": 0,
+        "versionBefore": 0,
+        "versionAfter": 0,
+        "sameSessionInfoCrosscheck": true,
+        "candidateProduced": false,
+        "saveAttempted": false
+      },
+      "confinement": {
+        "mutation": {
+          "profileId": "linux-docx-node-wasm-v1",
+          "manifestSha256": "2ddfbce32d2b049f11faea1cea19b2939c5425d7117647093a48cde79b5d3185",
+          "scopeMemoryMax": 1610612736,
+          "scopeTasksMax": 96,
+          "jobMemoryMax": 1073741824,
+          "jobTasksMax": 64,
+          "cpuMax": "100000 100000",
+          "memorySwapMax": 0,
+          "wallSeconds": 20,
+          "started": true,
+          "probeStarted": false,
+          "candidateStarted": true,
+          "timedOut": false,
+          "outputLimit": false,
+          "empty": true,
+          "reaped": true,
+          "exitCode": 0,
+          "signal": null,
+          "memoryEvents": {
+            "low": 0,
+            "high": 0,
+            "max": 0,
+            "oom": 0,
+            "oom_kill": 0,
+            "oom_group_kill": 0
+          },
+          "pidsEvents": {
+            "max": 0
+          },
+          "cpuUsageUsec": 1503073,
+          "scopeStopped": true
+        },
+        "validation": {
+          "profileId": "linux-docx-python-candidate-v1",
+          "completed": true,
+          "diagnosticClean": true,
+          "started": true,
+          "reaped": true,
+          "timedOut": false,
+          "outputLimit": false,
+          "memoryAddressSpaceMax": 268435456,
+          "cpuSeconds": 3,
+          "wallMilliseconds": 5000,
+          "descriptorLimit": 32,
+          "exitCode": 0,
+          "signal": null
+        },
+        "reopen": {
+          "profileId": "linux-docx-node-wasm-v1",
+          "manifestSha256": "3adbed3382eae275ee992afff692bbc462bff90f842173f0ad1935695a1a69e3",
+          "scopeMemoryMax": 1610612736,
+          "scopeTasksMax": 96,
+          "jobMemoryMax": 1073741824,
+          "jobTasksMax": 64,
+          "cpuMax": "100000 100000",
+          "memorySwapMax": 0,
+          "wallSeconds": 20,
+          "started": true,
+          "probeStarted": false,
+          "candidateStarted": false,
+          "timedOut": false,
+          "outputLimit": false,
+          "empty": true,
+          "reaped": true,
+          "exitCode": 0,
+          "signal": null,
+          "memoryEvents": {
+            "low": 0,
+            "high": 0,
+            "max": 0,
+            "oom": 0,
+            "oom_kill": 0,
+            "oom_group_kill": 0
+          },
+          "pidsEvents": {
+            "max": 0
+          },
+          "cpuUsageUsec": 1660622,
+          "scopeStopped": true
+        }
+      },
+      "validatorIdentity": {
+        "profileId": "linux-docx-python-candidate-v1",
+        "files": [
+          {
+            "path": "./validation.mjs",
+            "sha256": "0c82cc72f46dbb0599423f958060e0955e9177eddb7c0f2a751ce0a813c21d54"
+          },
+          {
+            "path": "./validation_policy.mjs",
+            "sha256": "3e3a1a2d205a6a1eb0cea796e86b6214c8098e4ed9abf88567038cef1474c5b5"
+          },
+          {
+            "path": "./validation_worker.py",
+            "sha256": "f111a1340cc910302e29f7623cb8a775417831a91fa7a05300fee39d3eb64802"
+          },
+          {
+            "path": "./validation_bootstrap.py",
+            "sha256": "e376fa05bfdfdd2919f77e127f406f6da3932737c5028d51c4b263ff760d4031"
+          },
+          {
+            "path": "./validation_probe.py",
+            "sha256": "f8a2b525fb04e186bca2c77f26fddf5d83a82ad4f0eeadbbf21aa8f3c7a5577b"
+          },
+          {
+            "path": "../saved-candidate-proof/validation.py",
+            "sha256": "4b5a9cae051b7ebbd5dc6b07d486f471fde7899a59470ab0fdcd334822ef8ec5"
+          },
+          {
+            "path": "../saved-candidate-proof/declaration.py",
+            "sha256": "025af2ac0e2381189ef4eb727ee85f300982e661e541ebebcaf2d062150cd185"
+          },
+          {
+            "path": "../structural-proof/opc.py",
+            "sha256": "1b98cf012bbcfae4750306f2ff1d6e270cde2cafd0253aeb6050a7711b87a23b"
+          }
+        ],
+        "sourceSha256": "cd4265383f828da31cbeccfb6c77ba9567298b68835e7741c7beeab38756a51d"
+      },
+      "originalUnchanged": true,
+      "candidateProduced": true,
+      "productCandidateCommitted": false,
+      "artifactApproved": false,
+      "privateHandlesRetained": false,
+      "wordCompatibilityVerified": false
+    },
+    {
+      "id": "44-supplementary-scalar",
+      "fixture": "44-unicode-split-runs",
+      "operation": "literal-edit",
+      "requestSha256": "e697c3c0ac762de011ed50cf9cccd0df63b0d18d01f81c1b02c537ded0b0ecab",
+      "sourceProjectionPayloadSha256": "5c1a743610c584f971f7f1281a63858c6e3446ea50548a33dd180de0b866be13",
+      "sourceVersionId": "689eef05-5356-5cf0-a3a4-319ff4fe5e97",
+      "sourceSha256": "fa522cfd5cb9c3758c4fe5a68a7d9d091ab3773d14571bdd6233280cfe34b306",
+      "targetNodeSha256": "dacf9769598628a3e89d381e690c4f7e1fc94051af3254009455aee6c97b669e",
+      "rawCandidateSha256": "23083f53cb576481e3a90162b787c113d701ba19fdee0d54fad0557867371767",
+      "rawCandidateByteLength": 2591,
+      "finalCandidateSha256": "ca3a161075b4d67499b7c8d74d3057ed6c0f312ce006c91d5c488c137c2becc4",
+      "finalCandidateByteLength": 2569,
+      "validationRequestSha256": "49f70d7d6c668c331dd7846d62cb61649f6966ceaae204f11d99019e56bbac0a",
+      "operationSha256": "8628d2835564e956424523de225900730f63edf433052b4595bdfde32b21bd80",
+      "rawValidation": {
+        "reason": "xml_document_metadata_changed",
+        "schemaVersion": 1,
+        "status": "refused"
+      },
+      "transform": {
+        "adapter": "utf8-declaration-label-restoration-v1",
+        "changedParts": [
+          {
+            "derivedPartSha256": "4aab0054002248f32239bd0e6483a063127ddbcb917e84573ac6862de38af112",
+            "partUri": "/word/document.xml",
+            "rawPartSha256": "46bbe2f1cedac183db130ba5bc5fff58583037096aff6f950ea9b8983425cbbb"
+          },
+          {
+            "derivedPartSha256": "1012de6ca783b75f6fe41b0c1e057327ec2e1119cbddda026ea8f1306493d7df",
+            "partUri": "/word/settings.xml",
+            "rawPartSha256": "811384997ac51f2e6a0b08d568ac5311d6616f52673cbcba8c3b69130590a3f8"
+          },
+          {
+            "derivedPartSha256": "cae7caba2c4f5a1c3fa2acc32bf0bb1a5761c2a34af83250e2c077c045a101ec",
+            "partUri": "/word/styles.xml",
+            "rawPartSha256": "8a2a577dcf666d72e715a06af84fbca835a034b160ce45d308a0575af0be99ff"
+          }
+        ],
+        "derivedCandidateSha256": "ca3a161075b4d67499b7c8d74d3057ed6c0f312ce006c91d5c488c137c2becc4",
+        "originalSha256": "fa522cfd5cb9c3758c4fe5a68a7d9d091ab3773d14571bdd6233280cfe34b306",
+        "rawCandidateSha256": "23083f53cb576481e3a90162b787c113d701ba19fdee0d54fad0557867371767",
+        "schemaVersion": 1,
+        "status": "derived",
+        "substantiveValidationPerformed": false
+      },
+      "exactAttributeValidation": {
+        "afterNodeSha256": "0427dea6f25e0b2e8f267610138c908481561c492e382f7b9e255646ec98afd3",
+        "afterTextSha256": "adb735cd144991821127b4ec851c54323c8065b6f8ff03fc8b10d08db056516a",
+        "beforeNodeSha256": "dacf9769598628a3e89d381e690c4f7e1fc94051af3254009455aee6c97b669e",
+        "endUtf8": 14,
+        "formattingPolicy": "replacement-inherits-first-matched-run; exact original run and text-leaf topology",
+        "inputSha256": "fa522cfd5cb9c3758c4fe5a68a7d9d091ab3773d14571bdd6233280cfe34b306",
+        "intraTargetFormattingVerified": true,
+        "outputSha256": "ca3a161075b4d67499b7c8d74d3057ed6c0f312ce006c91d5c488c137c2becc4",
+        "replacementSha256": "8bec5de10ecaf9875ef67d4645a120a2546cbafea2b0abb25e8a9eacc12f6630",
+        "schemaVersion": 1,
+        "scope": "one literal edit in an ordinary paragraph; exact package delta and unchanged run structure; not Word compatibility",
+        "startUtf8": 10,
+        "status": "passed",
+        "targetPartUri": "/word/document.xml",
+        "validator": "literal-first-matched-run-exact-topology-v1",
+        "wordCompatibilityVerified": false
+      },
+      "finalValidation": {
+        "afterNodeSha256": "0427dea6f25e0b2e8f267610138c908481561c492e382f7b9e255646ec98afd3",
+        "afterTextSha256": "adb735cd144991821127b4ec851c54323c8065b6f8ff03fc8b10d08db056516a",
+        "beforeNodeSha256": "dacf9769598628a3e89d381e690c4f7e1fc94051af3254009455aee6c97b669e",
+        "endUtf8": 14,
+        "formattingPolicy": "replacement-inherits-first-matched-run; exact original run and text-leaf topology; xml:space=preserve required on precisely touched text leaves",
+        "inputSha256": "fa522cfd5cb9c3758c4fe5a68a7d9d091ab3773d14571bdd6233280cfe34b306",
+        "intraTargetFormattingVerified": true,
+        "outputSha256": "ca3a161075b4d67499b7c8d74d3057ed6c0f312ce006c91d5c488c137c2becc4",
+        "replacementSha256": "8bec5de10ecaf9875ef67d4645a120a2546cbafea2b0abb25e8a9eacc12f6630",
+        "schemaVersion": 1,
+        "scope": "one literal edit in an ordinary paragraph; exact package delta and unchanged run structure; not Word compatibility; explicit touched-leaf whitespace policy with ambiguous original whitespace refused",
+        "startUtf8": 10,
+        "status": "passed",
+        "targetPartUri": "/word/document.xml",
+        "validator": "literal-touched-leaf-space-preserve-v2",
+        "wordCompatibilityVerified": false
+      },
+      "finalProjection": {
+        "inputVersionId": "12d9fc8f-2ded-5941-a2e2-b2b4423a1066",
+        "inputSha256": "ca3a161075b4d67499b7c8d74d3057ed6c0f312ce006c91d5c488c137c2becc4",
+        "projectionSha256": "1920e509581e5da9ba251ba5b756ef073a3e06534f1e78fe8c4434616e59e3f7",
+        "payloadSha256": "086a195899946ceb7fed80f592ea0b614d40931d295767c701825d53a6e027bf",
+        "anchorCount": 3,
+        "excludedCount": 0,
+        "originalAnchorIdsReused": false
+      },
+      "rebound": {
+        "inputVersionId": "12d9fc8f-2ded-5941-a2e2-b2b4423a1066",
+        "inputSha256": "ca3a161075b4d67499b7c8d74d3057ed6c0f312ce006c91d5c488c137c2becc4",
+        "resolvedBindings": 3,
+        "sourceOutOfProfileCount": 0,
+        "versionBefore": 0,
+        "versionAfter": 0,
+        "sameSessionInfoCrosscheck": true,
+        "candidateProduced": false,
+        "saveAttempted": false
+      },
+      "confinement": {
+        "mutation": {
+          "profileId": "linux-docx-node-wasm-v1",
+          "manifestSha256": "2ddfbce32d2b049f11faea1cea19b2939c5425d7117647093a48cde79b5d3185",
+          "scopeMemoryMax": 1610612736,
+          "scopeTasksMax": 96,
+          "jobMemoryMax": 1073741824,
+          "jobTasksMax": 64,
+          "cpuMax": "100000 100000",
+          "memorySwapMax": 0,
+          "wallSeconds": 20,
+          "started": true,
+          "probeStarted": false,
+          "candidateStarted": true,
+          "timedOut": false,
+          "outputLimit": false,
+          "empty": true,
+          "reaped": true,
+          "exitCode": 0,
+          "signal": null,
+          "memoryEvents": {
+            "low": 0,
+            "high": 0,
+            "max": 0,
+            "oom": 0,
+            "oom_kill": 0,
+            "oom_group_kill": 0
+          },
+          "pidsEvents": {
+            "max": 0
+          },
+          "cpuUsageUsec": 1524877,
+          "scopeStopped": true
+        },
+        "validation": {
+          "profileId": "linux-docx-python-candidate-v1",
+          "completed": true,
+          "diagnosticClean": true,
+          "started": true,
+          "reaped": true,
+          "timedOut": false,
+          "outputLimit": false,
+          "memoryAddressSpaceMax": 268435456,
+          "cpuSeconds": 3,
+          "wallMilliseconds": 5000,
+          "descriptorLimit": 32,
+          "exitCode": 0,
+          "signal": null
+        },
+        "reopen": {
+          "profileId": "linux-docx-node-wasm-v1",
+          "manifestSha256": "3adbed3382eae275ee992afff692bbc462bff90f842173f0ad1935695a1a69e3",
+          "scopeMemoryMax": 1610612736,
+          "scopeTasksMax": 96,
+          "jobMemoryMax": 1073741824,
+          "jobTasksMax": 64,
+          "cpuMax": "100000 100000",
+          "memorySwapMax": 0,
+          "wallSeconds": 20,
+          "started": true,
+          "probeStarted": false,
+          "candidateStarted": false,
+          "timedOut": false,
+          "outputLimit": false,
+          "empty": true,
+          "reaped": true,
+          "exitCode": 0,
+          "signal": null,
+          "memoryEvents": {
+            "low": 0,
+            "high": 0,
+            "max": 0,
+            "oom": 0,
+            "oom_kill": 0,
+            "oom_group_kill": 0
+          },
+          "pidsEvents": {
+            "max": 0
+          },
+          "cpuUsageUsec": 1610460,
+          "scopeStopped": true
+        }
+      },
+      "validatorIdentity": {
+        "profileId": "linux-docx-python-candidate-v1",
+        "files": [
+          {
+            "path": "./validation.mjs",
+            "sha256": "0c82cc72f46dbb0599423f958060e0955e9177eddb7c0f2a751ce0a813c21d54"
+          },
+          {
+            "path": "./validation_policy.mjs",
+            "sha256": "3e3a1a2d205a6a1eb0cea796e86b6214c8098e4ed9abf88567038cef1474c5b5"
+          },
+          {
+            "path": "./validation_worker.py",
+            "sha256": "f111a1340cc910302e29f7623cb8a775417831a91fa7a05300fee39d3eb64802"
+          },
+          {
+            "path": "./validation_bootstrap.py",
+            "sha256": "e376fa05bfdfdd2919f77e127f406f6da3932737c5028d51c4b263ff760d4031"
+          },
+          {
+            "path": "./validation_probe.py",
+            "sha256": "f8a2b525fb04e186bca2c77f26fddf5d83a82ad4f0eeadbbf21aa8f3c7a5577b"
+          },
+          {
+            "path": "../saved-candidate-proof/validation.py",
+            "sha256": "4b5a9cae051b7ebbd5dc6b07d486f471fde7899a59470ab0fdcd334822ef8ec5"
+          },
+          {
+            "path": "../saved-candidate-proof/declaration.py",
+            "sha256": "025af2ac0e2381189ef4eb727ee85f300982e661e541ebebcaf2d062150cd185"
+          },
+          {
+            "path": "../structural-proof/opc.py",
+            "sha256": "1b98cf012bbcfae4750306f2ff1d6e270cde2cafd0253aeb6050a7711b87a23b"
+          }
+        ],
+        "sourceSha256": "cd4265383f828da31cbeccfb6c77ba9567298b68835e7741c7beeab38756a51d"
+      },
+      "originalUnchanged": true,
+      "candidateProduced": true,
+      "productCandidateCommitted": false,
+      "artifactApproved": false,
+      "privateHandlesRetained": false,
+      "wordCompatibilityVerified": false
+    }
+  ]
+}

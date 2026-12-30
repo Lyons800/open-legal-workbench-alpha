@@ -1,0 +1,22 @@
+{
+  "$id": "urn:open-legal-workbench:matter-note-mutation:1",
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "additionalProperties": false,
+  "properties": {
+    "note": { "$ref": "urn:open-legal-workbench:matter-note-detail:1" },
+    "receipt": {
+      "additionalProperties": false,
+      "properties": {
+        "appliedVersion": { "maximum": 100, "minimum": 1, "type": "integer" },
+        "contentSha256": { "pattern": "^[a-f0-9]{64}$", "type": "string" },
+        "noteId": { "format": "uuid", "type": "string" },
+        "operationId": { "format": "uuid", "type": "string" }
+      },
+      "required": ["operationId", "noteId", "appliedVersion", "contentSha256"],
+      "type": "object"
+    },
+    "replay": { "type": "boolean" }
+  },
+  "required": ["note", "receipt", "replay"],
+  "type": "object"
+}

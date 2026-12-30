@@ -1,0 +1,13 @@
+{
+  "$id": "urn:open-legal-workbench:edit-proposal-receipt:1",
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "additionalProperties": false,
+  "properties": {
+    "contentVersion": { "maximum": 500, "minimum": 1, "type": "integer" },
+    "operationId": { "format": "uuid", "type": "string" },
+    "proposalId": { "format": "uuid", "type": "string" },
+    "reviewRevision": { "maximum": 9007199254740991, "minimum": 1, "type": "integer" }
+  },
+  "required": ["operationId", "proposalId", "contentVersion", "reviewRevision"],
+  "type": "object"
+}

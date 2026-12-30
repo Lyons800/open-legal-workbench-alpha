@@ -1,0 +1,49 @@
+{
+  "$id": "urn:open-legal-workbench:proposal-binding-target:1",
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "additionalProperties": false,
+  "properties": {
+    "endByte": { "maximum": 2097152, "minimum": 0, "type": "integer" },
+    "nodeSha256": { "pattern": "^[a-f0-9]{64}$", "type": "string" },
+    "paragraphEndByte": { "maximum": 2097152, "minimum": 0, "type": "integer" },
+    "paragraphStartByte": { "maximum": 2097152, "minimum": 0, "type": "integer" },
+    "paragraphTextSha256": { "pattern": "^[a-f0-9]{64}$", "type": "string" },
+    "partUri": { "const": "/word/document.xml", "type": "string" },
+    "path": {
+      "items": {
+        "additionalProperties": false,
+        "properties": {
+          "localName": {
+            "anyOf": [
+              { "const": "document", "type": "string" },
+              { "const": "body", "type": "string" },
+              { "const": "p", "type": "string" }
+            ]
+          },
+          "namespaceUri": {
+            "const": "http://schemas.openxmlformats.org/wordprocessingml/2006/main",
+            "type": "string"
+          },
+          "sameNameIndex": { "maximum": 100000, "minimum": 1, "type": "integer" }
+        },
+        "required": ["namespaceUri", "localName", "sameNameIndex"],
+        "type": "object"
+      },
+      "maxItems": 3,
+      "minItems": 3,
+      "type": "array"
+    },
+    "startByte": { "maximum": 2097152, "minimum": 0, "type": "integer" }
+  },
+  "required": [
+    "partUri",
+    "path",
+    "paragraphStartByte",
+    "paragraphEndByte",
+    "startByte",
+    "endByte",
+    "paragraphTextSha256",
+    "nodeSha256"
+  ],
+  "type": "object"
+}

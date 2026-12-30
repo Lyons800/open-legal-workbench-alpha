@@ -1,0 +1,62 @@
+{
+  "$id": "urn:open-legal-workbench:firm-criteria-version:1",
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "additionalProperties": false,
+  "properties": {
+    "authorship": { "const": "independently-authored-source-free", "type": "string" },
+    "createdAt": { "format": "date-time", "type": "string" },
+    "createdBy": { "format": "uuid", "type": "string" },
+    "criteria": {
+      "items": { "$ref": "urn:open-legal-workbench:review-table-criterion:1" },
+      "maxItems": 10,
+      "minItems": 1,
+      "type": "array"
+    },
+    "firmId": { "format": "uuid", "type": "string" },
+    "instructions": {
+      "maxLength": 4000,
+      "pattern": "^[^\\u0000\\uD800-\\uDFFF]*$",
+      "type": "string"
+    },
+    "itemId": { "format": "uuid", "type": "string" },
+    "permissionStatement": {
+      "maxLength": 2000,
+      "minLength": 1,
+      "pattern": "^(?=[\\s\\S]*\\S)[^\\u0000\\uD800-\\uDFFF]*$",
+      "type": "string"
+    },
+    "provenance": {
+      "maxLength": 2000,
+      "minLength": 1,
+      "pattern": "^(?=[\\s\\S]*\\S)[^\\u0000\\uD800-\\uDFFF]*$",
+      "type": "string"
+    },
+    "schemaVersion": { "const": 1, "type": "number" },
+    "sha256": { "pattern": "^[a-f0-9]{64}$", "type": "string" },
+    "sourceDocuments": { "items": { "not": {} }, "maxItems": 0, "type": "array" },
+    "title": {
+      "maxLength": 200,
+      "minLength": 1,
+      "pattern": "^(?=[\\s\\S]*\\S)[^\\u0000\\uD800-\\uDFFF]*$",
+      "type": "string"
+    },
+    "version": { "maximum": 30, "minimum": 1, "type": "integer" }
+  },
+  "required": [
+    "schemaVersion",
+    "itemId",
+    "firmId",
+    "version",
+    "title",
+    "instructions",
+    "provenance",
+    "permissionStatement",
+    "criteria",
+    "authorship",
+    "sourceDocuments",
+    "sha256",
+    "createdBy",
+    "createdAt"
+  ],
+  "type": "object"
+}

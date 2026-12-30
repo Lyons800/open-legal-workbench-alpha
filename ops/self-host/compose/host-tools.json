@@ -1,0 +1,14 @@
+{
+  "schemaVersion": 1,
+  "platform": "linux/amd64",
+  "distribution": "Ubuntu 24.04",
+  "pythonMinimum": "3.12",
+  "dockerExecutable": "/usr/bin/docker",
+  "dockerSocket": "unix:///var/run/docker.sock",
+  "compose": {
+    "version": "5.6.1",
+    "asset": "docker-compose-linux-x86_64",
+    "sha256": "47737f4236e6d3ccea7291995203f8f018058783b4c3a9469119811a0b5db8c0",
+    "source": "https://github.com/docker/compose/releases/tag/v5.6.1"
+  }
+}

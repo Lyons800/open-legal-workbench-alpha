@@ -1,0 +1,22 @@
+{
+  "$id": "urn:open-legal-workbench:create-edit-proposal-input:1",
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "additionalProperties": false,
+  "properties": {
+    "expectedRevision": { "maximum": 9007199254740991, "minimum": 0, "type": "integer" },
+    "findingId": { "format": "uuid", "type": "string" },
+    "operationId": { "format": "uuid", "type": "string" },
+    "rationale": { "maxLength": 4000, "minLength": 1, "pattern": "\\S", "type": "string" },
+    "replacementText": { "maxLength": 12000, "type": "string" },
+    "spanId": { "format": "uuid", "type": "string" }
+  },
+  "required": [
+    "operationId",
+    "expectedRevision",
+    "findingId",
+    "spanId",
+    "replacementText",
+    "rationale"
+  ],
+  "type": "object"
+}

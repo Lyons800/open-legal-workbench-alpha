@@ -1,0 +1,34 @@
+{
+  "$id": "urn:open-legal-workbench:create-table-assistance-batch-input:1",
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "additionalProperties": false,
+  "properties": {
+    "batchId": { "format": "uuid", "type": "string" },
+    "cells": {
+      "items": {
+        "additionalProperties": false,
+        "properties": {
+          "criterionId": { "format": "uuid", "type": "string" },
+          "expectedCellRevision": { "maximum": 100, "minimum": 0, "type": "integer" },
+          "rowDocumentVersionId": { "format": "uuid", "type": "string" }
+        },
+        "required": ["rowDocumentVersionId", "criterionId", "expectedCellRevision"],
+        "type": "object"
+      },
+      "maxItems": 8,
+      "minItems": 1,
+      "type": "array",
+      "uniqueItems": true
+    },
+    "configurationSha256": { "pattern": "^[a-f0-9]{64}$", "type": "string" },
+    "operationId": { "format": "uuid", "type": "string" },
+    "profileId": {
+      "maxLength": 64,
+      "minLength": 1,
+      "pattern": "^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$",
+      "type": "string"
+    }
+  },
+  "required": ["batchId", "operationId", "profileId", "configurationSha256", "cells"],
+  "type": "object"
+}

@@ -1,0 +1,13 @@
+{
+  "$id": "urn:open-legal-workbench:mixed-source-search-input:2",
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "additionalProperties": false,
+  "properties": {
+    "after": { "$ref": "urn:open-legal-workbench:source-search-cursor:1" },
+    "profile": { "const": "mixed-docx-txt-pdf-v1", "type": "string" },
+    "query": { "maxLength": 200, "minLength": 1, "type": "string" },
+    "schemaVersion": { "const": 2, "type": "number" }
+  },
+  "required": ["schemaVersion", "profile", "query"],
+  "type": "object"
+}

@@ -1,0 +1,775 @@
+name: Container release proof
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: container-proof-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  image:
+    name: Container image build
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    outputs:
+      artifact-id: ${{ steps.transfer.outputs.artifact-id }}
+      administrator-artifact-id: ${{ steps.administrator.outputs.artifact-id }}
+    steps:
+      - name: Check out exact source head
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+      - name: Set up pinned Node
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version-file: .node-version
+      - name: Install pinned package manager and locked dependencies
+        run: |
+          npm install --global pnpm@10.20.0 --ignore-scripts
+          pnpm install --frozen-lockfile --ignore-scripts
+      - name: Assemble and stage only the verified runtime and fixed build assets
+        run: |
+          mkdir -p .artifacts
+          pnpm release:assemble --output "$GITHUB_WORKSPACE/.artifacts/container-native"
+          node scripts/container-package.mjs stage --bundle "$GITHUB_WORKSPACE/.artifacts/container-native" --output "$GITHUB_WORKSPACE/.artifacts/container-stage"
+      - name: Build the actual pinned Linux image without a checkout context
+        run: |
+          python3 scripts/test_container_apt_cache.py
+          python3 scripts/container-apt-cache.py --cache "$RUNNER_TEMP/legal-debian-apt" build \
+            --context "$GITHUB_WORKSPACE/.artifacts/container-stage/context" --bundle "$GITHUB_WORKSPACE/.artifacts/container-stage/bundle" \
+            --iidfile "$GITHUB_WORKSPACE/.artifacts/container-image-id"
+      - name: Export and bind the immutable image for another runner
+        run: |
+          mkdir -p .artifacts/container-transfer
+          node --input-type=module <<'JS'
+          import { readFile } from 'node:fs/promises';
+          import { execFileSync } from 'node:child_process';
+          import { resolve } from 'node:path';
+          import { recordContainerTransfer } from './scripts/container-transfer.mjs';
+          const directory = resolve('.artifacts/container-transfer');
+          const imageId = (await readFile('.artifacts/container-image-id', 'utf8')).trim();
+          if (!/^sha256:[a-f0-9]{64}$/.test(imageId) || imageId.length !== 71) throw new Error('Image identity refused.');
+          const sourceCommit = execFileSync('git', ['rev-parse', 'HEAD'], { encoding: 'utf8' }).trim();
+          execFileSync('docker', ['image', 'save', '--output', resolve(directory, 'image.tar'), imageId], { stdio: 'inherit' });
+          console.log(JSON.stringify(await recordContainerTransfer({ directory, imageId, sourceCommit })));
+          JS
+      - name: Transfer private test image to a fresh runner
+        id: transfer
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: container-image-${{ github.run_attempt }}
+          path: .artifacts/container-transfer/
+          compression-level: 0
+          retention-days: 1
+          if-no-files-found: error
+      - name: Assemble the separately source-bound administrator package
+        run: |
+          node scripts/compose-package.mjs assemble \
+            --bundle "$GITHUB_WORKSPACE/.artifacts/container-native" \
+            --transfer "$GITHUB_WORKSPACE/.artifacts/container-transfer" \
+            --output "$GITHUB_WORKSPACE/.artifacts/administrator-package"
+      - name: Transfer the private administrator package
+        id: administrator
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: administrator-package-${{ github.run_attempt }}
+          path: .artifacts/administrator-package/
+          compression-level: 0
+          retention-days: 1
+          if-no-files-found: error
+
+  baseline-image:
+    needs: image
+    name: Compose upgrade baseline image
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    outputs:
+      artifact-id: ${{ steps.baseline.outputs.artifact-id }}
+    steps:
+      - name: Check out administrator source and the exact unpublished runtime baseline
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+      - name: Set up pinned Node
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version-file: .node-version
+      - name: Install the locked current build toolchain
+        run: |
+          npm install --global pnpm@10.20.0 --ignore-scripts
+          pnpm install --frozen-lockfile --ignore-scripts
+          pnpm build:server
+      - name: Build and package the historical image without relabelling its source
+        run: |
+          node --input-type=module <<'JS'
+          import { execFileSync } from 'node:child_process';
+          import { mkdir, readFile } from 'node:fs/promises';
+          import { resolve } from 'node:path';
+          import { pathToFileURL } from 'node:url';
+          import { recordContainerTransfer } from './scripts/container-transfer.mjs';
+          import { CONTAINER_ASSETS } from './ops/self-host/container/run.mjs';
+          const sourceCommit = '5b2abf71beda6c45a2312001ca83cd874ad4065e';
+          const source = resolve('.artifacts/compose-baseline-source');
+          const bundle = resolve('.artifacts/compose-baseline-native');
+          const stage = resolve('.artifacts/compose-baseline-stage');
+          const transfer = resolve('.artifacts/compose-baseline-transfer');
+          const iidfile = resolve('.artifacts/compose-baseline-image-id');
+          await mkdir(resolve('.artifacts'), { recursive: true });
+          execFileSync('git', ['worktree', 'add', '--detach', source, sourceCommit], { stdio: 'inherit' });
+          // Original package tools stay historical; all fixed container/security bytes
+          // must still equal the current policy before the real old image is built.
+          for (const path of CONTAINER_ASSETS) {
+            const relative = `ops/self-host/container/${path}`;
+            if (!(await readFile(`${source}/${relative}`)).equals(await readFile(relative)))
+              throw new Error('Historical container policy differs.');
+          }
+          execFileSync('pnpm', ['install', '--frozen-lockfile', '--ignore-scripts'], { cwd: source, stdio: 'inherit' });
+          execFileSync('pnpm', ['release:assemble', '--output', bundle], { cwd: source, stdio: 'inherit' });
+          execFileSync(process.execPath, ['scripts/container-package.mjs', 'stage', '--bundle', bundle, '--output', stage], { cwd: source, stdio: 'inherit' });
+          execFileSync('python3', [
+            'scripts/container-apt-cache.py', '--cache', resolve(process.env.RUNNER_TEMP, 'legal-debian-apt'), 'build',
+            '--context', `${stage}/context`, '--bundle', `${stage}/bundle`, '--iidfile', iidfile,
+          ], { stdio: 'inherit' });
+          const imageId = (await readFile(iidfile, 'utf8')).trim();
+          if (!/^sha256:[a-f0-9]{64}$/.test(imageId) || imageId.length !== 71) throw new Error('Baseline image identity refused.');
+          await mkdir(transfer, { mode: 0o700 });
+          execFileSync('docker', ['image', 'save', '--output', `${transfer}/image.tar`, imageId], { stdio: 'inherit' });
+          console.log(JSON.stringify(await recordContainerTransfer({ directory: transfer, imageId, sourceCommit })));
+          const { assembleComposePackage } = await import(pathToFileURL(`${source}/scripts/compose-package.mjs`).href);
+          const output = resolve('.artifacts/compose-baseline-package');
+          console.log(JSON.stringify(await assembleComposePackage({ bundle, transfer, output })));
+          const manifest = JSON.parse(await readFile(`${output}/release-manifest.json`, 'utf8'));
+          if (manifest.sourceCommit !== sourceCommit || manifest.packageSourceCommit !== sourceCommit ||
+              manifest.schemaVersionExpected !== 22 || manifest.files.length !== 23 ||
+              !manifest.files.some((row) => row.path === 'upgrade.md'))
+            throw new Error('Original historical administrator package identity refused.');
+          JS
+      - name: Transfer the private baseline package
+        id: baseline
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: compose-baseline-package-${{ github.run_attempt }}
+          path: .artifacts/compose-baseline-package/
+          compression-level: 0
+          retention-days: 1
+          if-no-files-found: error
+
+  schema23-image:
+    needs: baseline-image
+    name: Genuine schema23 intermediate image
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    outputs:
+      artifact-id: ${{ steps.baseline.outputs.artifact-id }}
+    steps:
+      - name: Check out administrator source and the exact unpublished runtime baseline
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+      - name: Set up pinned Node
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version-file: .node-version
+      - name: Install the locked current build toolchain
+        run: |
+          npm install --global pnpm@10.20.0 --ignore-scripts
+          pnpm install --frozen-lockfile --ignore-scripts
+          pnpm build:server
+      - name: Build and package the historical image without relabelling its source
+        run: |
+          node --input-type=module <<'JS'
+          import { execFileSync } from 'node:child_process';
+          import { mkdir, readFile } from 'node:fs/promises';
+          import { resolve } from 'node:path';
+          import { pathToFileURL } from 'node:url';
+          import { recordContainerTransfer } from './scripts/container-transfer.mjs';
+          import { CONTAINER_ASSETS } from './ops/self-host/container/run.mjs';
+          const sourceCommit = 'c63a1ae75fbb25ecf8ce245a7ac7f951eca3945f';
+          const source = resolve('.artifacts/compose-schema23-source');
+          const bundle = resolve('.artifacts/compose-schema23-native');
+          const stage = resolve('.artifacts/compose-schema23-stage');
+          const transfer = resolve('.artifacts/compose-schema23-transfer');
+          const iidfile = resolve('.artifacts/compose-schema23-image-id');
+          await mkdir(resolve('.artifacts'), { recursive: true });
+          execFileSync('git', ['worktree', 'add', '--detach', source, sourceCommit], { stdio: 'inherit' });
+          // Original package tools stay historical; all fixed container/security bytes
+          // must still equal the current policy before the real old image is built.
+          for (const path of CONTAINER_ASSETS) {
+            const relative = `ops/self-host/container/${path}`;
+            if (!(await readFile(`${source}/${relative}`)).equals(await readFile(relative)))
+              throw new Error('Historical container policy differs.');
+          }
+          execFileSync('pnpm', ['install', '--frozen-lockfile', '--ignore-scripts'], { cwd: source, stdio: 'inherit' });
+          execFileSync('pnpm', ['release:assemble', '--output', bundle], { cwd: source, stdio: 'inherit' });
+          execFileSync(process.execPath, ['scripts/container-package.mjs', 'stage', '--bundle', bundle, '--output', stage], { cwd: source, stdio: 'inherit' });
+          execFileSync('python3', [
+            'scripts/container-apt-cache.py', '--cache', resolve(process.env.RUNNER_TEMP, 'legal-debian-apt'), 'build',
+            '--context', `${stage}/context`, '--bundle', `${stage}/bundle`, '--iidfile', iidfile,
+          ], { stdio: 'inherit' });
+          const imageId = (await readFile(iidfile, 'utf8')).trim();
+          if (!/^sha256:[a-f0-9]{64}$/.test(imageId) || imageId.length !== 71) throw new Error('Baseline image identity refused.');
+          await mkdir(transfer, { mode: 0o700 });
+          execFileSync('docker', ['image', 'save', '--output', `${transfer}/image.tar`, imageId], { stdio: 'inherit' });
+          console.log(JSON.stringify(await recordContainerTransfer({ directory: transfer, imageId, sourceCommit })));
+          const { assembleComposePackage } = await import(pathToFileURL(`${source}/scripts/compose-package.mjs`).href);
+          const output = resolve('.artifacts/compose-schema23-package');
+          console.log(JSON.stringify(await assembleComposePackage({ bundle, transfer, output })));
+          const manifest = JSON.parse(await readFile(`${output}/release-manifest.json`, 'utf8'));
+          if (manifest.sourceCommit !== sourceCommit || manifest.packageSourceCommit !== sourceCommit ||
+              manifest.schemaVersionExpected !== 23 || manifest.files.length !== 23 ||
+              !manifest.files.some((row) => row.path === 'upgrade.md'))
+            throw new Error('Original historical administrator package identity refused.');
+          JS
+      - name: Transfer the private baseline package
+        id: baseline
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: compose-schema23-package-${{ github.run_attempt }}
+          path: .artifacts/compose-schema23-package/
+          compression-level: 0
+          retention-days: 1
+          if-no-files-found: error
+
+  schema24-image:
+    needs: schema23-image
+    name: Genuine schema24 intermediate image
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    outputs:
+      artifact-id: ${{ steps.baseline.outputs.artifact-id }}
+    steps:
+      - name: Check out administrator source and the exact unpublished runtime baseline
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+      - name: Set up pinned Node
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version-file: .node-version
+      - name: Install the locked current build toolchain
+        run: |
+          npm install --global pnpm@10.20.0 --ignore-scripts
+          pnpm install --frozen-lockfile --ignore-scripts
+          pnpm build:server
+      - name: Build and package the historical image without relabelling its source
+        run: |
+          node --input-type=module <<'JS'
+          import { execFileSync } from 'node:child_process';
+          import { mkdir, readFile } from 'node:fs/promises';
+          import { resolve } from 'node:path';
+          import { pathToFileURL } from 'node:url';
+          import { recordContainerTransfer } from './scripts/container-transfer.mjs';
+          import { CONTAINER_ASSETS } from './ops/self-host/container/run.mjs';
+          const sourceCommit = '88fc41c65252be0115edf61d4fb6790c650d0603';
+          const source = resolve('.artifacts/compose-schema24-source');
+          const bundle = resolve('.artifacts/compose-schema24-native');
+          const stage = resolve('.artifacts/compose-schema24-stage');
+          const transfer = resolve('.artifacts/compose-schema24-transfer');
+          const iidfile = resolve('.artifacts/compose-schema24-image-id');
+          await mkdir(resolve('.artifacts'), { recursive: true });
+          execFileSync('git', ['worktree', 'add', '--detach', source, sourceCommit], { stdio: 'inherit' });
+          // Original package tools stay historical; all fixed container/security bytes
+          // must still equal the current policy before the real old image is built.
+          for (const path of CONTAINER_ASSETS) {
+            const relative = `ops/self-host/container/${path}`;
+            if (!(await readFile(`${source}/${relative}`)).equals(await readFile(relative)))
+              throw new Error('Historical container policy differs.');
+          }
+          execFileSync('pnpm', ['install', '--frozen-lockfile', '--ignore-scripts'], { cwd: source, stdio: 'inherit' });
+          execFileSync('pnpm', ['release:assemble', '--output', bundle], { cwd: source, stdio: 'inherit' });
+          execFileSync(process.execPath, ['scripts/container-package.mjs', 'stage', '--bundle', bundle, '--output', stage], { cwd: source, stdio: 'inherit' });
+          execFileSync('python3', [
+            'scripts/container-apt-cache.py', '--cache', resolve(process.env.RUNNER_TEMP, 'legal-debian-apt'), 'build',
+            '--context', `${stage}/context`, '--bundle', `${stage}/bundle`, '--iidfile', iidfile,
+          ], { stdio: 'inherit' });
+          const imageId = (await readFile(iidfile, 'utf8')).trim();
+          if (!/^sha256:[a-f0-9]{64}$/.test(imageId) || imageId.length !== 71) throw new Error('Baseline image identity refused.');
+          await mkdir(transfer, { mode: 0o700 });
+          execFileSync('docker', ['image', 'save', '--output', `${transfer}/image.tar`, imageId], { stdio: 'inherit' });
+          console.log(JSON.stringify(await recordContainerTransfer({ directory: transfer, imageId, sourceCommit })));
+          const { assembleComposePackage } = await import(pathToFileURL(`${source}/scripts/compose-package.mjs`).href);
+          const output = resolve('.artifacts/compose-schema24-package');
+          console.log(JSON.stringify(await assembleComposePackage({ bundle, transfer, output })));
+          const manifest = JSON.parse(await readFile(`${output}/release-manifest.json`, 'utf8'));
+          if (manifest.sourceCommit !== sourceCommit || manifest.packageSourceCommit !== sourceCommit ||
+              manifest.schemaVersionExpected !== 24 || manifest.files.length !== 23 ||
+              !manifest.files.some((row) => row.path === 'upgrade.md'))
+            throw new Error('Original historical administrator package identity refused.');
+          JS
+      - name: Transfer the private baseline package
+        id: baseline
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: compose-schema24-package-${{ github.run_attempt }}
+          path: .artifacts/compose-schema24-package/
+          compression-level: 0
+          retention-days: 1
+          if-no-files-found: error
+
+  schema25-image:
+    needs: schema24-image
+    name: Genuine schema25 intermediate image
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    outputs:
+      artifact-id: ${{ steps.baseline.outputs.artifact-id }}
+    steps:
+      - name: Check out administrator source and the exact unpublished runtime baseline
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+      - name: Set up pinned Node
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version-file: .node-version
+      - name: Install the locked current build toolchain
+        run: |
+          npm install --global pnpm@10.20.0 --ignore-scripts
+          pnpm install --frozen-lockfile --ignore-scripts
+          pnpm build:server
+      - name: Build and package the historical image without relabelling its source
+        run: |
+          node --input-type=module <<'JS'
+          import { execFileSync } from 'node:child_process';
+          import { mkdir, readFile } from 'node:fs/promises';
+          import { resolve } from 'node:path';
+          import { pathToFileURL } from 'node:url';
+          import { recordContainerTransfer } from './scripts/container-transfer.mjs';
+          import { CONTAINER_ASSETS } from './ops/self-host/container/run.mjs';
+          const sourceCommit = 'cacfaa349416149fbfc4e9763e38a2f9f868cb17';
+          const source = resolve('.artifacts/compose-schema25-source');
+          const bundle = resolve('.artifacts/compose-schema25-native');
+          const stage = resolve('.artifacts/compose-schema25-stage');
+          const transfer = resolve('.artifacts/compose-schema25-transfer');
+          const iidfile = resolve('.artifacts/compose-schema25-image-id');
+          await mkdir(resolve('.artifacts'), { recursive: true });
+          execFileSync('git', ['worktree', 'add', '--detach', source, sourceCommit], { stdio: 'inherit' });
+          // Original package tools stay historical; all fixed container/security bytes
+          // must still equal the current policy before the real old image is built.
+          for (const path of CONTAINER_ASSETS) {
+            const relative = `ops/self-host/container/${path}`;
+            if (!(await readFile(`${source}/${relative}`)).equals(await readFile(relative)))
+              throw new Error('Historical container policy differs.');
+          }
+          execFileSync('pnpm', ['install', '--frozen-lockfile', '--ignore-scripts'], { cwd: source, stdio: 'inherit' });
+          execFileSync('pnpm', ['release:assemble', '--output', bundle], { cwd: source, stdio: 'inherit' });
+          execFileSync(process.execPath, ['scripts/container-package.mjs', 'stage', '--bundle', bundle, '--output', stage], { cwd: source, stdio: 'inherit' });
+          execFileSync('python3', [
+            'scripts/container-apt-cache.py', '--cache', resolve(process.env.RUNNER_TEMP, 'legal-debian-apt'), 'build',
+            '--context', `${stage}/context`, '--bundle', `${stage}/bundle`, '--iidfile', iidfile,
+          ], { stdio: 'inherit' });
+          const imageId = (await readFile(iidfile, 'utf8')).trim();
+          if (!/^sha256:[a-f0-9]{64}$/.test(imageId) || imageId.length !== 71) throw new Error('Baseline image identity refused.');
+          await mkdir(transfer, { mode: 0o700 });
+          execFileSync('docker', ['image', 'save', '--output', `${transfer}/image.tar`, imageId], { stdio: 'inherit' });
+          console.log(JSON.stringify(await recordContainerTransfer({ directory: transfer, imageId, sourceCommit })));
+          const { assembleComposePackage } = await import(pathToFileURL(`${source}/scripts/compose-package.mjs`).href);
+          const output = resolve('.artifacts/compose-schema25-package');
+          console.log(JSON.stringify(await assembleComposePackage({ bundle, transfer, output })));
+          const manifest = JSON.parse(await readFile(`${output}/release-manifest.json`, 'utf8'));
+          if (manifest.sourceCommit !== sourceCommit || manifest.packageSourceCommit !== sourceCommit ||
+              manifest.schemaVersionExpected !== 25 || manifest.files.length !== 23 ||
+              !manifest.files.some((row) => row.path === 'upgrade.md'))
+            throw new Error('Original historical administrator package identity refused.');
+          JS
+      - name: Transfer the private baseline package
+        id: baseline
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: compose-schema25-package-${{ github.run_attempt }}
+          path: .artifacts/compose-schema25-package/
+          compression-level: 0
+          retention-days: 1
+          if-no-files-found: error
+
+  schema26-image:
+    needs: schema25-image
+    name: Genuine schema26 intermediate image
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    outputs:
+      artifact-id: ${{ steps.baseline.outputs.artifact-id }}
+    steps:
+      - name: Check out administrator source and the exact unpublished runtime baseline
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+      - name: Set up pinned Node
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version-file: .node-version
+      - name: Install the locked current build toolchain
+        run: |
+          npm install --global pnpm@10.20.0 --ignore-scripts
+          pnpm install --frozen-lockfile --ignore-scripts
+          pnpm build:server
+      - name: Build and package the historical image without relabelling its source
+        run: |
+          node --input-type=module <<'JS'
+          import { execFileSync } from 'node:child_process';
+          import { mkdir, readFile } from 'node:fs/promises';
+          import { resolve } from 'node:path';
+          import { pathToFileURL } from 'node:url';
+          import { recordContainerTransfer } from './scripts/container-transfer.mjs';
+          import { CONTAINER_ASSETS } from './ops/self-host/container/run.mjs';
+          const sourceCommit = '8a1f775fd78ed5f0b253833193f32e09f92ff460';
+          const source = resolve('.artifacts/compose-schema26-source');
+          const bundle = resolve('.artifacts/compose-schema26-native');
+          const stage = resolve('.artifacts/compose-schema26-stage');
+          const transfer = resolve('.artifacts/compose-schema26-transfer');
+          const iidfile = resolve('.artifacts/compose-schema26-image-id');
+          await mkdir(resolve('.artifacts'), { recursive: true });
+          execFileSync('git', ['worktree', 'add', '--detach', source, sourceCommit], { stdio: 'inherit' });
+          // Original package tools stay historical; all fixed container/security bytes
+          // must still equal the current policy before the real old image is built.
+          for (const path of CONTAINER_ASSETS) {
+            const relative = `ops/self-host/container/${path}`;
+            if (!(await readFile(`${source}/${relative}`)).equals(await readFile(relative)))
+              throw new Error('Historical container policy differs.');
+          }
+          execFileSync('pnpm', ['install', '--frozen-lockfile', '--ignore-scripts'], { cwd: source, stdio: 'inherit' });
+          execFileSync('pnpm', ['release:assemble', '--output', bundle], { cwd: source, stdio: 'inherit' });
+          execFileSync(process.execPath, ['scripts/container-package.mjs', 'stage', '--bundle', bundle, '--output', stage], { cwd: source, stdio: 'inherit' });
+          execFileSync('python3', [
+            'scripts/container-apt-cache.py', '--cache', resolve(process.env.RUNNER_TEMP, 'legal-debian-apt'), 'build',
+            '--context', `${stage}/context`, '--bundle', `${stage}/bundle`, '--iidfile', iidfile,
+          ], { stdio: 'inherit' });
+          const imageId = (await readFile(iidfile, 'utf8')).trim();
+          if (!/^sha256:[a-f0-9]{64}$/.test(imageId) || imageId.length !== 71) throw new Error('Baseline image identity refused.');
+          await mkdir(transfer, { mode: 0o700 });
+          execFileSync('docker', ['image', 'save', '--output', `${transfer}/image.tar`, imageId], { stdio: 'inherit' });
+          console.log(JSON.stringify(await recordContainerTransfer({ directory: transfer, imageId, sourceCommit })));
+          const { assembleComposePackage } = await import(pathToFileURL(`${source}/scripts/compose-package.mjs`).href);
+          const output = resolve('.artifacts/compose-schema26-package');
+          console.log(JSON.stringify(await assembleComposePackage({ bundle, transfer, output })));
+          const manifest = JSON.parse(await readFile(`${output}/release-manifest.json`, 'utf8'));
+          if (manifest.sourceCommit !== sourceCommit || manifest.packageSourceCommit !== sourceCommit ||
+              manifest.schemaVersionExpected !== 26 || manifest.files.length !== 23 ||
+              !manifest.files.some((row) => row.path === 'upgrade.md'))
+            throw new Error('Original historical administrator package identity refused.');
+          JS
+      - name: Transfer the private baseline package
+        id: baseline
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: compose-schema26-package-${{ github.run_attempt }}
+          path: .artifacts/compose-schema26-package/
+          compression-level: 0
+          retention-days: 1
+          if-no-files-found: error
+
+  compose-administrator:
+    name: Compose administrator ${{ matrix.transition }}
+    needs: [image, baseline-image, schema23-image, schema24-image, schema25-image, schema26-image]
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - transition: schema22-to23
+            baseline-artifact: ${{ needs.baseline-image.outputs.artifact-id }}
+            candidate-artifact: ${{ needs.schema23-image.outputs.artifact-id }}
+          - transition: schema23-to24
+            baseline-artifact: ${{ needs.schema23-image.outputs.artifact-id }}
+            candidate-artifact: ${{ needs.schema24-image.outputs.artifact-id }}
+          - transition: schema24-to25
+            baseline-artifact: ${{ needs.schema24-image.outputs.artifact-id }}
+            candidate-artifact: ${{ needs.schema25-image.outputs.artifact-id }}
+          - transition: schema25-to26
+            baseline-artifact: ${{ needs.schema25-image.outputs.artifact-id }}
+            candidate-artifact: ${{ needs.schema26-image.outputs.artifact-id }}
+          - transition: schema26-to27
+            baseline-artifact: ${{ needs.schema26-image.outputs.artifact-id }}
+            candidate-artifact: ${{ needs.image.outputs.administrator-artifact-id }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - name: Check out the exact acceptance controller
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+      - name: Set up the pinned test-controller Node
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version-file: .node-version
+      - name: Prepare only acceptance tools and the byte-verified Compose plugin
+        env:
+          PLAYWRIGHT_BROWSERS_PATH: ${{ github.workspace }}/.artifacts/compose-browser
+        run: |
+          npm install --global pnpm@10.20.0 --ignore-scripts
+          pnpm install --frozen-lockfile --ignore-scripts
+          pnpm build:server
+          python3 -I -S -B ops/self-host/compose/test_acceptance.py
+          pnpm exec playwright install --with-deps --only-shell chromium
+          sudo apt-get update
+          sudo apt-get install --yes apparmor apparmor-utils openssl
+          curl --fail --silent --show-error --location --proto '=https' \
+            --output .artifacts/docker-compose \
+            https://github.com/docker/compose/releases/download/v5.6.1/docker-compose-linux-x86_64
+          echo '47737f4236e6d3ccea7291995203f8f018058783b4c3a9469119811a0b5db8c0  .artifacts/docker-compose' | sha256sum --check
+          sudo python3 - <<'PY'
+          import hashlib, json, os, stat, subprocess, tempfile
+          from pathlib import Path
+          expected = '47737f4236e6d3ccea7291995203f8f018058783b4c3a9469119811a0b5db8c0'
+          content = Path('.artifacts/docker-compose').read_bytes()
+          assert hashlib.sha256(content).hexdigest() == expected
+          allowed = {Path(root) / 'docker-compose' for root in (
+              '/usr/local/lib/docker/cli-plugins', '/usr/local/libexec/docker/cli-plugins',
+              '/usr/lib/docker/cli-plugins', '/usr/libexec/docker/cli-plugins')}
+          private = tempfile.mkdtemp(prefix='legal-compose-bootstrap-', dir='/tmp')
+          environment = {'PATH': '/usr/bin:/bin', 'HOME': private, 'LANG': 'C.UTF-8'}
+          command = ['/usr/bin/docker', '--host', 'unix:///var/run/docker.sock', '--config', private]
+          def plugins():
+              info = json.loads(subprocess.check_output(command + ['info', '--format', '{{json .}}'], env=environment))
+              return [value for value in info.get('ClientInfo', {}).get('Plugins', []) if value.get('Name') == 'compose']
+          before = plugins()
+          assert len(before) <= 1
+          shadows = before[0].get('ShadowedPaths', []) if before else []
+          assert isinstance(shadows, list) and all(isinstance(value, str) for value in shadows)
+          selected = [before[0]['Path']] if before else []
+          paths = [Path(value) for value in selected + shadows]
+          assert len(paths) <= 4 and len(set(paths)) == len(paths) and all(path in allowed for path in paths)
+          for path in paths:
+              assert path == path.resolve(strict=True)
+              value = path.lstat()
+              assert stat.S_ISREG(value.st_mode) and value.st_uid == 0 and value.st_nlink == 1 and not value.st_mode & 0o022
+              for parent in path.parents:
+                  value = parent.lstat()
+                  assert stat.S_ISDIR(value.st_mode) and value.st_uid == 0 and not value.st_mode & 0o022
+          # Preserve only discovered, validated system plugin leaves on this disposable runner.
+          inventory = []
+          for index, path in enumerate(paths):
+              original = path.read_bytes()
+              backup = Path(private) / f'plugin-{index}'
+              with backup.open('xb') as stream:
+                  os.fchmod(stream.fileno(), 0o400)
+                  stream.write(original)
+                  stream.flush()
+                  os.fsync(stream.fileno())
+              digest = hashlib.sha256(original).hexdigest()
+              assert hashlib.sha256(backup.read_bytes()).hexdigest() == digest
+              inventory.append({'path': str(path), 'sha256': digest, 'mode': stat.S_IMODE(path.stat().st_mode)})
+          (Path(private) / 'inventory.json').write_text(json.dumps(inventory))
+          target = paths[0] if paths else Path('/usr/local/lib/docker/cli-plugins/docker-compose')
+          assert target in allowed
+          target.parent.mkdir(mode=0o755, parents=True, exist_ok=True)
+          assert target.parent == target.parent.resolve(strict=True)
+          for parent in target.parents:
+              value = parent.lstat()
+              assert stat.S_ISDIR(value.st_mode) and value.st_uid == 0 and not value.st_mode & 0o022
+          if target.exists() or target.is_symlink():
+              value = target.lstat()
+              assert stat.S_ISREG(value.st_mode) and value.st_uid == 0 and value.st_nlink == 1 and not value.st_mode & 0o022
+          descriptor, temporary = tempfile.mkstemp(prefix='.legal-compose-', dir=target.parent)
+          try:
+              with os.fdopen(descriptor, 'wb') as stream:
+                  stream.write(content)
+                  stream.flush()
+                  os.fchmod(stream.fileno(), 0o755)
+                  os.fsync(stream.fileno())
+              for shadow in paths[1:]:
+                  shadow.unlink()
+              os.replace(temporary, target)
+          finally:
+              Path(temporary).unlink(missing_ok=True)
+          after = plugins()
+          assert len(after) == 1 and not after[0].get('ShadowedPaths') and Path(after[0]['Path']) == target
+          assert hashlib.sha256(target.read_bytes()).hexdigest() == expected
+          assert subprocess.check_output(command + ['compose', 'version', '--short'], env=environment).strip() == b'5.6.1'
+          print(json.dumps({'composeVersion': '5.6.1', 'selectedPluginCount': 1, 'shadowedPluginCount': 0, 'binaryVerified': True}))
+          PY
+      - name: Install and exercise the pinned offline recovery encryption tools
+        run: |
+          curl --fail --silent --show-error --location --proto '=https' \
+            --output .artifacts/age-release.tar.gz \
+            https://github.com/FiloSottile/age/releases/download/v1.3.2/age-v1.3.2-linux-amd64.tar.gz
+          echo 'cbe24006683f8eb669266162894b9a522a1af52f2665fbc63a4bb032ed26ac10  .artifacts/age-release.tar.gz' | sha256sum --check
+          sudo python3 - <<'PY'
+          import hashlib, json, os, stat, tarfile
+          from pathlib import Path
+          archive = Path('.artifacts/age-release.tar.gz')
+          assert hashlib.sha256(archive.read_bytes()).hexdigest() == 'cbe24006683f8eb669266162894b9a522a1af52f2665fbc63a4bb032ed26ac10'
+          identities = {
+              'age': 'eb7dd1b518f0a307c99cd97782623c5321da049154b04acd2d98d21aa7bc9b2c',
+              'age-keygen': '0a0009db842259d6717f7eeb30acb6b90d2a2eb924c6acd0a0db0ca1f1537899',
+              'LICENSE': 'afbdb4e07a359499db587ae632815809b1fc1670a92d5449af112ce9a67833a2',
+          }
+          verified = {}
+          with tarfile.open(archive, 'r:gz') as source:
+              for name, expected in identities.items():
+                  member = source.getmember('age/' + name)
+                  assert member.isfile() and 0 < member.size < 16 * 1024 * 1024
+                  with source.extractfile(member) as stream:
+                      content = stream.read(16 * 1024 * 1024)
+                  assert len(content) == member.size and hashlib.sha256(content).hexdigest() == expected
+                  verified[name] = content
+          target = Path('/usr/local/lib/legal-workbench/age-v1.3.2')
+          target.mkdir(mode=0o755, parents=True, exist_ok=True)
+          assert target == target.resolve(strict=True)
+          for parent in (target, *target.parents):
+              value = parent.lstat()
+              assert stat.S_ISDIR(value.st_mode) and value.st_uid == 0 and not value.st_mode & 0o022
+          for name, content in verified.items():
+              descriptor = os.open(target / name, os.O_WRONLY | os.O_CREAT | os.O_EXCL | os.O_NOFOLLOW, 0o755 if name != 'LICENSE' else 0o444)
+              with os.fdopen(descriptor, 'wb') as stream:
+                  stream.write(content)
+                  stream.flush()
+                  os.fsync(stream.fileno())
+          print(json.dumps({'ageVersion': '1.3.2', 'executablesVerified': 2, 'retainedLicenseVerified': True}))
+          PY
+          sudo env \
+            CUSTODY_TEST_AGE_BIN=/usr/local/lib/legal-workbench/age-v1.3.2/age \
+            CUSTODY_TEST_KEYGEN_BIN=/usr/local/lib/legal-workbench/age-v1.3.2/age-keygen \
+            /usr/bin/python3 -B -m unittest discover -s ops/self-host/compose -p test_custody_real.py
+      - name: Download the candidate administrator package
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          artifact-ids: ${{ matrix.candidate-artifact }}
+          path: .artifacts/compose-candidate-package
+          merge-multiple: true
+      - name: Download the independently built baseline package
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          artifact-ids: ${{ matrix.baseline-artifact }}
+          path: .artifacts/compose-baseline-package
+          merge-multiple: true
+      - name: Download genuine schema23 preparation package only for the24-to25 lane
+        if: matrix.transition == 'schema24-to25'
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          artifact-ids: ${{ needs.schema23-image.outputs.artifact-id }}
+          path: .artifacts/compose-schema23-seed-package
+          merge-multiple: true
+      - name: Load only the reviewed enforcing application policy
+        run: |
+          test "$(cat /sys/module/apparmor/parameters/enabled)" = Y
+          sudo apparmor_parser --replace --skip-cache ops/self-host/container/security/apparmor.profile
+          sudo grep -F 'legal-workbench-container-v1 (enforce)' /sys/kernel/security/apparmor/profiles
+      - name: Rehearse install, identity, adjacent upgrades and fresh-installation restore
+        env:
+          PLAYWRIGHT_BROWSERS_PATH: ${{ github.workspace }}/.artifacts/compose-browser
+        run: |
+          mkdir -p .artifacts/compose-results
+          sudo chown -R root:root .artifacts/compose-baseline-package .artifacts/compose-candidate-package
+          transition=()
+          if [ "${{ matrix.transition }}" != schema22-to23 ]; then
+            transition=(--transition "${{ matrix.transition }}")
+          fi
+          if [ "${{ matrix.transition }}" = schema24-to25 ]; then
+            sudo chown -R root:root .artifacts/compose-schema23-seed-package
+            transition+=(--schema23-seed-package "$GITHUB_WORKSPACE/.artifacts/compose-schema23-seed-package")
+          fi
+          sudo --preserve-env=PLAYWRIGHT_BROWSERS_PATH "$(command -v node)" scripts/compose-clean-host.mjs \
+            --baseline-package "$GITHUB_WORKSPACE/.artifacts/compose-baseline-package" \
+            --candidate-package "$GITHUB_WORKSPACE/.artifacts/compose-candidate-package" \
+            --report "$GITHUB_WORKSPACE/.artifacts/compose-results/report.json" \
+            "${transition[@]}"
+          sudo chown "$(id -u):$(id -g)" .artifacts/compose-results/report.json
+      - name: Retain only the bounded synthetic administrator report
+        if: success()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: compose-administrator-${{ matrix.transition }}-${{ github.run_attempt }}
+          path: .artifacts/compose-results/report.json
+          retention-days: 7
+          if-no-files-found: error
+
+  clean-host:
+    name: Clean-runner containers
+    needs: image
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - name: Check out exact acceptance controller source
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+      - name: Set up pinned test-controller Node
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version-file: .node-version
+      - name: Install only the controller toolchain and browser prerequisites
+        run: |
+          npm install --global pnpm@10.20.0 --ignore-scripts
+          pnpm install --frozen-lockfile --ignore-scripts
+          pnpm build:server
+          python3 -I -S -B ops/self-host/compose/test_acceptance.py
+          pnpm exec playwright install --with-deps --only-shell chromium
+          sudo apt-get update
+          sudo apt-get install --yes apparmor apparmor-utils openssl
+      - name: Download the builder's exact private image artifact
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          artifact-ids: ${{ needs.image.outputs.artifact-id }}
+          path: .artifacts/container-transfer
+          merge-multiple: true
+      - name: Verify transfer before loading the image; never rebuild it
+        run: |
+          node --input-type=module <<'JS'
+          import { execFileSync } from 'node:child_process';
+          import { resolve } from 'node:path';
+          import { verifyContainerTransfer } from './scripts/container-transfer.mjs';
+          const directory = resolve('.artifacts/container-transfer');
+          const sourceCommit = execFileSync('git', ['rev-parse', 'HEAD'], { encoding: 'utf8' }).trim();
+          const report = await verifyContainerTransfer({ directory, sourceCommit });
+          execFileSync('docker', ['image', 'load', '--input', resolve(directory, 'image.tar')], { stdio: 'inherit' });
+          const [loaded] = JSON.parse(execFileSync('docker', ['image', 'inspect', report.imageId], { encoding: 'utf8' }));
+          if (loaded.Id !== report.imageId || loaded.Config.Labels['org.opencontainers.image.revision'] !== sourceCommit) throw new Error('Loaded image identity refused.');
+          console.log(JSON.stringify({ status: 'verified-loaded', sourceCommit, imageId: report.imageId }));
+          JS
+      - name: Fetch the separately pinned PostgreSQL runtime
+        run: |
+          node --input-type=module <<'JS'
+          import { readFile } from 'node:fs/promises';
+          import { execFileSync } from 'node:child_process';
+          const lock = JSON.parse(await readFile('ops/self-host/container/runtime-lock.json', 'utf8'));
+          execFileSync('docker', ['image', 'pull', '--platform', 'linux/amd64', lock.images.postgres], { stdio: 'inherit' });
+          JS
+      - name: Load only the explicitly named enforcing application policy
+        run: |
+          test "$(cat /sys/module/apparmor/parameters/enabled)" = Y
+          sudo apparmor_parser --replace --skip-cache ops/self-host/container/security/apparmor.profile
+          sudo grep -F 'legal-workbench-container-v1 (enforce)' /sys/kernel/security/apparmor/profiles
+      - name:
+          Exercise actual isolated containers, private identity, browser, restart and fresh-volume
+          restore
+        run: |
+          mkdir -p .artifacts/container-results
+          node --input-type=module <<'JS'
+          import { readFile } from 'node:fs/promises';
+          import { execFileSync } from 'node:child_process';
+          import { resolve } from 'node:path';
+          const { imageId } = JSON.parse(await readFile('.artifacts/container-transfer/transfer.json', 'utf8'));
+          execFileSync(process.execPath, ['scripts/container-clean-host.mjs', '--image', imageId, '--report', resolve('.artifacts/container-results/report.json')], { stdio: 'inherit', timeout: 900000 });
+          JS
+      - name: Summarize only scoped kernel denial categories on failure
+        if: failure()
+        continue-on-error: true
+        run: |
+          set -o pipefail
+          sudo journalctl --dmesg --since '10 minutes ago' --no-pager --output cat | node scripts/container-policy-diagnostics.mjs
+      - name: Retain only bounded synthetic clean-runner measurements
+        if: success()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: container-clean-host-${{ github.run_attempt }}
+          path: .artifacts/container-results/report.json
+          retention-days: 7
+          if-no-files-found: error

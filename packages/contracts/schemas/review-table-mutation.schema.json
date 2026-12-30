@@ -1,0 +1,46 @@
+{
+  "$id": "urn:open-legal-workbench:review-table-mutation:1",
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "additionalProperties": false,
+  "properties": {
+    "receipt": {
+      "anyOf": [
+        {
+          "additionalProperties": false,
+          "properties": {
+            "appliedRevision": { "const": 0, "type": "number" },
+            "kind": { "const": "table", "type": "string" },
+            "operationId": { "format": "uuid", "type": "string" },
+            "resourceId": { "format": "uuid", "type": "string" }
+          },
+          "required": ["kind", "operationId", "resourceId", "appliedRevision"],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "appliedRevision": { "maximum": 100, "minimum": 1, "type": "integer" },
+            "criterionId": { "format": "uuid", "type": "string" },
+            "kind": { "const": "cell", "type": "string" },
+            "operationId": { "format": "uuid", "type": "string" },
+            "resourceId": { "format": "uuid", "type": "string" },
+            "rowDocumentVersionId": { "format": "uuid", "type": "string" }
+          },
+          "required": [
+            "kind",
+            "operationId",
+            "resourceId",
+            "rowDocumentVersionId",
+            "criterionId",
+            "appliedRevision"
+          ],
+          "type": "object"
+        }
+      ]
+    },
+    "replay": { "type": "boolean" },
+    "table": { "$ref": "urn:open-legal-workbench:review-table-detail:1" }
+  },
+  "required": ["table", "receipt", "replay"],
+  "type": "object"
+}

@@ -1,0 +1,11 @@
+{
+  "schemaVersion": 1,
+  "platform": "linux/amd64",
+  "age": {
+    "version": "1.3.2",
+    "sha256": "eb7dd1b518f0a307c99cd97782623c5321da049154b04acd2d98d21aa7bc9b2c",
+    "archiveSha256": "cbe24006683f8eb669266162894b9a522a1af52f2665fbc63a4bb032ed26ac10",
+    "source": "https://github.com/FiloSottile/age/releases/tag/v1.3.2",
+    "recipientType": "MLKEM768-X25519"
+  }
+}

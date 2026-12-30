@@ -1,0 +1,36 @@
+{
+  "$id": "urn:open-legal-workbench:review-criteria-set:1",
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "additionalProperties": false,
+  "properties": {
+    "createdAt": { "format": "date-time", "type": "string" },
+    "createdBy": { "format": "uuid", "type": "string" },
+    "id": { "format": "uuid", "type": "string" },
+    "latestVersion": { "maximum": 30, "minimum": 1, "type": "integer" },
+    "matterId": { "format": "uuid", "type": "string" },
+    "schemaVersion": { "const": 1, "type": "number" },
+    "sourceDocuments": {
+      "items": { "$ref": "urn:open-legal-workbench:review-input-document:1" },
+      "maxItems": 8,
+      "type": "array",
+      "uniqueItems": true
+    },
+    "title": {
+      "maxLength": 200,
+      "minLength": 1,
+      "pattern": "^(?=[\\s\\S]*\\S)[^\\u0000\\uD800-\\uDFFF]*$",
+      "type": "string"
+    }
+  },
+  "required": [
+    "schemaVersion",
+    "id",
+    "matterId",
+    "title",
+    "sourceDocuments",
+    "latestVersion",
+    "createdBy",
+    "createdAt"
+  ],
+  "type": "object"
+}

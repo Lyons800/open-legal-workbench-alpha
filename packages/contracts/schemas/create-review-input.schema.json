@@ -1,0 +1,18 @@
+{
+  "$id": "urn:open-legal-workbench:create-review-input:1",
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "additionalProperties": false,
+  "properties": {
+    "documentIds": {
+      "items": { "format": "uuid", "type": "string" },
+      "maxItems": 8,
+      "minItems": 1,
+      "type": "array",
+      "uniqueItems": true
+    },
+    "playbookText": { "maxLength": 12000, "minLength": 1, "pattern": "\\S", "type": "string" },
+    "title": { "maxLength": 180, "minLength": 1, "pattern": "\\S", "type": "string" }
+  },
+  "required": ["title", "documentIds"],
+  "type": "object"
+}

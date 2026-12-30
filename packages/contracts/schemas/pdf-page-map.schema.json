@@ -1,0 +1,66 @@
+{
+  "$id": "urn:open-legal-workbench:pdf-page-map:1",
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "additionalProperties": false,
+  "properties": {
+    "configurationSha256": { "pattern": "^[a-f0-9]{64}$", "type": "string" },
+    "createdAt": { "format": "date-time", "type": "string" },
+    "documentContentSha256": { "pattern": "^[a-f0-9]{64}$", "type": "string" },
+    "documentVersionId": { "format": "uuid", "type": "string" },
+    "extractionTextSha256": { "pattern": "^[a-f0-9]{64}$", "type": "string" },
+    "extractionVersionId": { "format": "uuid", "type": "string" },
+    "extractorId": { "minLength": 1, "type": "string" },
+    "extractorVersion": { "minLength": 1, "type": "string" },
+    "id": { "format": "uuid", "type": "string" },
+    "offsetUnit": { "const": "utf8-byte", "type": "string" },
+    "pageCount": { "maximum": 9007199254740991, "minimum": 1, "type": "integer" },
+    "pages": {
+      "items": {
+        "additionalProperties": false,
+        "properties": {
+          "endByte": { "maximum": 9007199254740991, "minimum": 0, "type": "integer" },
+          "page": { "maximum": 9007199254740991, "minimum": 1, "type": "integer" },
+          "startByte": { "maximum": 9007199254740991, "minimum": 0, "type": "integer" },
+          "state": {
+            "anyOf": [
+              { "const": "text-present", "type": "string" },
+              { "const": "no-extractable-text", "type": "string" }
+            ]
+          },
+          "textSha256": { "pattern": "^[a-f0-9]{64}$", "type": "string" },
+          "warnings": {
+            "items": { "pattern": "^[A-Z][A-Z0-9_]{0,63}$", "type": "string" },
+            "maxItems": 32,
+            "type": "array",
+            "uniqueItems": true
+          }
+        },
+        "required": ["page", "startByte", "endByte", "textSha256", "state", "warnings"],
+        "type": "object"
+      },
+      "minItems": 1,
+      "type": "array"
+    },
+    "representationProfile": { "const": "pdf-exact-page-text-lf-v1", "type": "string" },
+    "schemaVersion": { "const": 1, "type": "number" },
+    "sha256": { "pattern": "^[a-f0-9]{64}$", "type": "string" }
+  },
+  "required": [
+    "schemaVersion",
+    "id",
+    "documentVersionId",
+    "documentContentSha256",
+    "extractionVersionId",
+    "extractionTextSha256",
+    "extractorId",
+    "extractorVersion",
+    "configurationSha256",
+    "representationProfile",
+    "offsetUnit",
+    "pageCount",
+    "pages",
+    "createdAt",
+    "sha256"
+  ],
+  "type": "object"
+}

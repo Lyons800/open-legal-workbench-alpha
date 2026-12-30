@@ -1,0 +1,97 @@
+{
+  "$id": "urn:open-legal-workbench:create-model-review-run-input:1",
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "additionalProperties": false,
+  "properties": {
+    "criteria": {
+      "items": { "$ref": "urn:open-legal-workbench:model-review-criterion:1" },
+      "maxItems": 10,
+      "minItems": 1,
+      "type": "array",
+      "uniqueItems": true
+    },
+    "expectedReviewRevision": { "maximum": 9007199254740991, "minimum": 0, "type": "integer" },
+    "idempotencyKey": { "format": "uuid", "type": "string" },
+    "inputs": {
+      "anyOf": [
+        {
+          "additionalItems": false,
+          "items": [
+            {
+              "additionalProperties": false,
+              "properties": {
+                "documentVersionId": { "format": "uuid", "type": "string" },
+                "role": { "const": "contract", "type": "string" }
+              },
+              "required": ["documentVersionId", "role"],
+              "type": "object"
+            }
+          ],
+          "maxItems": 1,
+          "minItems": 1,
+          "type": "array"
+        },
+        {
+          "additionalItems": false,
+          "items": [
+            {
+              "additionalProperties": false,
+              "properties": {
+                "documentVersionId": { "format": "uuid", "type": "string" },
+                "role": { "const": "contract", "type": "string" }
+              },
+              "required": ["documentVersionId", "role"],
+              "type": "object"
+            },
+            {
+              "additionalProperties": false,
+              "properties": {
+                "documentVersionId": { "format": "uuid", "type": "string" },
+                "role": { "const": "amendment", "type": "string" }
+              },
+              "required": ["documentVersionId", "role"],
+              "type": "object"
+            }
+          ],
+          "maxItems": 2,
+          "minItems": 2,
+          "type": "array"
+        },
+        {
+          "additionalItems": false,
+          "items": [
+            {
+              "additionalProperties": false,
+              "properties": {
+                "documentVersionId": { "format": "uuid", "type": "string" },
+                "role": { "const": "amendment", "type": "string" }
+              },
+              "required": ["documentVersionId", "role"],
+              "type": "object"
+            },
+            {
+              "additionalProperties": false,
+              "properties": {
+                "documentVersionId": { "format": "uuid", "type": "string" },
+                "role": { "const": "contract", "type": "string" }
+              },
+              "required": ["documentVersionId", "role"],
+              "type": "object"
+            }
+          ],
+          "maxItems": 2,
+          "minItems": 2,
+          "type": "array"
+        }
+      ]
+    },
+    "profileId": {
+      "maxLength": 64,
+      "minLength": 1,
+      "pattern": "^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$",
+      "type": "string"
+    }
+  },
+  "required": ["profileId", "inputs", "criteria", "idempotencyKey", "expectedReviewRevision"],
+  "type": "object"
+}

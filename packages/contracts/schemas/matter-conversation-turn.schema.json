@@ -1,0 +1,26 @@
+{
+  "$id": "urn:open-legal-workbench:matter-conversation-turn:1",
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "additionalProperties": false,
+  "properties": {
+    "conversationId": { "format": "uuid", "type": "string" },
+    "createdAt": { "format": "date-time", "type": "string" },
+    "createdBy": { "format": "uuid", "type": "string" },
+    "id": { "format": "uuid", "type": "string" },
+    "number": { "maximum": 8, "minimum": 1, "type": "integer" },
+    "planId": { "format": "uuid", "type": "string" },
+    "planSha256": { "pattern": "^[a-f0-9]{64}$", "type": "string" },
+    "runId": { "format": "uuid", "type": "string" }
+  },
+  "required": [
+    "id",
+    "conversationId",
+    "number",
+    "runId",
+    "planId",
+    "planSha256",
+    "createdBy",
+    "createdAt"
+  ],
+  "type": "object"
+}

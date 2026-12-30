@@ -1,0 +1,23 @@
+{
+  "$id": "urn:open-legal-workbench:matter-conversation-preflight-value:1",
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "additionalProperties": false,
+  "properties": {
+    "executionEnabled": { "type": "boolean" },
+    "matterId": { "format": "uuid", "type": "string" },
+    "profiles": {
+      "items": { "$ref": "urn:open-legal-workbench:assessment-profile-option:1" },
+      "maxItems": 16,
+      "type": "array"
+    },
+    "sources": {
+      "items": { "$ref": "urn:open-legal-workbench:review-input-document:1" },
+      "maxItems": 32,
+      "minItems": 1,
+      "type": "array",
+      "uniqueItems": true
+    }
+  },
+  "required": ["matterId", "sources", "executionEnabled", "profiles"],
+  "type": "object"
+}

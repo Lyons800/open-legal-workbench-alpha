@@ -1,0 +1,25 @@
+{
+  "$id": "urn:open-legal-workbench:edit-proposal-workspace:1",
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "additionalProperties": false,
+  "properties": {
+    "decisions": {
+      "items": { "$ref": "urn:open-legal-workbench:edit-proposal-decision:1" },
+      "maxItems": 1000,
+      "type": "array"
+    },
+    "proposals": {
+      "items": { "$ref": "urn:open-legal-workbench:edit-proposal:1" },
+      "maxItems": 100,
+      "type": "array"
+    },
+    "review": { "$ref": "urn:open-legal-workbench:review-case:1" },
+    "versions": {
+      "items": { "$ref": "urn:open-legal-workbench:edit-proposal-version:1" },
+      "maxItems": 500,
+      "type": "array"
+    }
+  },
+  "required": ["review", "proposals", "versions", "decisions"],
+  "type": "object"
+}

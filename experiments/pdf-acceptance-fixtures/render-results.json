@@ -1,0 +1,50 @@
+[
+  {
+    "fixture": "static-appearance",
+    "page": 1,
+    "exitCode": 0,
+    "diagnostic": "Fontconfig error: Cannot load default config file: File not found\n\nFontconfig error: No writable cache directories\n\t<local-cache>/fontconfig\n\t<local-cache>/fontconfig\n\nFontconfig error: No writable cach"
+  },
+  {
+    "fixture": "unapplied-redaction",
+    "page": 1,
+    "exitCode": 0,
+    "diagnostic": "Fontconfig error: Cannot load default config file: File not found\n\nFontconfig error: No writable cache directories\n\t<local-cache>/fontconfig\n\t<local-cache>/fontconfig\n\nFontconfig error: No writable cach"
+  },
+  {
+    "fixture": "inert-actions",
+    "page": 1,
+    "exitCode": 0,
+    "diagnostic": "Fontconfig error: Cannot load default config file: File not found\n\nFontconfig error: No writable cache directories\n\t<local-cache>/fontconfig\n\t<local-cache>/fontconfig\n\nFontconfig error: No writable cach"
+  },
+  {
+    "fixture": "acroform",
+    "page": 1,
+    "exitCode": 0,
+    "diagnostic": "Fontconfig error: Cannot load default config file: File not found\n\nFontconfig error: No writable cache directories\n\t<local-cache>/fontconfig\n\t<local-cache>/fontconfig\n\nFontconfig error: No writable cach"
+  },
+  {
+    "fixture": "input-exact-5mib",
+    "page": 1,
+    "exitCode": 0,
+    "diagnostic": "Fontconfig error: Cannot load default config file: File not found\n\nFontconfig error: No writable cache directories\n\t<local-cache>/fontconfig\n\t<local-cache>/fontconfig\n\nFontconfig error: No writable cach"
+  },
+  {
+    "fixture": "pages-128",
+    "page": 128,
+    "exitCode": 0,
+    "diagnostic": "Fontconfig error: Cannot load default config file: File not found\n\nFontconfig error: No writable cache directories\n\t<local-cache>/fontconfig\n\t<local-cache>/fontconfig\n\nFontconfig error: No writable cach"
+  },
+  {
+    "fixture": "blank-interleaved",
+    "page": 2,
+    "exitCode": 0,
+    "diagnostic": ""
+  },
+  {
+    "fixture": "blank-interleaved",
+    "page": 3,
+    "exitCode": 0,
+    "diagnostic": "Fontconfig error: Cannot load default config file: File not found\n\nFontconfig error: No writable cache directories\n\t<local-cache>/fontconfig\n\t<local-cache>/fontconfig\n\nFontconfig error: No writable cach"
+  }
+]

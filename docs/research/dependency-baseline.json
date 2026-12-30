@@ -1,0 +1,151 @@
+{
+  "reviewDate": "2026-10-26",
+  "kind": "Installed workspace production dependencies; not an artifact SBOM or embedded-notice audit.",
+  "packages": [
+    {
+      "name": "@fontsource-variable/public-sans",
+      "versions": ["5.3.0"],
+      "declaredLicense": "OFL-1.1"
+    },
+    {
+      "name": "@fontsource/source-serif-4",
+      "versions": ["5.3.1"],
+      "declaredLicense": "OFL-1.1"
+    },
+    {
+      "name": "@sinclair/typebox",
+      "versions": ["0.34.52"],
+      "declaredLicense": "MIT"
+    },
+    {
+      "name": "ajv",
+      "versions": ["8.20.0"],
+      "declaredLicense": "MIT"
+    },
+    {
+      "name": "ajv-formats",
+      "versions": ["3.0.1"],
+      "declaredLicense": "MIT"
+    },
+    {
+      "name": "fast-deep-equal",
+      "versions": ["3.1.3"],
+      "declaredLicense": "MIT"
+    },
+    {
+      "name": "fast-uri",
+      "versions": ["3.1.9"],
+      "declaredLicense": "BSD-3-Clause"
+    },
+    {
+      "name": "jose",
+      "versions": ["6.2.13"],
+      "declaredLicense": "MIT"
+    },
+    {
+      "name": "json-schema-traverse",
+      "versions": ["1.0.0"],
+      "declaredLicense": "MIT"
+    },
+    {
+      "name": "oauth4webapi",
+      "versions": ["3.8.8"],
+      "declaredLicense": "MIT"
+    },
+    {
+      "name": "openid-client",
+      "versions": ["6.8.8"],
+      "declaredLicense": "MIT"
+    },
+    {
+      "name": "pg",
+      "versions": ["8.23.1"],
+      "declaredLicense": "MIT"
+    },
+    {
+      "name": "pg-cloudflare",
+      "versions": ["1.4.1"],
+      "declaredLicense": "MIT"
+    },
+    {
+      "name": "pg-connection-string",
+      "versions": ["2.14.1"],
+      "declaredLicense": "MIT"
+    },
+    {
+      "name": "pg-int8",
+      "versions": ["1.0.1"],
+      "declaredLicense": "ISC"
+    },
+    {
+      "name": "pg-pool",
+      "versions": ["3.14.0"],
+      "declaredLicense": "MIT"
+    },
+    {
+      "name": "pg-protocol",
+      "versions": ["1.16.1"],
+      "declaredLicense": "MIT"
+    },
+    {
+      "name": "pg-types",
+      "versions": ["2.2.0"],
+      "declaredLicense": "MIT"
+    },
+    {
+      "name": "pgpass",
+      "versions": ["1.0.5"],
+      "declaredLicense": "MIT"
+    },
+    {
+      "name": "postgres-array",
+      "versions": ["2.0.0"],
+      "declaredLicense": "MIT"
+    },
+    {
+      "name": "postgres-bytea",
+      "versions": ["1.0.1"],
+      "declaredLicense": "MIT"
+    },
+    {
+      "name": "postgres-date",
+      "versions": ["1.0.7"],
+      "declaredLicense": "MIT"
+    },
+    {
+      "name": "postgres-interval",
+      "versions": ["1.2.0"],
+      "declaredLicense": "MIT"
+    },
+    {
+      "name": "react",
+      "versions": ["19.3.1"],
+      "declaredLicense": "MIT"
+    },
+    {
+      "name": "react-dom",
+      "versions": ["19.3.1"],
+      "declaredLicense": "MIT"
+    },
+    {
+      "name": "require-from-string",
+      "versions": ["2.0.2"],
+      "declaredLicense": "MIT"
+    },
+    {
+      "name": "scheduler",
+      "versions": ["0.28.0"],
+      "declaredLicense": "MIT"
+    },
+    {
+      "name": "split2",
+      "versions": ["4.2.0"],
+      "declaredLicense": "ISC"
+    },
+    {
+      "name": "xtend",
+      "versions": ["4.0.2"],
+      "declaredLicense": "MIT"
+    }
+  ]
+}

@@ -1,0 +1,61 @@
+{
+  "$id": "urn:open-legal-workbench:document-capabilities:2",
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "additionalProperties": false,
+  "properties": {
+    "legacy": {
+      "additionalProperties": false,
+      "properties": {
+        "available": { "type": "boolean" },
+        "maxInputBytes": { "const": 5242880, "type": "number" }
+      },
+      "required": ["available", "maxInputBytes"],
+      "type": "object"
+    },
+    "pdf": {
+      "anyOf": [
+        {
+          "additionalProperties": false,
+          "properties": {
+            "available": { "const": false, "type": "boolean" },
+            "reason": {
+              "anyOf": [
+                { "const": "admission-disabled", "type": "string" },
+                { "const": "runtime-unconfigured", "type": "string" },
+                { "const": "runtime-unavailable", "type": "string" },
+                { "const": "unsupported-platform", "type": "string" },
+                { "const": "profile-mismatch", "type": "string" }
+              ]
+            }
+          },
+          "required": ["available", "reason"],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "available": { "const": true, "type": "boolean" },
+            "configurationSha256": { "pattern": "^[a-f0-9]{64}$", "type": "string" },
+            "maxInputBytes": { "const": 5242880, "type": "number" },
+            "maxPages": { "const": 128, "type": "number" },
+            "maxTextBytes": { "const": 2097152, "type": "number" },
+            "representationProfile": { "const": "pdf-exact-page-text-lf-v1", "type": "string" }
+          },
+          "required": [
+            "available",
+            "configurationSha256",
+            "representationProfile",
+            "maxInputBytes",
+            "maxPages",
+            "maxTextBytes"
+          ],
+          "type": "object"
+        }
+      ]
+    },
+    "profile": { "const": "mixed-docx-txt-pdf-v1", "type": "string" },
+    "schemaVersion": { "const": 2, "type": "number" }
+  },
+  "required": ["schemaVersion", "profile", "legacy", "pdf"],
+  "type": "object"
+}

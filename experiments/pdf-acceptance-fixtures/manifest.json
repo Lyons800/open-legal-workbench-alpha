@@ -1,0 +1,167 @@
+{
+  "schemaVersion": 1,
+  "createdAt": "2026-11-05T05:15:07.646635+00:00",
+  "provenance": "All content authored for Open Legal Workbench; no client data or reused external PDF.",
+  "generatorSha256": "c8c5e992c9a8fda0adc11b1f2f1cb592e5e183b5b37eb0883dc073c733fda44e",
+  "authoringTools": {
+    "reportlab": "4.4.9",
+    "pypdf": "6.10.0",
+    "cryptography": "50.0.2"
+  },
+  "toolRole": "Fixture authoring only; not the candidate parsing/runtime profile.",
+  "fonts": "Base-14 references only; no font program deliberately embedded. Verify actual outputs.",
+  "encryption": "AES salts are random; frozen SHA256 identifies each exact emitted original.",
+  "limitations": "Boundary text sizes and structure require independent measurement; none establishes parser adoption, rendering fidelity or legal quality.",
+  "files": [
+    {
+      "filename": "static-appearance.pdf",
+      "bytes": 2516,
+      "sha256": "a51d6e906004ceaaa023b6c19ce4d90dcc61363151d11106949565c013e587bc",
+      "purpose": "static-canvas-appearance",
+      "expected": {
+        "pages": 1,
+        "annotation": "Square",
+        "blueRect": [
+          40,
+          620,
+          300,
+          672
+        ]
+      }
+    },
+    {
+      "filename": "unapplied-redaction.pdf",
+      "bytes": 2630,
+      "sha256": "934b5c5603984579757184e4a7c427f0fa83eeb3684279235ec82b82911b75d7",
+      "purpose": "unapplied-redaction-appearance-not-security",
+      "expected": {
+        "pages": 1,
+        "annotation": "Redact",
+        "blackRect": [
+          40,
+          642,
+          560,
+          672
+        ],
+        "underlyingTextRemains": true
+      }
+    },
+    {
+      "filename": "inert-actions.pdf",
+      "bytes": 2523,
+      "sha256": "528a781120cd40ae2aff4c55f6456c0c97734e92c5412494cc27be5141cacb70",
+      "purpose": "no-script-or-uri-execution",
+      "expected": {
+        "pages": 1,
+        "openAction": "JavaScript",
+        "uri": "https://pdf-fixture.invalid/no-send"
+      }
+    },
+    {
+      "filename": "blank-interleaved.pdf",
+      "bytes": 3076,
+      "sha256": "662e78a68800ad0d8fbd50813a681d42e933d07d6765fbdc524fe5d3d6784a9d",
+      "purpose": "blank-physical-page-map",
+      "expected": {
+        "pages": 3,
+        "emptyPage": 2
+      }
+    },
+    {
+      "filename": "pages-128.pdf",
+      "bytes": 98757,
+      "sha256": "53a26dfdd707a04deb31437db7f68cefccf6826fe45b32fd431c81fb70961280",
+      "purpose": "actual-page-boundary",
+      "expected": {
+        "pages": 128
+      }
+    },
+    {
+      "filename": "pages-129.pdf",
+      "bytes": 99521,
+      "sha256": "47f8df40bc15dd040f47b5150c5141ac145a8665f1c5f3cfa6d51143672f9061",
+      "purpose": "actual-page-boundary",
+      "expected": {
+        "pages": 129
+      }
+    },
+    {
+      "filename": "input-exact-5mib.pdf",
+      "bytes": 5242880,
+      "sha256": "e06b4aa58286c35aeaedd4db4dda3f9c739b340365014da676786bb085633b66",
+      "purpose": "actual-valid-input-boundary",
+      "expected": {
+        "pages": 1
+      }
+    },
+    {
+      "filename": "input-over-5mib.pdf",
+      "bytes": 5242881,
+      "sha256": "880bcc2f90c9c8a207b8f2bab4855030ea3786890cefb0423aa3323f7fed3017",
+      "purpose": "actual-valid-input-boundary",
+      "expected": {
+        "pages": 1
+      }
+    },
+    {
+      "filename": "text-exact-2mib.pdf",
+      "bytes": 2098626,
+      "sha256": "a963f950a5918f8b91236e514287406690a1c6b067eee289db6354f0b165813b",
+      "purpose": "actual-text-boundary-stress-not-visual-fidelity",
+      "expected": {
+        "pages": 1,
+        "claimedTextBytes": 2097152,
+        "textClaimRequiresIndependentMeasurement": true
+      }
+    },
+    {
+      "filename": "text-over-2mib.pdf",
+      "bytes": 2098627,
+      "sha256": "39c677391c6fa80b7a7c6adf33644a819c7bde1a1296e05889a1d790320d6bb8",
+      "purpose": "actual-text-boundary-stress-not-visual-fidelity",
+      "expected": {
+        "pages": 1,
+        "claimedTextBytes": 2097153,
+        "textClaimRequiresIndependentMeasurement": true
+      }
+    },
+    {
+      "filename": "acroform.pdf",
+      "bytes": 4394,
+      "sha256": "fd1042b89e9f83c56ed1e4e1303972d0f634c946da9185a0a47e68406c9794a9",
+      "purpose": "explicit-form-profile-refusal",
+      "expected": {
+        "pages": 1,
+        "fields": {
+          "owned-field": "OWNED_FORM_VALUE"
+        }
+      }
+    },
+    {
+      "filename": "aes256-password.pdf",
+      "bytes": 3273,
+      "sha256": "3168c76d79f038a42e2175f19479502a40fab3e8ee0bcecec766e0bf339ae475",
+      "purpose": "encryption-refusal-even-empty-password",
+      "expected": {
+        "pages": 1,
+        "encrypted": true,
+        "algorithm": "AES-256",
+        "syntheticPassword": "owned-aes-password",
+        "deterministicBytes": false
+      }
+    },
+    {
+      "filename": "aes256-empty-password.pdf",
+      "bytes": 3273,
+      "sha256": "6bc50e80d98d19825d75c825abef994e828ecced6dfe97dc0b68a48a7cca9d87",
+      "purpose": "encryption-refusal-even-empty-password",
+      "expected": {
+        "pages": 1,
+        "encrypted": true,
+        "algorithm": "AES-256",
+        "syntheticPassword": "",
+        "deterministicBytes": false
+      }
+    }
+  ]
+}

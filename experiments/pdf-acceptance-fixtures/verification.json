@@ -1,0 +1,153 @@
+{
+  "all13StrictReadbacksPassed": true,
+  "parserVersion": "pypdf6.10.0 authoring/readback only",
+  "candidateRuntimeAdoption": false,
+  "visualFidelityAcceptance": false,
+  "files": [
+    {
+      "filename": "static-appearance.pdf",
+      "strictReopen": true,
+      "pages": 1,
+      "fontProgramsAbsent": true,
+      "encrypted": false,
+      "annotation": {
+        "subtype": "/Square",
+        "appearanceBytes": 33,
+        "rect": [
+          40,
+          620,
+          300,
+          672
+        ],
+        "bbox": [
+          0,
+          0,
+          260,
+          52
+        ]
+      }
+    },
+    {
+      "filename": "unapplied-redaction.pdf",
+      "strictReopen": true,
+      "pages": 1,
+      "fontProgramsAbsent": true,
+      "encrypted": false,
+      "annotation": {
+        "subtype": "/Redact",
+        "appearanceBytes": 24,
+        "rect": [
+          40,
+          642,
+          560,
+          672
+        ],
+        "bbox": [
+          0,
+          0,
+          520,
+          30
+        ]
+      },
+      "underlyingTextDeliberatelyRetained": true
+    },
+    {
+      "filename": "inert-actions.pdf",
+      "strictReopen": true,
+      "pages": 1,
+      "fontProgramsAbsent": true,
+      "encrypted": false,
+      "inertActionEntriesVerified": true
+    },
+    {
+      "filename": "blank-interleaved.pdf",
+      "strictReopen": true,
+      "pages": 3,
+      "fontProgramsAbsent": true,
+      "encrypted": false,
+      "physicalBlankPage": 2
+    },
+    {
+      "filename": "pages-128.pdf",
+      "strictReopen": true,
+      "pages": 128,
+      "fontProgramsAbsent": true,
+      "encrypted": false
+    },
+    {
+      "filename": "pages-129.pdf",
+      "strictReopen": true,
+      "pages": 129,
+      "fontProgramsAbsent": true,
+      "encrypted": false
+    },
+    {
+      "filename": "input-exact-5mib.pdf",
+      "strictReopen": true,
+      "pages": 1,
+      "fontProgramsAbsent": true,
+      "encrypted": false,
+      "actualOriginalBytes": 5242880
+    },
+    {
+      "filename": "input-over-5mib.pdf",
+      "strictReopen": true,
+      "pages": 1,
+      "fontProgramsAbsent": true,
+      "encrypted": false,
+      "actualOriginalBytes": 5242881
+    },
+    {
+      "filename": "text-exact-2mib.pdf",
+      "strictReopen": true,
+      "pages": 1,
+      "fontProgramsAbsent": true,
+      "encrypted": false,
+      "independentlyMeasuredPlainUtf8Bytes": 2097152,
+      "scope": "authoring-tool readback; candidate pypdf6.21.4 runtime caps still require actual measurement"
+    },
+    {
+      "filename": "text-over-2mib.pdf",
+      "strictReopen": true,
+      "pages": 1,
+      "fontProgramsAbsent": true,
+      "encrypted": false,
+      "independentlyMeasuredPlainUtf8Bytes": 2097153,
+      "scope": "authoring-tool readback; candidate pypdf6.21.4 runtime caps still require actual measurement"
+    },
+    {
+      "filename": "acroform.pdf",
+      "strictReopen": true,
+      "pages": 1,
+      "fontProgramsAbsent": true,
+      "encrypted": false,
+      "canonicalFieldAndWidgetAgree": true
+    },
+    {
+      "filename": "aes256-password.pdf",
+      "strictReopen": true,
+      "pages": 1,
+      "fontProgramsAbsent": true,
+      "encrypted": true,
+      "encryption": {
+        "V": 5,
+        "R": 6,
+        "bits": 256,
+        "knownSyntheticPasswordReadback": true
+      }
+    },
+    {
+      "filename": "aes256-empty-password.pdf",
+      "strictReopen": true,
+      "pages": 1,
+      "fontProgramsAbsent": true,
+      "encrypted": true,
+      "encryption": {
+        "V": 5,
+        "R": 6,
+        "bits": 256,
+        "knownSyntheticPasswordReadback": true
+      }
+    }
+  ]
+}

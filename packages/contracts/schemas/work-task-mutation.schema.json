@@ -1,0 +1,21 @@
+{
+  "$id": "urn:open-legal-workbench:work-task-mutation:1",
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "additionalProperties": false,
+  "properties": {
+    "receipt": {
+      "additionalProperties": false,
+      "properties": {
+        "appliedRevision": { "maximum": 9007199254740991, "minimum": 1, "type": "integer" },
+        "operationId": { "format": "uuid", "type": "string" },
+        "taskId": { "format": "uuid", "type": "string" }
+      },
+      "required": ["operationId", "taskId", "appliedRevision"],
+      "type": "object"
+    },
+    "replay": { "type": "boolean" },
+    "task": { "$ref": "urn:open-legal-workbench:work-task:1" }
+  },
+  "required": ["task", "receipt", "replay"],
+  "type": "object"
+}

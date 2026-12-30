@@ -1,0 +1,70 @@
+name: PDF renderer clean-head proof
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pdf-renderer-proof-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  renderer:
+    name: Sandboxed original-page renderer
+    if: github.event.repository.private
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    env:
+      PLAYWRIGHT_BROWSERS_PATH: ${{ github.workspace }}/.artifacts/pdf-renderer-proof/browser
+    steps:
+      - name: Check out the exact committed proof head
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+      - name: Set up pinned Node
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version-file: .node-version
+      - name: Install the pinned package manager and locked tool dependencies
+        run: |
+          npm install --global pnpm@10.20.0 --ignore-scripts
+          pnpm install --frozen-lockfile --ignore-scripts
+      - name: Validate proof orchestration and prepare the pinned browser
+        run: |
+          python3 -I -B experiments/pdf-page-renderer/test-ci-proof.py
+          pnpm exec playwright install --with-deps --only-shell chromium
+          sudo apt-get update
+          sudo apt-get install --yes apparmor
+      - name: Prepare only the owned browser's user-namespace permission
+        run: |
+          python3 -I -B experiments/pdf-page-renderer/ci-proof.py runner-plan
+          sudo install -d -m 0755 /opt/legal-workbench-pdf-renderer-proof
+          sudo cp -a .artifacts/pdf-renderer-proof/browser/chromium_headless_shell-1248/chrome-headless-shell-linux64 /opt/legal-workbench-pdf-renderer-proof/
+          sudo chown -R root:root /opt/legal-workbench-pdf-renderer-proof
+          sudo chmod -R a+rX,go-w,a-s /opt/legal-workbench-pdf-renderer-proof
+          sudo install -m 0644 .artifacts/pdf-renderer-proof/runner-apparmor.profile /etc/apparmor.d/legal-workbench-pdf-renderer-ci
+          sudo apparmor_parser --replace --skip-cache /etc/apparmor.d/legal-workbench-pdf-renderer-ci
+          sudo grep -F 'legal-workbench-pdf-renderer-ci ' /sys/kernel/security/apparmor/profiles
+          python3 -I -B experiments/pdf-page-renderer/ci-proof.py runner-verify
+      - name: Acquire and stage only locked candidate assets and complete font sources
+        run: |
+          python3 -I -B experiments/pdf-page-renderer/ci-proof.py acquire
+          python3 -I -B experiments/pdf-page-renderer/prepare.py --pdfjs-audit .artifacts/pdf-renderer-proof/acquired/pdfjs --font-source .artifacts/pdf-renderer-proof/acquired/fonts
+      - name: Prove all three delivery paths with the actual clean head
+        env:
+          PDF_RENDERER_PROOF_EXECUTABLE: /opt/legal-workbench-pdf-renderer-proof/chrome-headless-shell-linux64/chrome-headless-shell
+        run: python3 -I -B experiments/pdf-page-renderer/ci-proof.py run
+      - name: Retain only bounded synthetic proof evidence
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name:
+            pdf-renderer-proof-${{ github.event.pull_request.head.sha || github.sha }}-${{
+            github.run_attempt }}
+          path: .artifacts/pdf-renderer-proof/evidence/
+          retention-days: 7
+          include-hidden-files: false
+          if-no-files-found: warn

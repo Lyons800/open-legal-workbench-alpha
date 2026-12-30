@@ -1,0 +1,73 @@
+{
+  "$id": "urn:open-legal-workbench:local-answer:2",
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "additionalProperties": false,
+  "properties": {
+    "claims": {
+      "items": {
+        "additionalProperties": false,
+        "properties": {
+          "citation": {
+            "additionalProperties": false,
+            "properties": {
+              "documentContentSha256": { "pattern": "^[a-f0-9]{64}$", "type": "string" },
+              "documentVersionId": { "format": "uuid", "type": "string" },
+              "endByte": { "maximum": 9007199254740991, "minimum": 1, "type": "integer" },
+              "extractionTextSha256": { "pattern": "^[a-f0-9]{64}$", "type": "string" },
+              "extractionVersionId": { "format": "uuid", "type": "string" },
+              "filename": { "minLength": 1, "type": "string" },
+              "location": {
+                "anyOf": [
+                  {
+                    "additionalProperties": false,
+                    "properties": { "kind": { "const": "canonical-text", "type": "string" } },
+                    "required": ["kind"],
+                    "type": "object"
+                  },
+                  {
+                    "additionalProperties": false,
+                    "properties": {
+                      "kind": { "const": "pdf-page", "type": "string" },
+                      "page": { "maximum": 128, "minimum": 1, "type": "integer" },
+                      "pageMapSha256": { "pattern": "^[a-f0-9]{64}$", "type": "string" }
+                    },
+                    "required": ["kind", "page", "pageMapSha256"],
+                    "type": "object"
+                  }
+                ]
+              },
+              "quote": { "maxLength": 4096, "minLength": 1, "type": "string" },
+              "quoteSha256": { "pattern": "^[a-f0-9]{64}$", "type": "string" },
+              "startByte": { "maximum": 9007199254740991, "minimum": 0, "type": "integer" }
+            },
+            "required": [
+              "documentVersionId",
+              "documentContentSha256",
+              "extractionVersionId",
+              "extractionTextSha256",
+              "filename",
+              "startByte",
+              "endByte",
+              "quote",
+              "quoteSha256",
+              "location"
+            ],
+            "type": "object"
+          },
+          "text": { "maxLength": 600, "minLength": 1, "type": "string" }
+        },
+        "required": ["text", "citation"],
+        "type": "object"
+      },
+      "maxItems": 6,
+      "type": "array"
+    },
+    "considered": { "maximum": 64, "minimum": 1, "type": "integer" },
+    "matterId": { "format": "uuid", "type": "string" },
+    "profile": { "const": "mixed-docx-txt-pdf-v1", "type": "string" },
+    "schemaVersion": { "const": 2, "type": "number" },
+    "supplied": { "maximum": 32, "minimum": 0, "type": "integer" }
+  },
+  "required": ["schemaVersion", "profile", "matterId", "considered", "supplied", "claims"],
+  "type": "object"
+}

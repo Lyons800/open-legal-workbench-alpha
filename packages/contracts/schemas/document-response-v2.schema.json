@@ -1,0 +1,12 @@
+{
+  "$id": "urn:open-legal-workbench:document-response:2",
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "additionalProperties": false,
+  "properties": {
+    "document": { "$ref": "urn:open-legal-workbench:document-detail:2" },
+    "profile": { "const": "mixed-docx-txt-pdf-v1", "type": "string" },
+    "schemaVersion": { "const": 2, "type": "number" }
+  },
+  "required": ["schemaVersion", "profile", "document"],
+  "type": "object"
+}

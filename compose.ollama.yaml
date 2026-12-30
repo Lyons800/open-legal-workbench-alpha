@@ -1,0 +1,30 @@
+services:
+  setup:
+    environment:
+      LEGAL_SYNTHETIC_ANSWER_SOCKET: /run/answers/ai.sock
+  app:
+    environment:
+      LEGAL_SYNTHETIC_ANSWER_SOCKET: /run/answers/ai.sock
+      LEGAL_PREVIEW_PROVIDER: ollama
+    volumes:
+      - answer-socket:/run/answers:ro
+    depends_on:
+      answers:
+        condition: service_healthy
+  answers:
+    build:
+      context: .
+      dockerfile: ops/preview/Dockerfile
+      target: answers
+    init: true
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    volumes:
+      - answer-socket:/run/answers
+    environment:
+      LEGAL_PREVIEW_PROVIDER: ollama
+      LEGAL_OLLAMA_HOST: host.docker.internal
+
+volumes:
+  answer-socket:

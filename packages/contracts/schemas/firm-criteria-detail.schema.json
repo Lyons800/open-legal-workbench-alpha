@@ -1,0 +1,29 @@
+{
+  "$id": "urn:open-legal-workbench:firm-criteria-detail:1",
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "additionalProperties": false,
+  "properties": {
+    "canPublish": { "type": "boolean" },
+    "history": {
+      "items": { "$ref": "urn:open-legal-workbench:firm-criteria-publication:1" },
+      "maxItems": 100,
+      "minItems": 1,
+      "type": "array"
+    },
+    "item": { "$ref": "urn:open-legal-workbench:firm-criteria-item:1" },
+    "publications": {
+      "items": { "$ref": "urn:open-legal-workbench:firm-criteria-publication:1" },
+      "maxItems": 30,
+      "minItems": 1,
+      "type": "array"
+    },
+    "versions": {
+      "items": { "$ref": "urn:open-legal-workbench:firm-criteria-version:1" },
+      "maxItems": 30,
+      "minItems": 1,
+      "type": "array"
+    }
+  },
+  "required": ["item", "versions", "publications", "history", "canPublish"],
+  "type": "object"
+}

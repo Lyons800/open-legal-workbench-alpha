@@ -1,0 +1,72 @@
+{
+  "$id": "urn:open-legal-workbench:assessment-result:1",
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "additionalProperties": false,
+  "properties": {
+    "assessments": {
+      "items": { "$ref": "urn:open-legal-workbench:assessment-row:1" },
+      "maxItems": 10,
+      "minItems": 1,
+      "type": "array"
+    },
+    "contentSha256": { "pattern": "^[a-f0-9]{64}$", "type": "string" },
+    "contextSha256": { "pattern": "^[a-f0-9]{64}$", "type": "string" },
+    "createdAt": { "format": "date-time", "type": "string" },
+    "id": { "format": "uuid", "type": "string" },
+    "invocationId": { "format": "uuid", "type": "string" },
+    "manifestSha256": { "pattern": "^[a-f0-9]{64}$", "type": "string" },
+    "matterId": { "format": "uuid", "type": "string" },
+    "processor": { "$ref": "urn:open-legal-workbench:assessment-processor:1" },
+    "providerRequestId": {
+      "anyOf": [
+        { "maxLength": 180, "minLength": 1, "pattern": "\\S", "type": "string" },
+        { "type": "null" }
+      ]
+    },
+    "providerResponseId": { "maxLength": 256, "minLength": 1, "pattern": "\\S", "type": "string" },
+    "responseSha256": { "pattern": "^[a-f0-9]{64}$", "type": "string" },
+    "reviewId": { "format": "uuid", "type": "string" },
+    "runId": { "format": "uuid", "type": "string" },
+    "schemaVersion": { "const": 1, "type": "number" },
+    "usage": {
+      "anyOf": [
+        {
+          "additionalProperties": false,
+          "properties": {
+            "inputTokens": { "maximum": 9007199254740991, "minimum": 0, "type": "integer" },
+            "outputTokens": { "maximum": 9007199254740991, "minimum": 0, "type": "integer" }
+          },
+          "required": ["inputTokens", "outputTokens"],
+          "type": "object"
+        },
+        { "type": "null" }
+      ]
+    },
+    "warnings": {
+      "items": { "$ref": "urn:open-legal-workbench:assessment-source-warnings:1" },
+      "maxItems": 2,
+      "minItems": 1,
+      "type": "array"
+    }
+  },
+  "required": [
+    "schemaVersion",
+    "id",
+    "runId",
+    "reviewId",
+    "matterId",
+    "manifestSha256",
+    "contextSha256",
+    "invocationId",
+    "responseSha256",
+    "providerResponseId",
+    "providerRequestId",
+    "usage",
+    "processor",
+    "assessments",
+    "warnings",
+    "createdAt",
+    "contentSha256"
+  ],
+  "type": "object"
+}

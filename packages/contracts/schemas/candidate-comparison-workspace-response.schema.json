@@ -1,0 +1,10 @@
+{
+  "$id": "urn:open-legal-workbench:candidate-comparison-workspace-response:1",
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "additionalProperties": false,
+  "properties": {
+    "workspace": { "$ref": "urn:open-legal-workbench:candidate-comparison-workspace:1" }
+  },
+  "required": ["workspace"],
+  "type": "object"
+}

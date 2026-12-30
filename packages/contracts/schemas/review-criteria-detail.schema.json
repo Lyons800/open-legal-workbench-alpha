@@ -1,0 +1,16 @@
+{
+  "$id": "urn:open-legal-workbench:review-criteria-detail:1",
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "additionalProperties": false,
+  "properties": {
+    "set": { "$ref": "urn:open-legal-workbench:review-criteria-set:1" },
+    "versions": {
+      "items": { "$ref": "urn:open-legal-workbench:review-criteria-version:1" },
+      "maxItems": 30,
+      "minItems": 1,
+      "type": "array"
+    }
+  },
+  "required": ["set", "versions"],
+  "type": "object"
+}

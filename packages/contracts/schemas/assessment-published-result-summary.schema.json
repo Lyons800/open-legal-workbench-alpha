@@ -1,0 +1,29 @@
+{
+  "$id": "urn:open-legal-workbench:assessment-published-result-summary:1",
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "additionalProperties": false,
+  "properties": {
+    "createdAt": { "format": "date-time", "type": "string" },
+    "criterionCount": { "maximum": 10, "minimum": 1, "type": "integer" },
+    "id": { "format": "uuid", "type": "string" },
+    "profileId": {
+      "maxLength": 64,
+      "minLength": 1,
+      "pattern": "^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$",
+      "type": "string"
+    },
+    "requestedModel": { "maxLength": 256, "minLength": 1, "pattern": "\\S", "type": "string" },
+    "returnedModel": { "maxLength": 256, "minLength": 1, "pattern": "\\S", "type": "string" },
+    "runId": { "format": "uuid", "type": "string" }
+  },
+  "required": [
+    "id",
+    "runId",
+    "createdAt",
+    "profileId",
+    "requestedModel",
+    "returnedModel",
+    "criterionCount"
+  ],
+  "type": "object"
+}

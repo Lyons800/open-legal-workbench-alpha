@@ -1,0 +1,58 @@
+.ingestion-jobs {
+  padding: 20px 16px 8px;
+  border-top: 1px solid var(--rule);
+}
+.ingestion-jobs h3 {
+  font-size: 12px;
+  line-height: 1.5;
+  margin-bottom: 12px;
+}
+.ingestion-job-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.ingestion-job {
+  padding: 0 0 16px;
+}
+.ingestion-job + .ingestion-job {
+  padding-top: 12px;
+  border-top: 1px solid var(--rule);
+}
+.ingestion-filename {
+  display: block;
+  font-size: 12px;
+  font-weight: 500;
+  overflow-wrap: anywhere;
+}
+.ingestion-status,
+.ingestion-failure,
+.ingestion-error {
+  font-size: 11px;
+  line-height: 1.6;
+  margin-top: 4px;
+}
+.ingestion-status {
+  color: var(--muted);
+}
+.ingestion-failure,
+.ingestion-error {
+  color: var(--negative);
+}
+.ingestion-jobs .button {
+  font-size: 11px;
+  min-height: 32px;
+  padding: 0 4px;
+  margin-left: -4px;
+}
+@media (max-width: 700px) {
+  .ingestion-jobs .button {
+    min-height: 44px;
+    font-size: 12px;
+  }
+  .ingestion-status,
+  .ingestion-failure,
+  .ingestion-error {
+    font-size: 12px;
+  }
+}

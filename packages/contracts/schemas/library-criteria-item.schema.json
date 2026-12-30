@@ -1,0 +1,33 @@
+{
+  "$id": "urn:open-legal-workbench:library-criteria-item:1",
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "additionalProperties": false,
+  "properties": {
+    "criteriaSetId": { "format": "uuid", "type": "string" },
+    "matterId": { "format": "uuid", "type": "string" },
+    "matterTitle": { "maxLength": 180, "minLength": 1, "type": "string" },
+    "questionCount": { "maximum": 10, "minimum": 1, "type": "integer" },
+    "sha256": { "pattern": "^[a-f0-9]{64}$", "type": "string" },
+    "sourceCount": { "maximum": 8, "minimum": 0, "type": "integer" },
+    "title": {
+      "maxLength": 200,
+      "minLength": 1,
+      "pattern": "^(?=[\\s\\S]*\\S)[^\\u0000\\uD800-\\uDFFF]*$",
+      "type": "string"
+    },
+    "updatedAt": { "format": "date-time", "type": "string" },
+    "version": { "maximum": 30, "minimum": 1, "type": "integer" }
+  },
+  "required": [
+    "matterId",
+    "matterTitle",
+    "criteriaSetId",
+    "title",
+    "version",
+    "sha256",
+    "questionCount",
+    "sourceCount",
+    "updatedAt"
+  ],
+  "type": "object"
+}

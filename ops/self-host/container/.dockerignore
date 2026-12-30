@@ -1,0 +1,16 @@
+*
+!.dockerignore
+!Dockerfile
+!runtime-lock.json
+!container-metadata.json
+!os-inventory.py
+!parser-bootstrap.c
+!healthcheck.mjs
+!run.mjs
+!security/
+!security/seccomp.json
+!security/seccomp-baseline.json
+!security/apparmor.profile
+!security/policy.json
+!security/NOTICE
+!security/LICENSE

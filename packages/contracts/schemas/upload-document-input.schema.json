@@ -1,0 +1,30 @@
+{
+  "$id": "urn:open-legal-workbench:upload-document-input:1",
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "additionalProperties": false,
+  "properties": {
+    "contentBase64": {
+      "maxLength": 6990508,
+      "minLength": 4,
+      "pattern": "^[A-Za-z0-9+/]+={0,2}$",
+      "type": "string"
+    },
+    "filename": {
+      "maxLength": 255,
+      "minLength": 1,
+      "pattern": "^(?!\\s*$)[^\\x00-\\x1F\\x7F/\\\\]+$",
+      "type": "string"
+    },
+    "mediaType": {
+      "anyOf": [
+        { "const": "text/plain", "type": "string" },
+        {
+          "const": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+          "type": "string"
+        }
+      ]
+    }
+  },
+  "required": ["filename", "mediaType", "contentBase64"],
+  "type": "object"
+}

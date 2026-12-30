@@ -1,0 +1,8 @@
+{
+  "$id": "urn:open-legal-workbench:auth-logout:1",
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "additionalProperties": false,
+  "properties": { "signedOut": { "const": true, "type": "boolean" } },
+  "required": ["signedOut"],
+  "type": "object"
+}

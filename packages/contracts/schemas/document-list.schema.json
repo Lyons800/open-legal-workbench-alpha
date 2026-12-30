@@ -1,0 +1,13 @@
+{
+  "$id": "urn:open-legal-workbench:document-list:1",
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "additionalProperties": false,
+  "properties": {
+    "documents": {
+      "items": { "$ref": "urn:open-legal-workbench:document-summary:1" },
+      "type": "array"
+    }
+  },
+  "required": ["documents"],
+  "type": "object"
+}

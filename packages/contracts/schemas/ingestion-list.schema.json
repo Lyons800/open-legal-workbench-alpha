@@ -1,0 +1,10 @@
+{
+  "$id": "urn:open-legal-workbench:ingestion-list:1",
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "additionalProperties": false,
+  "properties": {
+    "jobs": { "items": { "$ref": "urn:open-legal-workbench:ingestion-job:1" }, "type": "array" }
+  },
+  "required": ["jobs"],
+  "type": "object"
+}

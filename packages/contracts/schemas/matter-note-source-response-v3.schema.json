@@ -1,0 +1,21 @@
+{
+  "$id": "urn:open-legal-workbench:matter-note-source-response-v3:1",
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "additionalProperties": false,
+  "properties": {
+    "document": { "$ref": "urn:open-legal-workbench:document-version:1" },
+    "extraction": { "$ref": "urn:open-legal-workbench:extraction-version:1" },
+    "matterId": { "format": "uuid", "type": "string" },
+    "ownerId": { "format": "uuid", "type": "string" },
+    "sources": {
+      "items": { "$ref": "urn:open-legal-workbench:review-input-document:1" },
+      "maxItems": 500,
+      "minItems": 1,
+      "type": "array",
+      "uniqueItems": true
+    },
+    "warnings": { "items": { "maxLength": 512, "type": "string" }, "maxItems": 32, "type": "array" }
+  },
+  "required": ["matterId", "ownerId", "sources", "document", "extraction", "warnings"],
+  "type": "object"
+}

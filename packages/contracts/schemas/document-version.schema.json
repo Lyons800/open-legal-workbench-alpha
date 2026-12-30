@@ -1,0 +1,24 @@
+{
+  "$id": "urn:open-legal-workbench:document-version:1",
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "additionalProperties": false,
+  "properties": {
+    "byteLength": { "maximum": 9007199254740991, "minimum": 0, "type": "integer" },
+    "contentSha256": { "pattern": "^[a-f0-9]{64}$", "type": "string" },
+    "createdAt": { "format": "date-time", "type": "string" },
+    "id": { "format": "uuid", "type": "string" },
+    "matterId": { "format": "uuid", "type": "string" },
+    "mediaType": { "minLength": 1, "type": "string" },
+    "schemaVersion": { "const": 1, "type": "number" }
+  },
+  "required": [
+    "schemaVersion",
+    "id",
+    "matterId",
+    "contentSha256",
+    "mediaType",
+    "byteLength",
+    "createdAt"
+  ],
+  "type": "object"
+}

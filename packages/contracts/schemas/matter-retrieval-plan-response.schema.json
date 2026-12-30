@@ -1,0 +1,11 @@
+{
+  "$id": "urn:open-legal-workbench:matter-retrieval-plan-response:1",
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "additionalProperties": false,
+  "properties": {
+    "plan": { "$ref": "urn:open-legal-workbench:matter-retrieval-plan:1" },
+    "replay": { "type": "boolean" }
+  },
+  "required": ["plan", "replay"],
+  "type": "object"
+}

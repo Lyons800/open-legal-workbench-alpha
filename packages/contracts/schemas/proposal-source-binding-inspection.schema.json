@@ -1,0 +1,90 @@
+{
+  "$id": "urn:open-legal-workbench:proposal-source-binding-inspection:1",
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "anyOf": [
+    {
+      "additionalProperties": false,
+      "properties": {
+        "inputSetSha256": { "pattern": "^[a-f0-9]{64}$", "type": "string" },
+        "profileId": { "const": "stdlib-main-single-run-v1", "type": "string" },
+        "profileSha256": {
+          "const": "c49e995a15f7ff4ac74a91c6cbfa9dfc4a86bfc58bbe0a3ab0bb2980b1e6a1ea",
+          "type": "string"
+        },
+        "proposalContentVersion": { "maximum": 500, "minimum": 1, "type": "integer" },
+        "proposalId": { "format": "uuid", "type": "string" },
+        "proposalVersionId": { "format": "uuid", "type": "string" },
+        "replacementSha256": { "pattern": "^[a-f0-9]{64}$", "type": "string" },
+        "reviewId": { "format": "uuid", "type": "string" },
+        "reviewRevision": { "maximum": 9007199254740991, "minimum": 0, "type": "integer" },
+        "schemaVersion": { "const": 1, "type": "number" },
+        "sourceSpan": { "$ref": "urn:open-legal-workbench:source-span:1" },
+        "status": { "const": "resolved", "type": "string" },
+        "target": { "$ref": "urn:open-legal-workbench:proposal-binding-target:1" }
+      },
+      "required": [
+        "schemaVersion",
+        "reviewId",
+        "reviewRevision",
+        "proposalId",
+        "proposalVersionId",
+        "proposalContentVersion",
+        "inputSetSha256",
+        "sourceSpan",
+        "replacementSha256",
+        "profileId",
+        "profileSha256",
+        "status",
+        "target"
+      ],
+      "type": "object"
+    },
+    {
+      "additionalProperties": false,
+      "properties": {
+        "inputSetSha256": { "pattern": "^[a-f0-9]{64}$", "type": "string" },
+        "profileId": { "const": "stdlib-main-single-run-v1", "type": "string" },
+        "profileSha256": {
+          "const": "c49e995a15f7ff4ac74a91c6cbfa9dfc4a86bfc58bbe0a3ab0bb2980b1e6a1ea",
+          "type": "string"
+        },
+        "proposalContentVersion": { "maximum": 500, "minimum": 1, "type": "integer" },
+        "proposalId": { "format": "uuid", "type": "string" },
+        "proposalVersionId": { "format": "uuid", "type": "string" },
+        "reason": {
+          "anyOf": [
+            { "const": "non_docx", "type": "string" },
+            { "const": "unsupported_extractor", "type": "string" },
+            { "const": "extraction_reproduction_mismatch", "type": "string" },
+            { "const": "protected_document", "type": "string" },
+            { "const": "unsupported_target", "type": "string" },
+            { "const": "generated_boundary", "type": "string" },
+            { "const": "unsupported_replacement", "type": "string" }
+          ]
+        },
+        "replacementSha256": { "pattern": "^[a-f0-9]{64}$", "type": "string" },
+        "reviewId": { "format": "uuid", "type": "string" },
+        "reviewRevision": { "maximum": 9007199254740991, "minimum": 0, "type": "integer" },
+        "schemaVersion": { "const": 1, "type": "number" },
+        "sourceSpan": { "$ref": "urn:open-legal-workbench:source-span:1" },
+        "status": { "const": "unsupported", "type": "string" }
+      },
+      "required": [
+        "schemaVersion",
+        "reviewId",
+        "reviewRevision",
+        "proposalId",
+        "proposalVersionId",
+        "proposalContentVersion",
+        "inputSetSha256",
+        "sourceSpan",
+        "replacementSha256",
+        "profileId",
+        "profileSha256",
+        "status",
+        "reason"
+      ],
+      "type": "object"
+    }
+  ]
+}

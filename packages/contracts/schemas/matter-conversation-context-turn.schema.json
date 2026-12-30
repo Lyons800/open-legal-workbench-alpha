@@ -1,0 +1,25 @@
+{
+  "$id": "urn:open-legal-workbench:matter-conversation-context-turn:1",
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "additionalProperties": false,
+  "properties": {
+    "contextDisposition": {
+      "anyOf": [
+        { "const": "included", "type": "string" },
+        { "const": "excluded-failed", "type": "string" },
+        { "const": "excluded-cancelled", "type": "string" }
+      ]
+    },
+    "result": {
+      "anyOf": [
+        { "$ref": "urn:open-legal-workbench:matter-conversation-result:1" },
+        { "type": "null" }
+      ]
+    },
+    "retrieval": { "$ref": "urn:open-legal-workbench:matter-retrieval-plan:1" },
+    "run": { "$ref": "urn:open-legal-workbench:matter-conversation-run-status:1" },
+    "turn": { "$ref": "urn:open-legal-workbench:matter-conversation-turn:1" }
+  },
+  "required": ["turn", "run", "retrieval", "result", "contextDisposition"],
+  "type": "object"
+}

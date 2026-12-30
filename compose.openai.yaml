@@ -1,0 +1,36 @@
+services:
+  setup:
+    environment:
+      LEGAL_SYNTHETIC_ANSWER_SOCKET: /run/answers/ai.sock
+  app:
+    environment:
+      LEGAL_SYNTHETIC_ANSWER_SOCKET: /run/answers/ai.sock
+      LEGAL_PREVIEW_PROVIDER: openai
+    volumes:
+      - answer-socket:/run/answers:ro
+    depends_on:
+      answers:
+        condition: service_healthy
+  answers:
+    build:
+      context: .
+      dockerfile: ops/preview/Dockerfile
+      target: answers
+    init: true
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    volumes:
+      - answer-socket:/run/answers
+    environment:
+      LEGAL_PREVIEW_PROVIDER: openai
+    secrets: [openai_api_key]
+
+secrets:
+  openai_api_key:
+    file:
+      ${WORKBENCH_OPENAI_KEY_FILE:?Set WORKBENCH_OPENAI_KEY_FILE to the absolute path of a private
+      key file}
+
+volumes:
+  answer-socket:

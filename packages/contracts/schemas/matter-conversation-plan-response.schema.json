@@ -1,0 +1,12 @@
+{
+  "$id": "urn:open-legal-workbench:matter-conversation-plan-response:1",
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "additionalProperties": false,
+  "properties": {
+    "conversation": { "$ref": "urn:open-legal-workbench:matter-conversation:1" },
+    "plan": { "$ref": "urn:open-legal-workbench:matter-conversation-plan:1" },
+    "replay": { "type": "boolean" }
+  },
+  "required": ["conversation", "plan", "replay"],
+  "type": "object"
+}

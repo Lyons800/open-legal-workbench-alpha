@@ -1,0 +1,11 @@
+{
+  "$id": "urn:open-legal-workbench:matter-assistant-run-response:1",
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "additionalProperties": false,
+  "properties": {
+    "replay": { "type": "boolean" },
+    "run": { "$ref": "urn:open-legal-workbench:matter-assistant-run-status:1" }
+  },
+  "required": ["run", "replay"],
+  "type": "object"
+}

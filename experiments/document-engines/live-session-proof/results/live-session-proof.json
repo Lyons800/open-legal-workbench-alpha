@@ -1,0 +1,590 @@
+{
+  "schemaVersion": 1,
+  "experiment": "same-live-session-structural-mapping-v1",
+  "harnessStatus": "passed",
+  "capabilityStatus": "passed-within-main-plain-paragraph-profile",
+  "engine": {
+    "name": "docxodus-experimental-source-build",
+    "sourceCommit": "ceb5cde9dfc767a6ecc4726e06456f15b1249213",
+    "sourceArchiveSha256": "dc787abb3b735a6b82ad4e0e1c4d0cc0887f237a7104b2dc1a406dec55d49515",
+    "patchSha256": "8e717fa74b0803ecabac972706926cb4dca2b1929ffb450fe4d8ca97c6565a55",
+    "profile": "upstream-release-profiled-aot-sdk10.0.301-workload10.0.300",
+    "sdkVersion": "10.0.301",
+    "workloadSet": "10.0.300",
+    "artifactCount": 227,
+    "artifactManifestSha256": "2c5f8179b26362752d8c280d9af74226013a1ad3bf436ace4911a36372cbe074"
+  },
+  "node": "v24.22.1",
+  "fixtureCount": 4,
+  "sourceAnchorCount": 15,
+  "resolvedBindings": 14,
+  "sourceOutOfProfile": 1,
+  "legacyFixtureHashesVerified": 40,
+  "historicalNoGoReportSha256": "4d9fa1b82fa23ca13c74b6592d3a513669f2bf34f4eaeefc8ba64c16af6ee46e",
+  "historicalReportsModified": false,
+  "privateHandlesRetained": false,
+  "candidateProduced": false,
+  "saveAttempted": false,
+  "scope": "Read-only live mapping plus two owned in-memory untracked mutation controls. No saved candidate, tracked edit, package preservation or Word acceptance claim; no product engine adoption.",
+  "records": [
+    {
+      "fixture": "41-repeated-body",
+      "inputVersionId": "3ad76214-5b2c-567f-b169-70060825e04f",
+      "inputSha256": "544d1b0611792a790c8f2660390f736e494c4eca5ff5172cce602f1644be8602",
+      "projectionSha256": "1920e509581e5da9ba251ba5b756ef073a3e06534f1e78fe8c4434616e59e3f7",
+      "sourceProjectionVerified": true,
+      "sameSessionInfoCrosscheck": true,
+      "repeatedReadManifestUnchanged": true,
+      "versionBefore": 0,
+      "versionAfter": 0,
+      "sourceAnchorCount": 4,
+      "resolvedBindings": 4,
+      "sourceOutOfProfile": [],
+      "engineRefusalReasons": [],
+      "bindings": [
+        {
+          "sourceAnchorId": "c3d0e8e3-e524-50b0-8ea4-521e995e5386",
+          "inputVersionId": "3ad76214-5b2c-567f-b169-70060825e04f",
+          "inputSha256": "544d1b0611792a790c8f2660390f736e494c4eca5ff5172cce602f1644be8602",
+          "projectionSha256": "1920e509581e5da9ba251ba5b756ef073a3e06534f1e78fe8c4434616e59e3f7",
+          "nodeSha256": "e500fe0cf0c98251d7f395224366e9aaeeb88758a7d009a97277dce4d185479b",
+          "partUri": "/word/document.xml",
+          "path": [
+            {
+              "namespace": "http://schemas.openxmlformats.org/wordprocessingml/2006/main",
+              "localName": "document",
+              "index": 1
+            },
+            {
+              "namespace": "http://schemas.openxmlformats.org/wordprocessingml/2006/main",
+              "localName": "body",
+              "index": 1
+            },
+            {
+              "namespace": "http://schemas.openxmlformats.org/wordprocessingml/2006/main",
+              "localName": "p",
+              "index": 1
+            }
+          ],
+          "textSha256": "f2d33f908da3ae4122efb6b2677dd034bd5fe9c67481b7973a21f559ade75715",
+          "sessionVersion": 0
+        },
+        {
+          "sourceAnchorId": "235bf013-f70c-5df9-b43d-4c61a68346b7",
+          "inputVersionId": "3ad76214-5b2c-567f-b169-70060825e04f",
+          "inputSha256": "544d1b0611792a790c8f2660390f736e494c4eca5ff5172cce602f1644be8602",
+          "projectionSha256": "1920e509581e5da9ba251ba5b756ef073a3e06534f1e78fe8c4434616e59e3f7",
+          "nodeSha256": "d9b0843986b5f4690e67b3056fd7cc535f1c4fafe351fda7bafb357813fa755a",
+          "partUri": "/word/document.xml",
+          "path": [
+            {
+              "namespace": "http://schemas.openxmlformats.org/wordprocessingml/2006/main",
+              "localName": "document",
+              "index": 1
+            },
+            {
+              "namespace": "http://schemas.openxmlformats.org/wordprocessingml/2006/main",
+              "localName": "body",
+              "index": 1
+            },
+            {
+              "namespace": "http://schemas.openxmlformats.org/wordprocessingml/2006/main",
+              "localName": "p",
+              "index": 2
+            }
+          ],
+          "textSha256": "1b15398707a27b88f0238532f5b11e86c752769acc5d3ec4d35472f5047dcabc",
+          "sessionVersion": 0
+        },
+        {
+          "sourceAnchorId": "1d5c1afe-9d3b-54cf-b1be-ffc3c5873499",
+          "inputVersionId": "3ad76214-5b2c-567f-b169-70060825e04f",
+          "inputSha256": "544d1b0611792a790c8f2660390f736e494c4eca5ff5172cce602f1644be8602",
+          "projectionSha256": "1920e509581e5da9ba251ba5b756ef073a3e06534f1e78fe8c4434616e59e3f7",
+          "nodeSha256": "d9b0843986b5f4690e67b3056fd7cc535f1c4fafe351fda7bafb357813fa755a",
+          "partUri": "/word/document.xml",
+          "path": [
+            {
+              "namespace": "http://schemas.openxmlformats.org/wordprocessingml/2006/main",
+              "localName": "document",
+              "index": 1
+            },
+            {
+              "namespace": "http://schemas.openxmlformats.org/wordprocessingml/2006/main",
+              "localName": "body",
+              "index": 1
+            },
+            {
+              "namespace": "http://schemas.openxmlformats.org/wordprocessingml/2006/main",
+              "localName": "p",
+              "index": 3
+            }
+          ],
+          "textSha256": "1b15398707a27b88f0238532f5b11e86c752769acc5d3ec4d35472f5047dcabc",
+          "sessionVersion": 0
+        },
+        {
+          "sourceAnchorId": "9abf097e-11f2-50d4-a86c-e3ad7ec8eee7",
+          "inputVersionId": "3ad76214-5b2c-567f-b169-70060825e04f",
+          "inputSha256": "544d1b0611792a790c8f2660390f736e494c4eca5ff5172cce602f1644be8602",
+          "projectionSha256": "1920e509581e5da9ba251ba5b756ef073a3e06534f1e78fe8c4434616e59e3f7",
+          "nodeSha256": "a4fe62a59a4f1df3fa46c4f91c4665fd746b4cf60d0335c095278b662aa0f857",
+          "partUri": "/word/document.xml",
+          "path": [
+            {
+              "namespace": "http://schemas.openxmlformats.org/wordprocessingml/2006/main",
+              "localName": "document",
+              "index": 1
+            },
+            {
+              "namespace": "http://schemas.openxmlformats.org/wordprocessingml/2006/main",
+              "localName": "body",
+              "index": 1
+            },
+            {
+              "namespace": "http://schemas.openxmlformats.org/wordprocessingml/2006/main",
+              "localName": "p",
+              "index": 4
+            }
+          ],
+          "textSha256": "88d62a6b4f226b2cc28d401f06d2cdaf66df992dbdb32b048df7a2b0955fcf09",
+          "sessionVersion": 0
+        }
+      ],
+      "candidateProduced": false,
+      "saveAttempted": false
+    },
+    {
+      "fixture": "42-repeated-cells",
+      "inputVersionId": "58ad2f9e-6aee-5339-af2b-b690234226f7",
+      "inputSha256": "695358b171b7a4a0a100dd3bc958d579867b1bb8031297857154c60fad7a13c2",
+      "projectionSha256": "1920e509581e5da9ba251ba5b756ef073a3e06534f1e78fe8c4434616e59e3f7",
+      "sourceProjectionVerified": true,
+      "sameSessionInfoCrosscheck": true,
+      "repeatedReadManifestUnchanged": true,
+      "versionBefore": 0,
+      "versionAfter": 0,
+      "sourceAnchorCount": 4,
+      "resolvedBindings": 4,
+      "sourceOutOfProfile": [],
+      "engineRefusalReasons": [],
+      "bindings": [
+        {
+          "sourceAnchorId": "b9d8e847-0030-5b94-a3d4-be902b574f32",
+          "inputVersionId": "58ad2f9e-6aee-5339-af2b-b690234226f7",
+          "inputSha256": "695358b171b7a4a0a100dd3bc958d579867b1bb8031297857154c60fad7a13c2",
+          "projectionSha256": "1920e509581e5da9ba251ba5b756ef073a3e06534f1e78fe8c4434616e59e3f7",
+          "nodeSha256": "79241fd41902bb6319a27598744f49896772bf32f6d397e1a5a22f7a044cecc4",
+          "partUri": "/word/document.xml",
+          "path": [
+            {
+              "namespace": "http://schemas.openxmlformats.org/wordprocessingml/2006/main",
+              "localName": "document",
+              "index": 1
+            },
+            {
+              "namespace": "http://schemas.openxmlformats.org/wordprocessingml/2006/main",
+              "localName": "body",
+              "index": 1
+            },
+            {
+              "namespace": "http://schemas.openxmlformats.org/wordprocessingml/2006/main",
+              "localName": "p",
+              "index": 1
+            }
+          ],
+          "textSha256": "fa18bcf5bd697475b52ef484124ec8334ad2e1c55ebcc0030c108012621e5f0d",
+          "sessionVersion": 0
+        },
+        {
+          "sourceAnchorId": "af985a54-7062-5a43-8c88-5957697f8efa",
+          "inputVersionId": "58ad2f9e-6aee-5339-af2b-b690234226f7",
+          "inputSha256": "695358b171b7a4a0a100dd3bc958d579867b1bb8031297857154c60fad7a13c2",
+          "projectionSha256": "1920e509581e5da9ba251ba5b756ef073a3e06534f1e78fe8c4434616e59e3f7",
+          "nodeSha256": "d9b0843986b5f4690e67b3056fd7cc535f1c4fafe351fda7bafb357813fa755a",
+          "partUri": "/word/document.xml",
+          "path": [
+            {
+              "namespace": "http://schemas.openxmlformats.org/wordprocessingml/2006/main",
+              "localName": "document",
+              "index": 1
+            },
+            {
+              "namespace": "http://schemas.openxmlformats.org/wordprocessingml/2006/main",
+              "localName": "body",
+              "index": 1
+            },
+            {
+              "namespace": "http://schemas.openxmlformats.org/wordprocessingml/2006/main",
+              "localName": "tbl",
+              "index": 1
+            },
+            {
+              "namespace": "http://schemas.openxmlformats.org/wordprocessingml/2006/main",
+              "localName": "tr",
+              "index": 1
+            },
+            {
+              "namespace": "http://schemas.openxmlformats.org/wordprocessingml/2006/main",
+              "localName": "tc",
+              "index": 1
+            },
+            {
+              "namespace": "http://schemas.openxmlformats.org/wordprocessingml/2006/main",
+              "localName": "p",
+              "index": 1
+            }
+          ],
+          "textSha256": "1b15398707a27b88f0238532f5b11e86c752769acc5d3ec4d35472f5047dcabc",
+          "sessionVersion": 0
+        },
+        {
+          "sourceAnchorId": "85eada59-2c36-53af-a6d1-b951091419de",
+          "inputVersionId": "58ad2f9e-6aee-5339-af2b-b690234226f7",
+          "inputSha256": "695358b171b7a4a0a100dd3bc958d579867b1bb8031297857154c60fad7a13c2",
+          "projectionSha256": "1920e509581e5da9ba251ba5b756ef073a3e06534f1e78fe8c4434616e59e3f7",
+          "nodeSha256": "d9b0843986b5f4690e67b3056fd7cc535f1c4fafe351fda7bafb357813fa755a",
+          "partUri": "/word/document.xml",
+          "path": [
+            {
+              "namespace": "http://schemas.openxmlformats.org/wordprocessingml/2006/main",
+              "localName": "document",
+              "index": 1
+            },
+            {
+              "namespace": "http://schemas.openxmlformats.org/wordprocessingml/2006/main",
+              "localName": "body",
+              "index": 1
+            },
+            {
+              "namespace": "http://schemas.openxmlformats.org/wordprocessingml/2006/main",
+              "localName": "tbl",
+              "index": 1
+            },
+            {
+              "namespace": "http://schemas.openxmlformats.org/wordprocessingml/2006/main",
+              "localName": "tr",
+              "index": 1
+            },
+            {
+              "namespace": "http://schemas.openxmlformats.org/wordprocessingml/2006/main",
+              "localName": "tc",
+              "index": 2
+            },
+            {
+              "namespace": "http://schemas.openxmlformats.org/wordprocessingml/2006/main",
+              "localName": "p",
+              "index": 1
+            }
+          ],
+          "textSha256": "1b15398707a27b88f0238532f5b11e86c752769acc5d3ec4d35472f5047dcabc",
+          "sessionVersion": 0
+        },
+        {
+          "sourceAnchorId": "faf670c4-ef02-55b2-8a7a-af1a8281f59d",
+          "inputVersionId": "58ad2f9e-6aee-5339-af2b-b690234226f7",
+          "inputSha256": "695358b171b7a4a0a100dd3bc958d579867b1bb8031297857154c60fad7a13c2",
+          "projectionSha256": "1920e509581e5da9ba251ba5b756ef073a3e06534f1e78fe8c4434616e59e3f7",
+          "nodeSha256": "a4fe62a59a4f1df3fa46c4f91c4665fd746b4cf60d0335c095278b662aa0f857",
+          "partUri": "/word/document.xml",
+          "path": [
+            {
+              "namespace": "http://schemas.openxmlformats.org/wordprocessingml/2006/main",
+              "localName": "document",
+              "index": 1
+            },
+            {
+              "namespace": "http://schemas.openxmlformats.org/wordprocessingml/2006/main",
+              "localName": "body",
+              "index": 1
+            },
+            {
+              "namespace": "http://schemas.openxmlformats.org/wordprocessingml/2006/main",
+              "localName": "p",
+              "index": 2
+            }
+          ],
+          "textSha256": "88d62a6b4f226b2cc28d401f06d2cdaf66df992dbdb32b048df7a2b0955fcf09",
+          "sessionVersion": 0
+        }
+      ],
+      "candidateProduced": false,
+      "saveAttempted": false
+    },
+    {
+      "fixture": "43-repeated-stories",
+      "inputVersionId": "a8348932-1c59-5f20-b3cd-b68680c65929",
+      "inputSha256": "1758c2016eedcfaf9a6dba7ba3843558d869143dbdc8e3901e14c0e9af13da31",
+      "projectionSha256": "1920e509581e5da9ba251ba5b756ef073a3e06534f1e78fe8c4434616e59e3f7",
+      "sourceProjectionVerified": true,
+      "sameSessionInfoCrosscheck": true,
+      "repeatedReadManifestUnchanged": true,
+      "versionBefore": 0,
+      "versionAfter": 0,
+      "sourceAnchorCount": 4,
+      "resolvedBindings": 3,
+      "sourceOutOfProfile": ["3c63e5d3-605b-5316-8b13-3bed14b875a0"],
+      "engineRefusalReasons": ["unsupported_part"],
+      "bindings": [
+        {
+          "sourceAnchorId": "d7a38163-1a57-5890-b845-9c59f726e761",
+          "inputVersionId": "a8348932-1c59-5f20-b3cd-b68680c65929",
+          "inputSha256": "1758c2016eedcfaf9a6dba7ba3843558d869143dbdc8e3901e14c0e9af13da31",
+          "projectionSha256": "1920e509581e5da9ba251ba5b756ef073a3e06534f1e78fe8c4434616e59e3f7",
+          "nodeSha256": "142f26d87633e46a3d0c5b26732096197433d5767931655cd135aadc74766064",
+          "partUri": "/word/document.xml",
+          "path": [
+            {
+              "namespace": "http://schemas.openxmlformats.org/wordprocessingml/2006/main",
+              "localName": "document",
+              "index": 1
+            },
+            {
+              "namespace": "http://schemas.openxmlformats.org/wordprocessingml/2006/main",
+              "localName": "body",
+              "index": 1
+            },
+            {
+              "namespace": "http://schemas.openxmlformats.org/wordprocessingml/2006/main",
+              "localName": "p",
+              "index": 1
+            }
+          ],
+          "textSha256": "40b0aec62179cf69c5e52b2214b15a29951e6d0a65c6a0981ed3814c81493ac1",
+          "sessionVersion": 0
+        },
+        {
+          "sourceAnchorId": "e62c1577-b639-57e7-83bf-713ded698cc4",
+          "inputVersionId": "a8348932-1c59-5f20-b3cd-b68680c65929",
+          "inputSha256": "1758c2016eedcfaf9a6dba7ba3843558d869143dbdc8e3901e14c0e9af13da31",
+          "projectionSha256": "1920e509581e5da9ba251ba5b756ef073a3e06534f1e78fe8c4434616e59e3f7",
+          "nodeSha256": "d9b0843986b5f4690e67b3056fd7cc535f1c4fafe351fda7bafb357813fa755a",
+          "partUri": "/word/document.xml",
+          "path": [
+            {
+              "namespace": "http://schemas.openxmlformats.org/wordprocessingml/2006/main",
+              "localName": "document",
+              "index": 1
+            },
+            {
+              "namespace": "http://schemas.openxmlformats.org/wordprocessingml/2006/main",
+              "localName": "body",
+              "index": 1
+            },
+            {
+              "namespace": "http://schemas.openxmlformats.org/wordprocessingml/2006/main",
+              "localName": "p",
+              "index": 2
+            }
+          ],
+          "textSha256": "1b15398707a27b88f0238532f5b11e86c752769acc5d3ec4d35472f5047dcabc",
+          "sessionVersion": 0
+        },
+        {
+          "sourceAnchorId": "ca3eaed7-087d-5ad7-a272-802feeca3358",
+          "inputVersionId": "a8348932-1c59-5f20-b3cd-b68680c65929",
+          "inputSha256": "1758c2016eedcfaf9a6dba7ba3843558d869143dbdc8e3901e14c0e9af13da31",
+          "projectionSha256": "1920e509581e5da9ba251ba5b756ef073a3e06534f1e78fe8c4434616e59e3f7",
+          "nodeSha256": "a4fe62a59a4f1df3fa46c4f91c4665fd746b4cf60d0335c095278b662aa0f857",
+          "partUri": "/word/document.xml",
+          "path": [
+            {
+              "namespace": "http://schemas.openxmlformats.org/wordprocessingml/2006/main",
+              "localName": "document",
+              "index": 1
+            },
+            {
+              "namespace": "http://schemas.openxmlformats.org/wordprocessingml/2006/main",
+              "localName": "body",
+              "index": 1
+            },
+            {
+              "namespace": "http://schemas.openxmlformats.org/wordprocessingml/2006/main",
+              "localName": "p",
+              "index": 3
+            }
+          ],
+          "textSha256": "88d62a6b4f226b2cc28d401f06d2cdaf66df992dbdb32b048df7a2b0955fcf09",
+          "sessionVersion": 0
+        }
+      ],
+      "candidateProduced": false,
+      "saveAttempted": false
+    },
+    {
+      "fixture": "44-unicode-split-runs",
+      "inputVersionId": "689eef05-5356-5cf0-a3a4-319ff4fe5e97",
+      "inputSha256": "fa522cfd5cb9c3758c4fe5a68a7d9d091ab3773d14571bdd6233280cfe34b306",
+      "projectionSha256": "1920e509581e5da9ba251ba5b756ef073a3e06534f1e78fe8c4434616e59e3f7",
+      "sourceProjectionVerified": true,
+      "sameSessionInfoCrosscheck": true,
+      "repeatedReadManifestUnchanged": true,
+      "versionBefore": 0,
+      "versionAfter": 0,
+      "sourceAnchorCount": 3,
+      "resolvedBindings": 3,
+      "sourceOutOfProfile": [],
+      "engineRefusalReasons": [],
+      "bindings": [
+        {
+          "sourceAnchorId": "76639072-a7f7-5820-97bd-f2a244737d10",
+          "inputVersionId": "689eef05-5356-5cf0-a3a4-319ff4fe5e97",
+          "inputSha256": "fa522cfd5cb9c3758c4fe5a68a7d9d091ab3773d14571bdd6233280cfe34b306",
+          "projectionSha256": "1920e509581e5da9ba251ba5b756ef073a3e06534f1e78fe8c4434616e59e3f7",
+          "nodeSha256": "8409ccd08d1ce14c6cd351620d4b0e022c25e48fca82a65b1a5754808808779c",
+          "partUri": "/word/document.xml",
+          "path": [
+            {
+              "namespace": "http://schemas.openxmlformats.org/wordprocessingml/2006/main",
+              "localName": "document",
+              "index": 1
+            },
+            {
+              "namespace": "http://schemas.openxmlformats.org/wordprocessingml/2006/main",
+              "localName": "body",
+              "index": 1
+            },
+            {
+              "namespace": "http://schemas.openxmlformats.org/wordprocessingml/2006/main",
+              "localName": "p",
+              "index": 1
+            }
+          ],
+          "textSha256": "db60319ad70023b5a78f9d65ba35ab114ccfe166e19722208442f4b570703afb",
+          "sessionVersion": 0
+        },
+        {
+          "sourceAnchorId": "88074057-404e-5eec-9dc3-aa223806aee4",
+          "inputVersionId": "689eef05-5356-5cf0-a3a4-319ff4fe5e97",
+          "inputSha256": "fa522cfd5cb9c3758c4fe5a68a7d9d091ab3773d14571bdd6233280cfe34b306",
+          "projectionSha256": "1920e509581e5da9ba251ba5b756ef073a3e06534f1e78fe8c4434616e59e3f7",
+          "nodeSha256": "dacf9769598628a3e89d381e690c4f7e1fc94051af3254009455aee6c97b669e",
+          "partUri": "/word/document.xml",
+          "path": [
+            {
+              "namespace": "http://schemas.openxmlformats.org/wordprocessingml/2006/main",
+              "localName": "document",
+              "index": 1
+            },
+            {
+              "namespace": "http://schemas.openxmlformats.org/wordprocessingml/2006/main",
+              "localName": "body",
+              "index": 1
+            },
+            {
+              "namespace": "http://schemas.openxmlformats.org/wordprocessingml/2006/main",
+              "localName": "p",
+              "index": 2
+            }
+          ],
+          "textSha256": "9046f3f2441ff33c18bf205b4d9109ecb025cad0bf576e3583adf6146de5998a",
+          "sessionVersion": 0
+        },
+        {
+          "sourceAnchorId": "7d1ada69-35d5-55e9-adcb-d693580521ca",
+          "inputVersionId": "689eef05-5356-5cf0-a3a4-319ff4fe5e97",
+          "inputSha256": "fa522cfd5cb9c3758c4fe5a68a7d9d091ab3773d14571bdd6233280cfe34b306",
+          "projectionSha256": "1920e509581e5da9ba251ba5b756ef073a3e06534f1e78fe8c4434616e59e3f7",
+          "nodeSha256": "a4fe62a59a4f1df3fa46c4f91c4665fd746b4cf60d0335c095278b662aa0f857",
+          "partUri": "/word/document.xml",
+          "path": [
+            {
+              "namespace": "http://schemas.openxmlformats.org/wordprocessingml/2006/main",
+              "localName": "document",
+              "index": 1
+            },
+            {
+              "namespace": "http://schemas.openxmlformats.org/wordprocessingml/2006/main",
+              "localName": "body",
+              "index": 1
+            },
+            {
+              "namespace": "http://schemas.openxmlformats.org/wordprocessingml/2006/main",
+              "localName": "p",
+              "index": 3
+            }
+          ],
+          "textSha256": "88d62a6b4f226b2cc28d401f06d2cdaf66df992dbdb32b048df7a2b0955fcf09",
+          "sessionVersion": 0
+        }
+      ],
+      "candidateProduced": false,
+      "saveAttempted": false
+    }
+  ],
+  "mutationControls": [
+    {
+      "fixture": "41-repeated-body",
+      "targetSourceAnchorId": "1d5c1afe-9d3b-54cf-b1be-ffc3c5873499",
+      "targetPath": [
+        {
+          "namespace": "http://schemas.openxmlformats.org/wordprocessingml/2006/main",
+          "localName": "document",
+          "index": 1
+        },
+        {
+          "namespace": "http://schemas.openxmlformats.org/wordprocessingml/2006/main",
+          "localName": "body",
+          "index": 1
+        },
+        {
+          "namespace": "http://schemas.openxmlformats.org/wordprocessingml/2006/main",
+          "localName": "p",
+          "index": 3
+        }
+      ],
+      "wrongContentGuardRefused": true,
+      "secondTargetOnlyChanged": true,
+      "staleVersionRefused": true,
+      "unpreparedIndexRefused": true,
+      "redoPreserved": true,
+      "inMemoryOnly": true,
+      "candidateProduced": false,
+      "saveAttempted": false
+    },
+    {
+      "fixture": "42-repeated-cells",
+      "targetSourceAnchorId": "85eada59-2c36-53af-a6d1-b951091419de",
+      "targetPath": [
+        {
+          "namespace": "http://schemas.openxmlformats.org/wordprocessingml/2006/main",
+          "localName": "document",
+          "index": 1
+        },
+        {
+          "namespace": "http://schemas.openxmlformats.org/wordprocessingml/2006/main",
+          "localName": "body",
+          "index": 1
+        },
+        {
+          "namespace": "http://schemas.openxmlformats.org/wordprocessingml/2006/main",
+          "localName": "tbl",
+          "index": 1
+        },
+        {
+          "namespace": "http://schemas.openxmlformats.org/wordprocessingml/2006/main",
+          "localName": "tr",
+          "index": 1
+        },
+        {
+          "namespace": "http://schemas.openxmlformats.org/wordprocessingml/2006/main",
+          "localName": "tc",
+          "index": 2
+        },
+        {
+          "namespace": "http://schemas.openxmlformats.org/wordprocessingml/2006/main",
+          "localName": "p",
+          "index": 1
+        }
+      ],
+      "wrongContentGuardRefused": true,
+      "secondTargetOnlyChanged": true,
+      "staleVersionRefused": true,
+      "unpreparedIndexRefused": true,
+      "redoPreserved": true,
+      "inMemoryOnly": true,
+      "candidateProduced": false,
+      "saveAttempted": false
+    }
+  ]
+}

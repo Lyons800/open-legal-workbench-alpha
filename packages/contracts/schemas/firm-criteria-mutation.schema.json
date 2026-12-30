@@ -1,0 +1,23 @@
+{
+  "$id": "urn:open-legal-workbench:firm-criteria-mutation:1",
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "additionalProperties": false,
+  "properties": {
+    "firmCriteria": { "$ref": "urn:open-legal-workbench:firm-criteria-detail:1" },
+    "receipt": {
+      "additionalProperties": false,
+      "properties": {
+        "appliedRevision": { "maximum": 100, "minimum": 1, "type": "integer" },
+        "itemId": { "format": "uuid", "type": "string" },
+        "operationId": { "format": "uuid", "type": "string" },
+        "sha256": { "pattern": "^[a-f0-9]{64}$", "type": "string" },
+        "version": { "maximum": 30, "minimum": 1, "type": "integer" }
+      },
+      "required": ["operationId", "itemId", "version", "sha256", "appliedRevision"],
+      "type": "object"
+    },
+    "replay": { "type": "boolean" }
+  },
+  "required": ["firmCriteria", "receipt", "replay"],
+  "type": "object"
+}

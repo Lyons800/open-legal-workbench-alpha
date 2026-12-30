@@ -1,0 +1,32 @@
+{
+  "$id": "urn:open-legal-workbench:candidate-inspection:1",
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "additionalProperties": false,
+  "properties": {
+    "approval": { "const": "unapproved", "type": "string" },
+    "candidateId": { "format": "uuid", "type": "string" },
+    "createdAt": { "format": "date-time", "type": "string" },
+    "finalByteLength": { "maximum": 524288, "minimum": 1, "type": "integer" },
+    "finalSha256": { "pattern": "^[a-f0-9]{64}$", "type": "string" },
+    "manifestSha256": { "pattern": "^[a-f0-9]{64}$", "type": "string" },
+    "originalSha256": { "pattern": "^[a-f0-9]{64}$", "type": "string" },
+    "rawByteLength": { "maximum": 524288, "minimum": 1, "type": "integer" },
+    "rawSha256": { "pattern": "^[a-f0-9]{64}$", "type": "string" },
+    "receiptSha256": { "pattern": "^[a-f0-9]{64}$", "type": "string" },
+    "runId": { "format": "uuid", "type": "string" }
+  },
+  "required": [
+    "candidateId",
+    "runId",
+    "approval",
+    "manifestSha256",
+    "originalSha256",
+    "rawSha256",
+    "rawByteLength",
+    "finalSha256",
+    "finalByteLength",
+    "receiptSha256",
+    "createdAt"
+  ],
+  "type": "object"
+}

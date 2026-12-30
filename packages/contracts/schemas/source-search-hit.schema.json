@@ -1,0 +1,28 @@
+{
+  "$id": "urn:open-legal-workbench:source-search-hit:1",
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "additionalProperties": false,
+  "properties": {
+    "documentContentSha256": { "pattern": "^[a-f0-9]{64}$", "type": "string" },
+    "documentVersionId": { "format": "uuid", "type": "string" },
+    "endByte": { "maximum": 9007199254740991, "minimum": 1, "type": "integer" },
+    "extractionTextSha256": { "pattern": "^[a-f0-9]{64}$", "type": "string" },
+    "extractionVersionId": { "format": "uuid", "type": "string" },
+    "filename": { "maxLength": 255, "minLength": 1, "type": "string" },
+    "quote": { "maxLength": 4096, "minLength": 1, "type": "string" },
+    "quoteSha256": { "pattern": "^[a-f0-9]{64}$", "type": "string" },
+    "startByte": { "maximum": 9007199254740991, "minimum": 0, "type": "integer" }
+  },
+  "required": [
+    "documentVersionId",
+    "documentContentSha256",
+    "extractionVersionId",
+    "extractionTextSha256",
+    "filename",
+    "startByte",
+    "endByte",
+    "quote",
+    "quoteSha256"
+  ],
+  "type": "object"
+}

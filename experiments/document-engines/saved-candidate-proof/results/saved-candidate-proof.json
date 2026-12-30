@@ -1,0 +1,1251 @@
+{
+  "schemaVersion": 1,
+  "experiment": "saved-literal-candidate-v1",
+  "harnessStatus": "passed",
+  "capabilityStatus": "passed-within-touched-leaf-space-profile",
+  "exactAttributeProfileStatus": "blocked",
+  "node": "v24.22.1",
+  "engine": {
+    "name": "docxodus-experimental-source-build",
+    "sourceCommit": "ceb5cde9dfc767a6ecc4726e06456f15b1249213",
+    "sourceArchiveSha256": "dc787abb3b735a6b82ad4e0e1c4d0cc0887f237a7104b2dc1a406dec55d49515",
+    "patchSha256": "8e717fa74b0803ecabac972706926cb4dca2b1929ffb450fe4d8ca97c6565a55",
+    "profile": "upstream-release-profiled-aot-sdk10.0.301-workload10.0.300",
+    "sdkVersion": "10.0.301",
+    "workloadSet": "10.0.300",
+    "artifactCount": 227,
+    "artifactManifestSha256": "2c5f8179b26362752d8c280d9af74226013a1ad3bf436ace4911a36372cbe074"
+  },
+  "fixtureCount": 4,
+  "operationCount": 11,
+  "strictFinalPasses": 8,
+  "spacePolicyFinalPasses": 11,
+  "rawStrictPasses": 0,
+  "candidateBytesProduced": true,
+  "candidatePublished": false,
+  "productEngineAdopted": false,
+  "trackedEditsVerified": false,
+  "wordCompatibilityVerified": false,
+  "privateHandlesRetained": false,
+  "historicalReports": [
+    {
+      "path": "../structural-proof/results/bridge-proof.json",
+      "sha256": "4d9fa1b82fa23ca13c74b6592d3a513669f2bf34f4eaeefc8ba64c16af6ee46e"
+    },
+    {
+      "path": "../live-session-proof/results/live-session-proof.json",
+      "sha256": "1b0a8675e59ffcefc333255511991bf4b2cd11df3649cc8b9878a825252bed0c"
+    }
+  ],
+  "historicalReportsModified": false,
+  "legacyFixtureHashesVerified": 40,
+  "scope": "Owned offline controls only. Raw engine outputs and exact-attribute V1 no-go retained; bounded declaration-label adapter, unchanged outside-target checker and explicit touched-leaf whitespace V2 policy. No application persistence, approval, export, tracking receipt, Word acceptance or general editor adoption.",
+  "records": [
+    {
+      "id": "41-repeated-body-noop",
+      "fixture": "41-repeated-body",
+      "operation": "noop",
+      "requestSha256": "c769c10a29fc6f05ca2164d2b3ccd6668b633a29c99c9e758ec09ab09c03cdbf",
+      "spacePolicyRequestSha256": null,
+      "targetNodeSha256": null,
+      "measurements": {
+        "inputSha256": "544d1b0611792a790c8f2660390f736e494c4eca5ff5172cce602f1644be8602",
+        "candidateSha256": "fd54b83dcb8508ff560f06959e9411a13458806d6640a2b5a19a784d94dce90b",
+        "inputByteLength": 2534,
+        "candidateByteLength": 2559,
+        "inputUnchanged": true,
+        "boundOriginalParagraphs": 4,
+        "liveTextsUnchanged": true,
+        "reopenedTextsUnchanged": true,
+        "sessionVersion": 0
+      },
+      "rawValidation": {
+        "schemaVersion": 1,
+        "status": "refused",
+        "reason": "xml_document_metadata_changed"
+      },
+      "transform": {
+        "schemaVersion": 1,
+        "adapter": "utf8-declaration-label-restoration-v1",
+        "status": "derived",
+        "originalSha256": "544d1b0611792a790c8f2660390f736e494c4eca5ff5172cce602f1644be8602",
+        "rawCandidateSha256": "fd54b83dcb8508ff560f06959e9411a13458806d6640a2b5a19a784d94dce90b",
+        "derivedCandidateSha256": "d36842a76f3bb4e4f8968322417696029e5f8ecf864b835b0ee049600dca0e5d",
+        "changedParts": [
+          {
+            "partUri": "/word/document.xml",
+            "rawPartSha256": "baaaf2c52a77f470d43a69954fd45cfa67f17cc55d1aa9642e6d6ba7b951ff83",
+            "derivedPartSha256": "b72fb7c6b7ddde78251a352cc34e96ee796bb9215c69122de4c8ba1eb7c257f8"
+          },
+          {
+            "partUri": "/word/settings.xml",
+            "rawPartSha256": "811384997ac51f2e6a0b08d568ac5311d6616f52673cbcba8c3b69130590a3f8",
+            "derivedPartSha256": "1012de6ca783b75f6fe41b0c1e057327ec2e1119cbddda026ea8f1306493d7df"
+          },
+          {
+            "partUri": "/word/styles.xml",
+            "rawPartSha256": "8a2a577dcf666d72e715a06af84fbca835a034b160ce45d308a0575af0be99ff",
+            "derivedPartSha256": "cae7caba2c4f5a1c3fa2acc32bf0bb1a5761c2a34af83250e2c077c045a101ec"
+          }
+        ],
+        "substantiveValidationPerformed": false
+      },
+      "finalValidation": {
+        "schemaVersion": 1,
+        "validator": "whole-package-noop-v1",
+        "status": "passed",
+        "inputSha256": "544d1b0611792a790c8f2660390f736e494c4eca5ff5172cce602f1644be8602",
+        "outputSha256": "d36842a76f3bb4e4f8968322417696029e5f8ecf864b835b0ee049600dca0e5d",
+        "partCount": 7,
+        "wholePackageCompared": true,
+        "wordCompatibilityVerified": false
+      },
+      "spacePolicyValidation": {
+        "schemaVersion": 1,
+        "validator": "whole-package-noop-v1",
+        "status": "passed",
+        "inputSha256": "544d1b0611792a790c8f2660390f736e494c4eca5ff5172cce602f1644be8602",
+        "outputSha256": "d36842a76f3bb4e4f8968322417696029e5f8ecf864b835b0ee049600dca0e5d",
+        "partCount": 7,
+        "wholePackageCompared": true,
+        "wordCompatibilityVerified": false
+      },
+      "rebound": {
+        "candidateSha256": "d36842a76f3bb4e4f8968322417696029e5f8ecf864b835b0ee049600dca0e5d",
+        "candidateInputVersionId": "a9b9e1d2-45bf-56c7-bbbf-c04f757a1d56",
+        "candidateProjectionSha256": "1920e509581e5da9ba251ba5b756ef073a3e06534f1e78fe8c4434616e59e3f7",
+        "reboundParagraphs": 4,
+        "sourceOutOfProfileCount": 0,
+        "sameSessionInfoCrosscheck": true,
+        "privateHandlesRetained": false
+      },
+      "candidatePublished": false,
+      "originalUnchanged": true
+    },
+    {
+      "id": "42-repeated-cells-noop",
+      "fixture": "42-repeated-cells",
+      "operation": "noop",
+      "requestSha256": "c769c10a29fc6f05ca2164d2b3ccd6668b633a29c99c9e758ec09ab09c03cdbf",
+      "spacePolicyRequestSha256": null,
+      "targetNodeSha256": null,
+      "measurements": {
+        "inputSha256": "695358b171b7a4a0a100dd3bc958d579867b1bb8031297857154c60fad7a13c2",
+        "candidateSha256": "d1f347971543b5a88686fa85020f70f97896651626a42daa24a80161ee397448",
+        "inputByteLength": 2586,
+        "candidateByteLength": 2612,
+        "inputUnchanged": true,
+        "boundOriginalParagraphs": 4,
+        "liveTextsUnchanged": true,
+        "reopenedTextsUnchanged": true,
+        "sessionVersion": 0
+      },
+      "rawValidation": {
+        "schemaVersion": 1,
+        "status": "refused",
+        "reason": "xml_document_metadata_changed"
+      },
+      "transform": {
+        "schemaVersion": 1,
+        "adapter": "utf8-declaration-label-restoration-v1",
+        "status": "derived",
+        "originalSha256": "695358b171b7a4a0a100dd3bc958d579867b1bb8031297857154c60fad7a13c2",
+        "rawCandidateSha256": "d1f347971543b5a88686fa85020f70f97896651626a42daa24a80161ee397448",
+        "derivedCandidateSha256": "061894171156be4a070daf8694eab354e525bfcd8f760f790a378656026a0c56",
+        "changedParts": [
+          {
+            "partUri": "/word/document.xml",
+            "rawPartSha256": "3fc5af5fbde29a048f694eb7567c0be8ade626dbd3762eae229cb2bb5ddb58fa",
+            "derivedPartSha256": "6da2be8a9ba1b611eb39d728423afeea35a2c61312c9f45b1a2b1ce4f5300615"
+          },
+          {
+            "partUri": "/word/settings.xml",
+            "rawPartSha256": "811384997ac51f2e6a0b08d568ac5311d6616f52673cbcba8c3b69130590a3f8",
+            "derivedPartSha256": "1012de6ca783b75f6fe41b0c1e057327ec2e1119cbddda026ea8f1306493d7df"
+          },
+          {
+            "partUri": "/word/styles.xml",
+            "rawPartSha256": "8a2a577dcf666d72e715a06af84fbca835a034b160ce45d308a0575af0be99ff",
+            "derivedPartSha256": "cae7caba2c4f5a1c3fa2acc32bf0bb1a5761c2a34af83250e2c077c045a101ec"
+          }
+        ],
+        "substantiveValidationPerformed": false
+      },
+      "finalValidation": {
+        "schemaVersion": 1,
+        "validator": "whole-package-noop-v1",
+        "status": "passed",
+        "inputSha256": "695358b171b7a4a0a100dd3bc958d579867b1bb8031297857154c60fad7a13c2",
+        "outputSha256": "061894171156be4a070daf8694eab354e525bfcd8f760f790a378656026a0c56",
+        "partCount": 7,
+        "wholePackageCompared": true,
+        "wordCompatibilityVerified": false
+      },
+      "spacePolicyValidation": {
+        "schemaVersion": 1,
+        "validator": "whole-package-noop-v1",
+        "status": "passed",
+        "inputSha256": "695358b171b7a4a0a100dd3bc958d579867b1bb8031297857154c60fad7a13c2",
+        "outputSha256": "061894171156be4a070daf8694eab354e525bfcd8f760f790a378656026a0c56",
+        "partCount": 7,
+        "wholePackageCompared": true,
+        "wordCompatibilityVerified": false
+      },
+      "rebound": {
+        "candidateSha256": "061894171156be4a070daf8694eab354e525bfcd8f760f790a378656026a0c56",
+        "candidateInputVersionId": "ba5dfa39-9eda-5db4-af49-517f13a259ef",
+        "candidateProjectionSha256": "1920e509581e5da9ba251ba5b756ef073a3e06534f1e78fe8c4434616e59e3f7",
+        "reboundParagraphs": 4,
+        "sourceOutOfProfileCount": 0,
+        "sameSessionInfoCrosscheck": true,
+        "privateHandlesRetained": false
+      },
+      "candidatePublished": false,
+      "originalUnchanged": true
+    },
+    {
+      "id": "43-repeated-stories-noop",
+      "fixture": "43-repeated-stories",
+      "operation": "noop",
+      "requestSha256": "c769c10a29fc6f05ca2164d2b3ccd6668b633a29c99c9e758ec09ab09c03cdbf",
+      "spacePolicyRequestSha256": null,
+      "targetNodeSha256": null,
+      "measurements": {
+        "inputSha256": "1758c2016eedcfaf9a6dba7ba3843558d869143dbdc8e3901e14c0e9af13da31",
+        "candidateSha256": "8aea42d68d9e513627046c1b876b97fa31676769a8d436ddb7baa434fb5caaad",
+        "inputByteLength": 2881,
+        "candidateByteLength": 2900,
+        "inputUnchanged": true,
+        "boundOriginalParagraphs": 3,
+        "liveTextsUnchanged": true,
+        "reopenedTextsUnchanged": true,
+        "sessionVersion": 0
+      },
+      "rawValidation": {
+        "schemaVersion": 1,
+        "status": "refused",
+        "reason": "xml_document_metadata_changed"
+      },
+      "transform": {
+        "schemaVersion": 1,
+        "adapter": "utf8-declaration-label-restoration-v1",
+        "status": "derived",
+        "originalSha256": "1758c2016eedcfaf9a6dba7ba3843558d869143dbdc8e3901e14c0e9af13da31",
+        "rawCandidateSha256": "8aea42d68d9e513627046c1b876b97fa31676769a8d436ddb7baa434fb5caaad",
+        "derivedCandidateSha256": "8e42f663383f7a901be2ad8269556fc01b718f1ccd01f220a4ea9d7c395ed279",
+        "changedParts": [
+          {
+            "partUri": "/word/document.xml",
+            "rawPartSha256": "2cf37603cf5585975f5969a29f703b44ea39633ece5e66e94d32425f082bd73c",
+            "derivedPartSha256": "e0be38d128b3f5b483477e94a0415725616f426a2f8e36d998d370f7907eaaa6"
+          },
+          {
+            "partUri": "/word/header1.xml",
+            "rawPartSha256": "f00bb3c691baa093ae55550cae6e6dcee7f387ae17a7a5b10983d11a8e0b3424",
+            "derivedPartSha256": "1b62416547ac31d43e092caf0923925a7c4e6d1d165e267077daa4d89f3fb901"
+          },
+          {
+            "partUri": "/word/settings.xml",
+            "rawPartSha256": "811384997ac51f2e6a0b08d568ac5311d6616f52673cbcba8c3b69130590a3f8",
+            "derivedPartSha256": "1012de6ca783b75f6fe41b0c1e057327ec2e1119cbddda026ea8f1306493d7df"
+          },
+          {
+            "partUri": "/word/styles.xml",
+            "rawPartSha256": "8a2a577dcf666d72e715a06af84fbca835a034b160ce45d308a0575af0be99ff",
+            "derivedPartSha256": "cae7caba2c4f5a1c3fa2acc32bf0bb1a5761c2a34af83250e2c077c045a101ec"
+          }
+        ],
+        "substantiveValidationPerformed": false
+      },
+      "finalValidation": {
+        "schemaVersion": 1,
+        "validator": "whole-package-noop-v1",
+        "status": "passed",
+        "inputSha256": "1758c2016eedcfaf9a6dba7ba3843558d869143dbdc8e3901e14c0e9af13da31",
+        "outputSha256": "8e42f663383f7a901be2ad8269556fc01b718f1ccd01f220a4ea9d7c395ed279",
+        "partCount": 8,
+        "wholePackageCompared": true,
+        "wordCompatibilityVerified": false
+      },
+      "spacePolicyValidation": {
+        "schemaVersion": 1,
+        "validator": "whole-package-noop-v1",
+        "status": "passed",
+        "inputSha256": "1758c2016eedcfaf9a6dba7ba3843558d869143dbdc8e3901e14c0e9af13da31",
+        "outputSha256": "8e42f663383f7a901be2ad8269556fc01b718f1ccd01f220a4ea9d7c395ed279",
+        "partCount": 8,
+        "wholePackageCompared": true,
+        "wordCompatibilityVerified": false
+      },
+      "rebound": {
+        "candidateSha256": "8e42f663383f7a901be2ad8269556fc01b718f1ccd01f220a4ea9d7c395ed279",
+        "candidateInputVersionId": "2b843e75-c560-5cee-b42c-8c10aeb2d0d9",
+        "candidateProjectionSha256": "1920e509581e5da9ba251ba5b756ef073a3e06534f1e78fe8c4434616e59e3f7",
+        "reboundParagraphs": 3,
+        "sourceOutOfProfileCount": 1,
+        "sameSessionInfoCrosscheck": true,
+        "privateHandlesRetained": false
+      },
+      "candidatePublished": false,
+      "originalUnchanged": true
+    },
+    {
+      "id": "44-unicode-split-runs-noop",
+      "fixture": "44-unicode-split-runs",
+      "operation": "noop",
+      "requestSha256": "c769c10a29fc6f05ca2164d2b3ccd6668b633a29c99c9e758ec09ab09c03cdbf",
+      "spacePolicyRequestSha256": null,
+      "targetNodeSha256": null,
+      "measurements": {
+        "inputSha256": "fa522cfd5cb9c3758c4fe5a68a7d9d091ab3773d14571bdd6233280cfe34b306",
+        "candidateSha256": "254737844d011d131ea978e6d1a73c989b8c2a2d6e59a9688149af01f322452c",
+        "inputByteLength": 2567,
+        "candidateByteLength": 2590,
+        "inputUnchanged": true,
+        "boundOriginalParagraphs": 3,
+        "liveTextsUnchanged": true,
+        "reopenedTextsUnchanged": true,
+        "sessionVersion": 0
+      },
+      "rawValidation": {
+        "schemaVersion": 1,
+        "status": "refused",
+        "reason": "xml_document_metadata_changed"
+      },
+      "transform": {
+        "schemaVersion": 1,
+        "adapter": "utf8-declaration-label-restoration-v1",
+        "status": "derived",
+        "originalSha256": "fa522cfd5cb9c3758c4fe5a68a7d9d091ab3773d14571bdd6233280cfe34b306",
+        "rawCandidateSha256": "254737844d011d131ea978e6d1a73c989b8c2a2d6e59a9688149af01f322452c",
+        "derivedCandidateSha256": "e3a7b85f3c38916383f4dbb15083bb0f6bc4598e327543c16ca3c7f00e55b890",
+        "changedParts": [
+          {
+            "partUri": "/word/document.xml",
+            "rawPartSha256": "a25023481bedffece181b5277a762a85bdc237dc4df6a74d5e6d4c3628f8eceb",
+            "derivedPartSha256": "de4c034ae72ce967e89099d5c1f58ef4160e9b05a4ffa962a1f913ea7e99a726"
+          },
+          {
+            "partUri": "/word/settings.xml",
+            "rawPartSha256": "811384997ac51f2e6a0b08d568ac5311d6616f52673cbcba8c3b69130590a3f8",
+            "derivedPartSha256": "1012de6ca783b75f6fe41b0c1e057327ec2e1119cbddda026ea8f1306493d7df"
+          },
+          {
+            "partUri": "/word/styles.xml",
+            "rawPartSha256": "8a2a577dcf666d72e715a06af84fbca835a034b160ce45d308a0575af0be99ff",
+            "derivedPartSha256": "cae7caba2c4f5a1c3fa2acc32bf0bb1a5761c2a34af83250e2c077c045a101ec"
+          }
+        ],
+        "substantiveValidationPerformed": false
+      },
+      "finalValidation": {
+        "schemaVersion": 1,
+        "validator": "whole-package-noop-v1",
+        "status": "passed",
+        "inputSha256": "fa522cfd5cb9c3758c4fe5a68a7d9d091ab3773d14571bdd6233280cfe34b306",
+        "outputSha256": "e3a7b85f3c38916383f4dbb15083bb0f6bc4598e327543c16ca3c7f00e55b890",
+        "partCount": 7,
+        "wholePackageCompared": true,
+        "wordCompatibilityVerified": false
+      },
+      "spacePolicyValidation": {
+        "schemaVersion": 1,
+        "validator": "whole-package-noop-v1",
+        "status": "passed",
+        "inputSha256": "fa522cfd5cb9c3758c4fe5a68a7d9d091ab3773d14571bdd6233280cfe34b306",
+        "outputSha256": "e3a7b85f3c38916383f4dbb15083bb0f6bc4598e327543c16ca3c7f00e55b890",
+        "partCount": 7,
+        "wholePackageCompared": true,
+        "wordCompatibilityVerified": false
+      },
+      "rebound": {
+        "candidateSha256": "e3a7b85f3c38916383f4dbb15083bb0f6bc4598e327543c16ca3c7f00e55b890",
+        "candidateInputVersionId": "a74bbf60-c1d7-5b8e-b0d1-50bbdfb5534a",
+        "candidateProjectionSha256": "1920e509581e5da9ba251ba5b756ef073a3e06534f1e78fe8c4434616e59e3f7",
+        "reboundParagraphs": 3,
+        "sourceOutOfProfileCount": 0,
+        "sameSessionInfoCrosscheck": true,
+        "privateHandlesRetained": false
+      },
+      "candidatePublished": false,
+      "originalUnchanged": true
+    },
+    {
+      "id": "41-repeated-body-literal",
+      "fixture": "41-repeated-body",
+      "operation": "literal-edit",
+      "requestSha256": "858990b017ef028d3db287786932756e247c9d0e821052059868d3708165a6c3",
+      "spacePolicyRequestSha256": "5c21c9bc57861299033b7ffe0c880ba962e53c28f75090c5e6e9cee5630d091c",
+      "targetNodeSha256": "d9b0843986b5f4690e67b3056fd7cc535f1c4fafe351fda7bafb357813fa755a",
+      "measurements": {
+        "inputVersionId": "3ad76214-5b2c-567f-b169-70060825e04f",
+        "inputSha256": "544d1b0611792a790c8f2660390f736e494c4eca5ff5172cce602f1644be8602",
+        "projectionSha256": "1920e509581e5da9ba251ba5b756ef073a3e06534f1e78fe8c4434616e59e3f7",
+        "targetSourceAnchorId": "1d5c1afe-9d3b-54cf-b1be-ffc3c5873499",
+        "targetPath": [
+          {
+            "namespace": "http://schemas.openxmlformats.org/wordprocessingml/2006/main",
+            "localName": "document",
+            "index": 1
+          },
+          {
+            "namespace": "http://schemas.openxmlformats.org/wordprocessingml/2006/main",
+            "localName": "body",
+            "index": 1
+          },
+          {
+            "namespace": "http://schemas.openxmlformats.org/wordprocessingml/2006/main",
+            "localName": "p",
+            "index": 3
+          }
+        ],
+        "sourceTextSha256": "1b15398707a27b88f0238532f5b11e86c752769acc5d3ec4d35472f5047dcabc",
+        "sourceRangeUtf8": {
+          "start": 37,
+          "end": 39
+        },
+        "translatedRangeUtf16": {
+          "start": 37,
+          "length": 2
+        },
+        "expectedTextSha256": "624b60c58c9d8bfb6ff1886c2fd605d2adeb6ea4da576068201b6c6958ce93f4",
+        "replacementSha256": "39fa9ec190eee7b6f4dff1100d6343e10918d044c75eac8f9e9a2596173f80c9",
+        "candidateSha256": "c39fa04851d22cbd695fecf6a8fe749b7805c48cb0d6e9d13af676929945171f",
+        "candidateByteLength": 2563,
+        "exactOneLiteralReplacement": true,
+        "liveAndReopenedTextChangesExact": true,
+        "inputUnchanged": true,
+        "sessionVersionBefore": 0,
+        "sessionVersionAfter": 1,
+        "candidateReopenedVersion": 0
+      },
+      "rawValidation": {
+        "schemaVersion": 1,
+        "status": "refused",
+        "reason": "xml_document_metadata_changed"
+      },
+      "transform": {
+        "schemaVersion": 1,
+        "adapter": "utf8-declaration-label-restoration-v1",
+        "status": "derived",
+        "originalSha256": "544d1b0611792a790c8f2660390f736e494c4eca5ff5172cce602f1644be8602",
+        "rawCandidateSha256": "c39fa04851d22cbd695fecf6a8fe749b7805c48cb0d6e9d13af676929945171f",
+        "derivedCandidateSha256": "442b1e15f04fa37047ab221b49fa65ef652ba089583632ea89a50f50d0463a30",
+        "changedParts": [
+          {
+            "partUri": "/word/document.xml",
+            "rawPartSha256": "55c1e87e273557b8edbb373a77ea4f6806747e18534f410a5d3bfb8d3eb1b565",
+            "derivedPartSha256": "939e6ecab9497c262e2ad7c300063c9daa13cc1383b7ccfb5a46d039bd7549ed"
+          },
+          {
+            "partUri": "/word/settings.xml",
+            "rawPartSha256": "811384997ac51f2e6a0b08d568ac5311d6616f52673cbcba8c3b69130590a3f8",
+            "derivedPartSha256": "1012de6ca783b75f6fe41b0c1e057327ec2e1119cbddda026ea8f1306493d7df"
+          },
+          {
+            "partUri": "/word/styles.xml",
+            "rawPartSha256": "8a2a577dcf666d72e715a06af84fbca835a034b160ce45d308a0575af0be99ff",
+            "derivedPartSha256": "cae7caba2c4f5a1c3fa2acc32bf0bb1a5761c2a34af83250e2c077c045a101ec"
+          }
+        ],
+        "substantiveValidationPerformed": false
+      },
+      "finalValidation": {
+        "schemaVersion": 1,
+        "validator": "literal-first-matched-run-exact-topology-v1",
+        "inputSha256": "544d1b0611792a790c8f2660390f736e494c4eca5ff5172cce602f1644be8602",
+        "outputSha256": "442b1e15f04fa37047ab221b49fa65ef652ba089583632ea89a50f50d0463a30",
+        "targetPartUri": "/word/document.xml",
+        "beforeNodeSha256": "d9b0843986b5f4690e67b3056fd7cc535f1c4fafe351fda7bafb357813fa755a",
+        "afterNodeSha256": "e6df1735c9b3c7f1e931f200e76a502012142084e5e3c7542fc09de942bb4d77",
+        "afterTextSha256": "8007e896990155a5d23a4c95380c8d5aea0ab11f2f22cd0a52bf276a45586b76",
+        "status": "passed",
+        "intraTargetFormattingVerified": true,
+        "wordCompatibilityVerified": false,
+        "scope": "one literal edit in an ordinary paragraph; exact package delta and unchanged run structure; not Word compatibility",
+        "formattingPolicy": "replacement-inherits-first-matched-run; exact original run and text-leaf topology",
+        "startUtf8": 37,
+        "endUtf8": 39,
+        "replacementSha256": "39fa9ec190eee7b6f4dff1100d6343e10918d044c75eac8f9e9a2596173f80c9"
+      },
+      "spacePolicyValidation": {
+        "schemaVersion": 1,
+        "validator": "literal-touched-leaf-space-preserve-v2",
+        "inputSha256": "544d1b0611792a790c8f2660390f736e494c4eca5ff5172cce602f1644be8602",
+        "outputSha256": "442b1e15f04fa37047ab221b49fa65ef652ba089583632ea89a50f50d0463a30",
+        "targetPartUri": "/word/document.xml",
+        "beforeNodeSha256": "d9b0843986b5f4690e67b3056fd7cc535f1c4fafe351fda7bafb357813fa755a",
+        "afterNodeSha256": "e6df1735c9b3c7f1e931f200e76a502012142084e5e3c7542fc09de942bb4d77",
+        "afterTextSha256": "8007e896990155a5d23a4c95380c8d5aea0ab11f2f22cd0a52bf276a45586b76",
+        "status": "passed",
+        "intraTargetFormattingVerified": true,
+        "wordCompatibilityVerified": false,
+        "scope": "one literal edit in an ordinary paragraph; exact package delta and unchanged run structure; not Word compatibility; explicit touched-leaf whitespace policy with ambiguous original whitespace refused",
+        "formattingPolicy": "replacement-inherits-first-matched-run; exact original run and text-leaf topology; xml:space=preserve required on precisely touched text leaves",
+        "startUtf8": 37,
+        "endUtf8": 39,
+        "replacementSha256": "39fa9ec190eee7b6f4dff1100d6343e10918d044c75eac8f9e9a2596173f80c9"
+      },
+      "rebound": {
+        "candidateSha256": "442b1e15f04fa37047ab221b49fa65ef652ba089583632ea89a50f50d0463a30",
+        "candidateInputVersionId": "86219635-7552-5d7e-beb7-d5535d3cd9ab",
+        "candidateProjectionSha256": "1920e509581e5da9ba251ba5b756ef073a3e06534f1e78fe8c4434616e59e3f7",
+        "reboundParagraphs": 4,
+        "sourceOutOfProfileCount": 0,
+        "sameSessionInfoCrosscheck": true,
+        "privateHandlesRetained": false
+      },
+      "candidatePublished": false,
+      "originalUnchanged": true
+    },
+    {
+      "id": "42-repeated-cells-literal",
+      "fixture": "42-repeated-cells",
+      "operation": "literal-edit",
+      "requestSha256": "739a56c715f6192a5c191576c9f3507b68309b1b0d7565cab6a7ab2fd497e03c",
+      "spacePolicyRequestSha256": "7e7151ad78d21a77dce3ceb069ddeff8cf7f454d29f3667d2cf1c83038b0090c",
+      "targetNodeSha256": "d9b0843986b5f4690e67b3056fd7cc535f1c4fafe351fda7bafb357813fa755a",
+      "measurements": {
+        "inputVersionId": "58ad2f9e-6aee-5339-af2b-b690234226f7",
+        "inputSha256": "695358b171b7a4a0a100dd3bc958d579867b1bb8031297857154c60fad7a13c2",
+        "projectionSha256": "1920e509581e5da9ba251ba5b756ef073a3e06534f1e78fe8c4434616e59e3f7",
+        "targetSourceAnchorId": "85eada59-2c36-53af-a6d1-b951091419de",
+        "targetPath": [
+          {
+            "namespace": "http://schemas.openxmlformats.org/wordprocessingml/2006/main",
+            "localName": "document",
+            "index": 1
+          },
+          {
+            "namespace": "http://schemas.openxmlformats.org/wordprocessingml/2006/main",
+            "localName": "body",
+            "index": 1
+          },
+          {
+            "namespace": "http://schemas.openxmlformats.org/wordprocessingml/2006/main",
+            "localName": "tbl",
+            "index": 1
+          },
+          {
+            "namespace": "http://schemas.openxmlformats.org/wordprocessingml/2006/main",
+            "localName": "tr",
+            "index": 1
+          },
+          {
+            "namespace": "http://schemas.openxmlformats.org/wordprocessingml/2006/main",
+            "localName": "tc",
+            "index": 2
+          },
+          {
+            "namespace": "http://schemas.openxmlformats.org/wordprocessingml/2006/main",
+            "localName": "p",
+            "index": 1
+          }
+        ],
+        "sourceTextSha256": "1b15398707a27b88f0238532f5b11e86c752769acc5d3ec4d35472f5047dcabc",
+        "sourceRangeUtf8": {
+          "start": 37,
+          "end": 39
+        },
+        "translatedRangeUtf16": {
+          "start": 37,
+          "length": 2
+        },
+        "expectedTextSha256": "624b60c58c9d8bfb6ff1886c2fd605d2adeb6ea4da576068201b6c6958ce93f4",
+        "replacementSha256": "39fa9ec190eee7b6f4dff1100d6343e10918d044c75eac8f9e9a2596173f80c9",
+        "candidateSha256": "4f3d241d86334cb3e9048057190aa1a607a96477e17f23d9041aca4d34a2d8b0",
+        "candidateByteLength": 2618,
+        "exactOneLiteralReplacement": true,
+        "liveAndReopenedTextChangesExact": true,
+        "inputUnchanged": true,
+        "sessionVersionBefore": 0,
+        "sessionVersionAfter": 1,
+        "candidateReopenedVersion": 0
+      },
+      "rawValidation": {
+        "schemaVersion": 1,
+        "status": "refused",
+        "reason": "xml_document_metadata_changed"
+      },
+      "transform": {
+        "schemaVersion": 1,
+        "adapter": "utf8-declaration-label-restoration-v1",
+        "status": "derived",
+        "originalSha256": "695358b171b7a4a0a100dd3bc958d579867b1bb8031297857154c60fad7a13c2",
+        "rawCandidateSha256": "4f3d241d86334cb3e9048057190aa1a607a96477e17f23d9041aca4d34a2d8b0",
+        "derivedCandidateSha256": "0b144ab82eb6db62e86c89017f07f9b3c8795777008cfa7ff08bb63869005794",
+        "changedParts": [
+          {
+            "partUri": "/word/document.xml",
+            "rawPartSha256": "188b1f4cdc153b897764441917b86e8fae93632e67d42a609ab154950a06c433",
+            "derivedPartSha256": "fb1e8ff2f8408775b4617322b7a9bc6daf1fcb0a569a831350f24bb10a8ce998"
+          },
+          {
+            "partUri": "/word/settings.xml",
+            "rawPartSha256": "811384997ac51f2e6a0b08d568ac5311d6616f52673cbcba8c3b69130590a3f8",
+            "derivedPartSha256": "1012de6ca783b75f6fe41b0c1e057327ec2e1119cbddda026ea8f1306493d7df"
+          },
+          {
+            "partUri": "/word/styles.xml",
+            "rawPartSha256": "8a2a577dcf666d72e715a06af84fbca835a034b160ce45d308a0575af0be99ff",
+            "derivedPartSha256": "cae7caba2c4f5a1c3fa2acc32bf0bb1a5761c2a34af83250e2c077c045a101ec"
+          }
+        ],
+        "substantiveValidationPerformed": false
+      },
+      "finalValidation": {
+        "schemaVersion": 1,
+        "validator": "literal-first-matched-run-exact-topology-v1",
+        "inputSha256": "695358b171b7a4a0a100dd3bc958d579867b1bb8031297857154c60fad7a13c2",
+        "outputSha256": "0b144ab82eb6db62e86c89017f07f9b3c8795777008cfa7ff08bb63869005794",
+        "targetPartUri": "/word/document.xml",
+        "beforeNodeSha256": "d9b0843986b5f4690e67b3056fd7cc535f1c4fafe351fda7bafb357813fa755a",
+        "afterNodeSha256": "e6df1735c9b3c7f1e931f200e76a502012142084e5e3c7542fc09de942bb4d77",
+        "afterTextSha256": "8007e896990155a5d23a4c95380c8d5aea0ab11f2f22cd0a52bf276a45586b76",
+        "status": "passed",
+        "intraTargetFormattingVerified": true,
+        "wordCompatibilityVerified": false,
+        "scope": "one literal edit in an ordinary paragraph; exact package delta and unchanged run structure; not Word compatibility",
+        "formattingPolicy": "replacement-inherits-first-matched-run; exact original run and text-leaf topology",
+        "startUtf8": 37,
+        "endUtf8": 39,
+        "replacementSha256": "39fa9ec190eee7b6f4dff1100d6343e10918d044c75eac8f9e9a2596173f80c9"
+      },
+      "spacePolicyValidation": {
+        "schemaVersion": 1,
+        "validator": "literal-touched-leaf-space-preserve-v2",
+        "inputSha256": "695358b171b7a4a0a100dd3bc958d579867b1bb8031297857154c60fad7a13c2",
+        "outputSha256": "0b144ab82eb6db62e86c89017f07f9b3c8795777008cfa7ff08bb63869005794",
+        "targetPartUri": "/word/document.xml",
+        "beforeNodeSha256": "d9b0843986b5f4690e67b3056fd7cc535f1c4fafe351fda7bafb357813fa755a",
+        "afterNodeSha256": "e6df1735c9b3c7f1e931f200e76a502012142084e5e3c7542fc09de942bb4d77",
+        "afterTextSha256": "8007e896990155a5d23a4c95380c8d5aea0ab11f2f22cd0a52bf276a45586b76",
+        "status": "passed",
+        "intraTargetFormattingVerified": true,
+        "wordCompatibilityVerified": false,
+        "scope": "one literal edit in an ordinary paragraph; exact package delta and unchanged run structure; not Word compatibility; explicit touched-leaf whitespace policy with ambiguous original whitespace refused",
+        "formattingPolicy": "replacement-inherits-first-matched-run; exact original run and text-leaf topology; xml:space=preserve required on precisely touched text leaves",
+        "startUtf8": 37,
+        "endUtf8": 39,
+        "replacementSha256": "39fa9ec190eee7b6f4dff1100d6343e10918d044c75eac8f9e9a2596173f80c9"
+      },
+      "rebound": {
+        "candidateSha256": "0b144ab82eb6db62e86c89017f07f9b3c8795777008cfa7ff08bb63869005794",
+        "candidateInputVersionId": "5005b6b5-8bf3-5160-91a8-ff0bdf48e7ac",
+        "candidateProjectionSha256": "1920e509581e5da9ba251ba5b756ef073a3e06534f1e78fe8c4434616e59e3f7",
+        "reboundParagraphs": 4,
+        "sourceOutOfProfileCount": 0,
+        "sameSessionInfoCrosscheck": true,
+        "privateHandlesRetained": false
+      },
+      "candidatePublished": false,
+      "originalUnchanged": true
+    },
+    {
+      "id": "43-repeated-stories-literal",
+      "fixture": "43-repeated-stories",
+      "operation": "literal-edit",
+      "requestSha256": "0e6f6440eead5eaaf0e74d5bdb3e5005604b040b4a67435fd86f97a2c6cd91fd",
+      "spacePolicyRequestSha256": "f44155e617b5d640348d5061f33b5a59831e5a99da9d230c0a344384bf3ddcf0",
+      "targetNodeSha256": "d9b0843986b5f4690e67b3056fd7cc535f1c4fafe351fda7bafb357813fa755a",
+      "measurements": {
+        "inputVersionId": "a8348932-1c59-5f20-b3cd-b68680c65929",
+        "inputSha256": "1758c2016eedcfaf9a6dba7ba3843558d869143dbdc8e3901e14c0e9af13da31",
+        "projectionSha256": "1920e509581e5da9ba251ba5b756ef073a3e06534f1e78fe8c4434616e59e3f7",
+        "targetSourceAnchorId": "e62c1577-b639-57e7-83bf-713ded698cc4",
+        "targetPath": [
+          {
+            "namespace": "http://schemas.openxmlformats.org/wordprocessingml/2006/main",
+            "localName": "document",
+            "index": 1
+          },
+          {
+            "namespace": "http://schemas.openxmlformats.org/wordprocessingml/2006/main",
+            "localName": "body",
+            "index": 1
+          },
+          {
+            "namespace": "http://schemas.openxmlformats.org/wordprocessingml/2006/main",
+            "localName": "p",
+            "index": 2
+          }
+        ],
+        "sourceTextSha256": "1b15398707a27b88f0238532f5b11e86c752769acc5d3ec4d35472f5047dcabc",
+        "sourceRangeUtf8": {
+          "start": 37,
+          "end": 39
+        },
+        "translatedRangeUtf16": {
+          "start": 37,
+          "length": 2
+        },
+        "expectedTextSha256": "624b60c58c9d8bfb6ff1886c2fd605d2adeb6ea4da576068201b6c6958ce93f4",
+        "replacementSha256": "39fa9ec190eee7b6f4dff1100d6343e10918d044c75eac8f9e9a2596173f80c9",
+        "candidateSha256": "69edde8a4d07d6cbb00bdcb7618663b1bd5ed0cd40c2aaca815508ed80efd1f4",
+        "candidateByteLength": 2900,
+        "exactOneLiteralReplacement": true,
+        "liveAndReopenedTextChangesExact": true,
+        "inputUnchanged": true,
+        "sessionVersionBefore": 0,
+        "sessionVersionAfter": 1,
+        "candidateReopenedVersion": 0
+      },
+      "rawValidation": {
+        "schemaVersion": 1,
+        "status": "refused",
+        "reason": "xml_document_metadata_changed"
+      },
+      "transform": {
+        "schemaVersion": 1,
+        "adapter": "utf8-declaration-label-restoration-v1",
+        "status": "derived",
+        "originalSha256": "1758c2016eedcfaf9a6dba7ba3843558d869143dbdc8e3901e14c0e9af13da31",
+        "rawCandidateSha256": "69edde8a4d07d6cbb00bdcb7618663b1bd5ed0cd40c2aaca815508ed80efd1f4",
+        "derivedCandidateSha256": "ca71450a7884174315c4826c34773107365e1a2a2427d7a58ef87aa374cb9cf6",
+        "changedParts": [
+          {
+            "partUri": "/word/document.xml",
+            "rawPartSha256": "43b74b39a40568198f1d30f95a18dc3d92052c2019297a9cc0bcb1a77961b863",
+            "derivedPartSha256": "f8a99c0441542394341f7cd70efc826ffbf1dcc550f0e785f3d8a5c6efd28440"
+          },
+          {
+            "partUri": "/word/header1.xml",
+            "rawPartSha256": "f00bb3c691baa093ae55550cae6e6dcee7f387ae17a7a5b10983d11a8e0b3424",
+            "derivedPartSha256": "1b62416547ac31d43e092caf0923925a7c4e6d1d165e267077daa4d89f3fb901"
+          },
+          {
+            "partUri": "/word/settings.xml",
+            "rawPartSha256": "811384997ac51f2e6a0b08d568ac5311d6616f52673cbcba8c3b69130590a3f8",
+            "derivedPartSha256": "1012de6ca783b75f6fe41b0c1e057327ec2e1119cbddda026ea8f1306493d7df"
+          },
+          {
+            "partUri": "/word/styles.xml",
+            "rawPartSha256": "8a2a577dcf666d72e715a06af84fbca835a034b160ce45d308a0575af0be99ff",
+            "derivedPartSha256": "cae7caba2c4f5a1c3fa2acc32bf0bb1a5761c2a34af83250e2c077c045a101ec"
+          }
+        ],
+        "substantiveValidationPerformed": false
+      },
+      "finalValidation": {
+        "schemaVersion": 1,
+        "validator": "literal-first-matched-run-exact-topology-v1",
+        "inputSha256": "1758c2016eedcfaf9a6dba7ba3843558d869143dbdc8e3901e14c0e9af13da31",
+        "outputSha256": "ca71450a7884174315c4826c34773107365e1a2a2427d7a58ef87aa374cb9cf6",
+        "targetPartUri": "/word/document.xml",
+        "beforeNodeSha256": "d9b0843986b5f4690e67b3056fd7cc535f1c4fafe351fda7bafb357813fa755a",
+        "afterNodeSha256": "e6df1735c9b3c7f1e931f200e76a502012142084e5e3c7542fc09de942bb4d77",
+        "afterTextSha256": "8007e896990155a5d23a4c95380c8d5aea0ab11f2f22cd0a52bf276a45586b76",
+        "status": "passed",
+        "intraTargetFormattingVerified": true,
+        "wordCompatibilityVerified": false,
+        "scope": "one literal edit in an ordinary paragraph; exact package delta and unchanged run structure; not Word compatibility",
+        "formattingPolicy": "replacement-inherits-first-matched-run; exact original run and text-leaf topology",
+        "startUtf8": 37,
+        "endUtf8": 39,
+        "replacementSha256": "39fa9ec190eee7b6f4dff1100d6343e10918d044c75eac8f9e9a2596173f80c9"
+      },
+      "spacePolicyValidation": {
+        "schemaVersion": 1,
+        "validator": "literal-touched-leaf-space-preserve-v2",
+        "inputSha256": "1758c2016eedcfaf9a6dba7ba3843558d869143dbdc8e3901e14c0e9af13da31",
+        "outputSha256": "ca71450a7884174315c4826c34773107365e1a2a2427d7a58ef87aa374cb9cf6",
+        "targetPartUri": "/word/document.xml",
+        "beforeNodeSha256": "d9b0843986b5f4690e67b3056fd7cc535f1c4fafe351fda7bafb357813fa755a",
+        "afterNodeSha256": "e6df1735c9b3c7f1e931f200e76a502012142084e5e3c7542fc09de942bb4d77",
+        "afterTextSha256": "8007e896990155a5d23a4c95380c8d5aea0ab11f2f22cd0a52bf276a45586b76",
+        "status": "passed",
+        "intraTargetFormattingVerified": true,
+        "wordCompatibilityVerified": false,
+        "scope": "one literal edit in an ordinary paragraph; exact package delta and unchanged run structure; not Word compatibility; explicit touched-leaf whitespace policy with ambiguous original whitespace refused",
+        "formattingPolicy": "replacement-inherits-first-matched-run; exact original run and text-leaf topology; xml:space=preserve required on precisely touched text leaves",
+        "startUtf8": 37,
+        "endUtf8": 39,
+        "replacementSha256": "39fa9ec190eee7b6f4dff1100d6343e10918d044c75eac8f9e9a2596173f80c9"
+      },
+      "rebound": {
+        "candidateSha256": "ca71450a7884174315c4826c34773107365e1a2a2427d7a58ef87aa374cb9cf6",
+        "candidateInputVersionId": "fe59704c-b1b2-593a-9dba-836a111cf5d3",
+        "candidateProjectionSha256": "1920e509581e5da9ba251ba5b756ef073a3e06534f1e78fe8c4434616e59e3f7",
+        "reboundParagraphs": 3,
+        "sourceOutOfProfileCount": 1,
+        "sameSessionInfoCrosscheck": true,
+        "privateHandlesRetained": false
+      },
+      "candidatePublished": false,
+      "originalUnchanged": true
+    },
+    {
+      "id": "44-unicode-split-runs-literal",
+      "fixture": "44-unicode-split-runs",
+      "operation": "literal-edit",
+      "requestSha256": "e8d530a96b0adf1eebd64dba87186a175e6b4bf44dcb022a878484058c87ed35",
+      "spacePolicyRequestSha256": "a3d37a6017c9ac2c41909cf0a40bb751846c4a85d73482acb56112b7a4dded73",
+      "targetNodeSha256": "dacf9769598628a3e89d381e690c4f7e1fc94051af3254009455aee6c97b669e",
+      "measurements": {
+        "inputVersionId": "689eef05-5356-5cf0-a3a4-319ff4fe5e97",
+        "inputSha256": "fa522cfd5cb9c3758c4fe5a68a7d9d091ab3773d14571bdd6233280cfe34b306",
+        "projectionSha256": "1920e509581e5da9ba251ba5b756ef073a3e06534f1e78fe8c4434616e59e3f7",
+        "targetSourceAnchorId": "88074057-404e-5eec-9dc3-aa223806aee4",
+        "targetPath": [
+          {
+            "namespace": "http://schemas.openxmlformats.org/wordprocessingml/2006/main",
+            "localName": "document",
+            "index": 1
+          },
+          {
+            "namespace": "http://schemas.openxmlformats.org/wordprocessingml/2006/main",
+            "localName": "body",
+            "index": 1
+          },
+          {
+            "namespace": "http://schemas.openxmlformats.org/wordprocessingml/2006/main",
+            "localName": "p",
+            "index": 2
+          }
+        ],
+        "sourceTextSha256": "9046f3f2441ff33c18bf205b4d9109ecb025cad0bf576e3583adf6146de5998a",
+        "sourceRangeUtf8": {
+          "start": 26,
+          "end": 28
+        },
+        "translatedRangeUtf16": {
+          "start": 22,
+          "length": 2
+        },
+        "expectedTextSha256": "624b60c58c9d8bfb6ff1886c2fd605d2adeb6ea4da576068201b6c6958ce93f4",
+        "replacementSha256": "39fa9ec190eee7b6f4dff1100d6343e10918d044c75eac8f9e9a2596173f80c9",
+        "candidateSha256": "53f5bae0821b958dabd35c9708ec65f66153ce6b060beb4c0b301981d6fbf6cc",
+        "candidateByteLength": 2592,
+        "exactOneLiteralReplacement": true,
+        "liveAndReopenedTextChangesExact": true,
+        "inputUnchanged": true,
+        "sessionVersionBefore": 0,
+        "sessionVersionAfter": 1,
+        "candidateReopenedVersion": 0
+      },
+      "rawValidation": {
+        "schemaVersion": 1,
+        "status": "refused",
+        "reason": "xml_document_metadata_changed"
+      },
+      "transform": {
+        "schemaVersion": 1,
+        "adapter": "utf8-declaration-label-restoration-v1",
+        "status": "derived",
+        "originalSha256": "fa522cfd5cb9c3758c4fe5a68a7d9d091ab3773d14571bdd6233280cfe34b306",
+        "rawCandidateSha256": "53f5bae0821b958dabd35c9708ec65f66153ce6b060beb4c0b301981d6fbf6cc",
+        "derivedCandidateSha256": "755939e1665baa6186feb98f72dcfaffaec21ee2c6f70ce9ab923218734ea8de",
+        "changedParts": [
+          {
+            "partUri": "/word/document.xml",
+            "rawPartSha256": "e07627019c3289ab7548f31b58f1fe510202940579f7c53344afee249ec346a8",
+            "derivedPartSha256": "4327a7de8c7f0767072940c8db4cf87b7bc4aa3a4667b73d6aee5b38fd3301cb"
+          },
+          {
+            "partUri": "/word/settings.xml",
+            "rawPartSha256": "811384997ac51f2e6a0b08d568ac5311d6616f52673cbcba8c3b69130590a3f8",
+            "derivedPartSha256": "1012de6ca783b75f6fe41b0c1e057327ec2e1119cbddda026ea8f1306493d7df"
+          },
+          {
+            "partUri": "/word/styles.xml",
+            "rawPartSha256": "8a2a577dcf666d72e715a06af84fbca835a034b160ce45d308a0575af0be99ff",
+            "derivedPartSha256": "cae7caba2c4f5a1c3fa2acc32bf0bb1a5761c2a34af83250e2c077c045a101ec"
+          }
+        ],
+        "substantiveValidationPerformed": false
+      },
+      "finalValidation": {
+        "schemaVersion": 1,
+        "status": "refused",
+        "reason": "intra_target_changed"
+      },
+      "spacePolicyValidation": {
+        "schemaVersion": 1,
+        "validator": "literal-touched-leaf-space-preserve-v2",
+        "inputSha256": "fa522cfd5cb9c3758c4fe5a68a7d9d091ab3773d14571bdd6233280cfe34b306",
+        "outputSha256": "755939e1665baa6186feb98f72dcfaffaec21ee2c6f70ce9ab923218734ea8de",
+        "targetPartUri": "/word/document.xml",
+        "beforeNodeSha256": "dacf9769598628a3e89d381e690c4f7e1fc94051af3254009455aee6c97b669e",
+        "afterNodeSha256": "728c28c5984810fff1ec9895894791babdbd5c6a96dba9da3061f25059014e28",
+        "afterTextSha256": "387fa1e148fa0a6e5b02258247be8db2dfaaced148abf2a393800a9f0612b093",
+        "status": "passed",
+        "intraTargetFormattingVerified": true,
+        "wordCompatibilityVerified": false,
+        "scope": "one literal edit in an ordinary paragraph; exact package delta and unchanged run structure; not Word compatibility; explicit touched-leaf whitespace policy with ambiguous original whitespace refused",
+        "formattingPolicy": "replacement-inherits-first-matched-run; exact original run and text-leaf topology; xml:space=preserve required on precisely touched text leaves",
+        "startUtf8": 26,
+        "endUtf8": 28,
+        "replacementSha256": "39fa9ec190eee7b6f4dff1100d6343e10918d044c75eac8f9e9a2596173f80c9"
+      },
+      "rebound": {
+        "candidateSha256": "755939e1665baa6186feb98f72dcfaffaec21ee2c6f70ce9ab923218734ea8de",
+        "candidateInputVersionId": "8fddf17f-41ab-5781-8779-81c65734c325",
+        "candidateProjectionSha256": "1920e509581e5da9ba251ba5b756ef073a3e06534f1e78fe8c4434616e59e3f7",
+        "reboundParagraphs": 3,
+        "sourceOutOfProfileCount": 0,
+        "sameSessionInfoCrosscheck": true,
+        "privateHandlesRetained": false
+      },
+      "candidatePublished": false,
+      "originalUnchanged": true
+    },
+    {
+      "id": "44-cross-run-literal",
+      "fixture": "44-unicode-split-runs",
+      "operation": "literal-edit",
+      "requestSha256": "ab3627229a9c9dabb90901e3ae6a8b97679389781dc38f3ead5ff4ab43ab6a8f",
+      "spacePolicyRequestSha256": "29bd1bd76bbf1a63593f7b9b55d48fc707d626bdb1e07ddf5d67b3ec16e8fbd5",
+      "targetNodeSha256": "dacf9769598628a3e89d381e690c4f7e1fc94051af3254009455aee6c97b669e",
+      "measurements": {
+        "inputVersionId": "689eef05-5356-5cf0-a3a4-319ff4fe5e97",
+        "inputSha256": "fa522cfd5cb9c3758c4fe5a68a7d9d091ab3773d14571bdd6233280cfe34b306",
+        "projectionSha256": "1920e509581e5da9ba251ba5b756ef073a3e06534f1e78fe8c4434616e59e3f7",
+        "targetSourceAnchorId": "88074057-404e-5eec-9dc3-aa223806aee4",
+        "targetPath": [
+          {
+            "namespace": "http://schemas.openxmlformats.org/wordprocessingml/2006/main",
+            "localName": "document",
+            "index": 1
+          },
+          {
+            "namespace": "http://schemas.openxmlformats.org/wordprocessingml/2006/main",
+            "localName": "body",
+            "index": 1
+          },
+          {
+            "namespace": "http://schemas.openxmlformats.org/wordprocessingml/2006/main",
+            "localName": "p",
+            "index": 2
+          }
+        ],
+        "sourceTextSha256": "9046f3f2441ff33c18bf205b4d9109ecb025cad0bf576e3583adf6146de5998a",
+        "sourceRangeUtf8": {
+          "start": 23,
+          "end": 28
+        },
+        "translatedRangeUtf16": {
+          "start": 19,
+          "length": 5
+        },
+        "expectedTextSha256": "96559d2555699e9374b9f39b7c21d64728f42b42a9ced29cc97f647f6ca49d80",
+        "replacementSha256": "0f8485b58e54e2eb54630516584da4d9e9bfd99ac9efa20d2a12be51251fe7e7",
+        "candidateSha256": "0817a6ce0b684cbe98a415361134d2a3da3d99d13be50b3d5b1563af95e43419",
+        "candidateByteLength": 2601,
+        "exactOneLiteralReplacement": true,
+        "liveAndReopenedTextChangesExact": true,
+        "inputUnchanged": true,
+        "sessionVersionBefore": 0,
+        "sessionVersionAfter": 1,
+        "candidateReopenedVersion": 0
+      },
+      "rawValidation": {
+        "schemaVersion": 1,
+        "status": "refused",
+        "reason": "xml_document_metadata_changed"
+      },
+      "transform": {
+        "schemaVersion": 1,
+        "adapter": "utf8-declaration-label-restoration-v1",
+        "status": "derived",
+        "originalSha256": "fa522cfd5cb9c3758c4fe5a68a7d9d091ab3773d14571bdd6233280cfe34b306",
+        "rawCandidateSha256": "0817a6ce0b684cbe98a415361134d2a3da3d99d13be50b3d5b1563af95e43419",
+        "derivedCandidateSha256": "2a54d9b5a5c50a8552c8cbdbb4936b214519cdb4e3fe4849307b09f5661db0e9",
+        "changedParts": [
+          {
+            "partUri": "/word/document.xml",
+            "rawPartSha256": "bdc881c67c61bb4ee09ca624135d7240bf7015f4d542fe136246a85bbb73bd5e",
+            "derivedPartSha256": "b96109f6ed2b2b33eadcabde5d5c5cc49f006a211de2bfdc7cfca7311284c196"
+          },
+          {
+            "partUri": "/word/settings.xml",
+            "rawPartSha256": "811384997ac51f2e6a0b08d568ac5311d6616f52673cbcba8c3b69130590a3f8",
+            "derivedPartSha256": "1012de6ca783b75f6fe41b0c1e057327ec2e1119cbddda026ea8f1306493d7df"
+          },
+          {
+            "partUri": "/word/styles.xml",
+            "rawPartSha256": "8a2a577dcf666d72e715a06af84fbca835a034b160ce45d308a0575af0be99ff",
+            "derivedPartSha256": "cae7caba2c4f5a1c3fa2acc32bf0bb1a5761c2a34af83250e2c077c045a101ec"
+          }
+        ],
+        "substantiveValidationPerformed": false
+      },
+      "finalValidation": {
+        "schemaVersion": 1,
+        "status": "refused",
+        "reason": "intra_target_changed"
+      },
+      "spacePolicyValidation": {
+        "schemaVersion": 1,
+        "validator": "literal-touched-leaf-space-preserve-v2",
+        "inputSha256": "fa522cfd5cb9c3758c4fe5a68a7d9d091ab3773d14571bdd6233280cfe34b306",
+        "outputSha256": "2a54d9b5a5c50a8552c8cbdbb4936b214519cdb4e3fe4849307b09f5661db0e9",
+        "targetPartUri": "/word/document.xml",
+        "beforeNodeSha256": "dacf9769598628a3e89d381e690c4f7e1fc94051af3254009455aee6c97b669e",
+        "afterNodeSha256": "30c456b3ccdc0ecefc153c7ac760b1caea27bf2fbf8196807019920f45b3e851",
+        "afterTextSha256": "cd172c8b44f84adb7e4eb62b18211cf743b6f864ffdc8e15fbcf6f12f0818a0b",
+        "status": "passed",
+        "intraTargetFormattingVerified": true,
+        "wordCompatibilityVerified": false,
+        "scope": "one literal edit in an ordinary paragraph; exact package delta and unchanged run structure; not Word compatibility; explicit touched-leaf whitespace policy with ambiguous original whitespace refused",
+        "formattingPolicy": "replacement-inherits-first-matched-run; exact original run and text-leaf topology; xml:space=preserve required on precisely touched text leaves",
+        "startUtf8": 23,
+        "endUtf8": 28,
+        "replacementSha256": "0f8485b58e54e2eb54630516584da4d9e9bfd99ac9efa20d2a12be51251fe7e7"
+      },
+      "rebound": {
+        "candidateSha256": "2a54d9b5a5c50a8552c8cbdbb4936b214519cdb4e3fe4849307b09f5661db0e9",
+        "candidateInputVersionId": "1baf4dd6-1476-513b-b716-863e8c93578b",
+        "candidateProjectionSha256": "1920e509581e5da9ba251ba5b756ef073a3e06534f1e78fe8c4434616e59e3f7",
+        "reboundParagraphs": 3,
+        "sourceOutOfProfileCount": 0,
+        "sameSessionInfoCrosscheck": true,
+        "privateHandlesRetained": false
+      },
+      "candidatePublished": false,
+      "originalUnchanged": true
+    },
+    {
+      "id": "44-deletion",
+      "fixture": "44-unicode-split-runs",
+      "operation": "literal-edit",
+      "requestSha256": "208872d42c14027cf9eb3a858ee0eb45984b88ebefd8b030a13b5e10f8a2de28",
+      "spacePolicyRequestSha256": "66ba1e75049292aa7d32786a506d87e50c92a27e66a181216541893d7245e89b",
+      "targetNodeSha256": "dacf9769598628a3e89d381e690c4f7e1fc94051af3254009455aee6c97b669e",
+      "measurements": {
+        "inputVersionId": "689eef05-5356-5cf0-a3a4-319ff4fe5e97",
+        "inputSha256": "fa522cfd5cb9c3758c4fe5a68a7d9d091ab3773d14571bdd6233280cfe34b306",
+        "projectionSha256": "1920e509581e5da9ba251ba5b756ef073a3e06534f1e78fe8c4434616e59e3f7",
+        "targetSourceAnchorId": "88074057-404e-5eec-9dc3-aa223806aee4",
+        "targetPath": [
+          {
+            "namespace": "http://schemas.openxmlformats.org/wordprocessingml/2006/main",
+            "localName": "document",
+            "index": 1
+          },
+          {
+            "namespace": "http://schemas.openxmlformats.org/wordprocessingml/2006/main",
+            "localName": "body",
+            "index": 1
+          },
+          {
+            "namespace": "http://schemas.openxmlformats.org/wordprocessingml/2006/main",
+            "localName": "p",
+            "index": 2
+          }
+        ],
+        "sourceTextSha256": "9046f3f2441ff33c18bf205b4d9109ecb025cad0bf576e3583adf6146de5998a",
+        "sourceRangeUtf8": {
+          "start": 26,
+          "end": 28
+        },
+        "translatedRangeUtf16": {
+          "start": 22,
+          "length": 2
+        },
+        "expectedTextSha256": "624b60c58c9d8bfb6ff1886c2fd605d2adeb6ea4da576068201b6c6958ce93f4",
+        "replacementSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "candidateSha256": "bb5cc522dae2f6ea84d5816d7de29adc68f0162256959b1bf55663aced25755d",
+        "candidateByteLength": 2590,
+        "exactOneLiteralReplacement": true,
+        "liveAndReopenedTextChangesExact": true,
+        "inputUnchanged": true,
+        "sessionVersionBefore": 0,
+        "sessionVersionAfter": 1,
+        "candidateReopenedVersion": 0
+      },
+      "rawValidation": {
+        "schemaVersion": 1,
+        "status": "refused",
+        "reason": "xml_document_metadata_changed"
+      },
+      "transform": {
+        "schemaVersion": 1,
+        "adapter": "utf8-declaration-label-restoration-v1",
+        "status": "derived",
+        "originalSha256": "fa522cfd5cb9c3758c4fe5a68a7d9d091ab3773d14571bdd6233280cfe34b306",
+        "rawCandidateSha256": "bb5cc522dae2f6ea84d5816d7de29adc68f0162256959b1bf55663aced25755d",
+        "derivedCandidateSha256": "7572614028070de9b9299a5322453137ff725b955f757dec0890f3b424cc9be7",
+        "changedParts": [
+          {
+            "partUri": "/word/document.xml",
+            "rawPartSha256": "ddbb067a60e01cd6d244306e68f8a618c0953e8d5ab70e5f9d722c9d3b32e2a6",
+            "derivedPartSha256": "a2401fb862650ac7e529bbefcd7cdba2e38712adf990fb000f0be58ff06cb757"
+          },
+          {
+            "partUri": "/word/settings.xml",
+            "rawPartSha256": "811384997ac51f2e6a0b08d568ac5311d6616f52673cbcba8c3b69130590a3f8",
+            "derivedPartSha256": "1012de6ca783b75f6fe41b0c1e057327ec2e1119cbddda026ea8f1306493d7df"
+          },
+          {
+            "partUri": "/word/styles.xml",
+            "rawPartSha256": "8a2a577dcf666d72e715a06af84fbca835a034b160ce45d308a0575af0be99ff",
+            "derivedPartSha256": "cae7caba2c4f5a1c3fa2acc32bf0bb1a5761c2a34af83250e2c077c045a101ec"
+          }
+        ],
+        "substantiveValidationPerformed": false
+      },
+      "finalValidation": {
+        "schemaVersion": 1,
+        "status": "refused",
+        "reason": "intra_target_changed"
+      },
+      "spacePolicyValidation": {
+        "schemaVersion": 1,
+        "validator": "literal-touched-leaf-space-preserve-v2",
+        "inputSha256": "fa522cfd5cb9c3758c4fe5a68a7d9d091ab3773d14571bdd6233280cfe34b306",
+        "outputSha256": "7572614028070de9b9299a5322453137ff725b955f757dec0890f3b424cc9be7",
+        "targetPartUri": "/word/document.xml",
+        "beforeNodeSha256": "dacf9769598628a3e89d381e690c4f7e1fc94051af3254009455aee6c97b669e",
+        "afterNodeSha256": "3b86573edc4c4a6f30e367807c352f8d6288fb2f7357845107d186483ec91c43",
+        "afterTextSha256": "5b6a09a026341407f72e1da183ca8510c1f5fa83a12bcaa225a139773930bf6d",
+        "status": "passed",
+        "intraTargetFormattingVerified": true,
+        "wordCompatibilityVerified": false,
+        "scope": "one literal edit in an ordinary paragraph; exact package delta and unchanged run structure; not Word compatibility; explicit touched-leaf whitespace policy with ambiguous original whitespace refused",
+        "formattingPolicy": "replacement-inherits-first-matched-run; exact original run and text-leaf topology; xml:space=preserve required on precisely touched text leaves",
+        "startUtf8": 26,
+        "endUtf8": 28,
+        "replacementSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "rebound": {
+        "candidateSha256": "7572614028070de9b9299a5322453137ff725b955f757dec0890f3b424cc9be7",
+        "candidateInputVersionId": "a2fc6a52-56a2-5358-bb52-fd9dc7eb95e1",
+        "candidateProjectionSha256": "1920e509581e5da9ba251ba5b756ef073a3e06534f1e78fe8c4434616e59e3f7",
+        "reboundParagraphs": 3,
+        "sourceOutOfProfileCount": 0,
+        "sameSessionInfoCrosscheck": true,
+        "privateHandlesRetained": false
+      },
+      "candidatePublished": false,
+      "originalUnchanged": true
+    },
+    {
+      "id": "44-supplementary-scalar",
+      "fixture": "44-unicode-split-runs",
+      "operation": "literal-edit",
+      "requestSha256": "beb592e676bcb088c872c2b5209af6a3e8fd1eb9ea9acf7af3b09c991c2c21f9",
+      "spacePolicyRequestSha256": "b68c35519163b3c6c6a1c223df763cd2de319730af2285c9ae5256dea5d03b40",
+      "targetNodeSha256": "dacf9769598628a3e89d381e690c4f7e1fc94051af3254009455aee6c97b669e",
+      "measurements": {
+        "inputVersionId": "689eef05-5356-5cf0-a3a4-319ff4fe5e97",
+        "inputSha256": "fa522cfd5cb9c3758c4fe5a68a7d9d091ab3773d14571bdd6233280cfe34b306",
+        "projectionSha256": "1920e509581e5da9ba251ba5b756ef073a3e06534f1e78fe8c4434616e59e3f7",
+        "targetSourceAnchorId": "88074057-404e-5eec-9dc3-aa223806aee4",
+        "targetPath": [
+          {
+            "namespace": "http://schemas.openxmlformats.org/wordprocessingml/2006/main",
+            "localName": "document",
+            "index": 1
+          },
+          {
+            "namespace": "http://schemas.openxmlformats.org/wordprocessingml/2006/main",
+            "localName": "body",
+            "index": 1
+          },
+          {
+            "namespace": "http://schemas.openxmlformats.org/wordprocessingml/2006/main",
+            "localName": "p",
+            "index": 2
+          }
+        ],
+        "sourceTextSha256": "9046f3f2441ff33c18bf205b4d9109ecb025cad0bf576e3583adf6146de5998a",
+        "sourceRangeUtf8": {
+          "start": 10,
+          "end": 14
+        },
+        "translatedRangeUtf16": {
+          "start": 8,
+          "length": 2
+        },
+        "expectedTextSha256": "af0a15e1bb0a19e57017ee9d4977455578978dfdedaf953c6aed60c0aba8275b",
+        "replacementSha256": "8bec5de10ecaf9875ef67d4645a120a2546cbafea2b0abb25e8a9eacc12f6630",
+        "candidateSha256": "23083f53cb576481e3a90162b787c113d701ba19fdee0d54fad0557867371767",
+        "candidateByteLength": 2591,
+        "exactOneLiteralReplacement": true,
+        "liveAndReopenedTextChangesExact": true,
+        "inputUnchanged": true,
+        "sessionVersionBefore": 0,
+        "sessionVersionAfter": 1,
+        "candidateReopenedVersion": 0
+      },
+      "rawValidation": {
+        "schemaVersion": 1,
+        "status": "refused",
+        "reason": "xml_document_metadata_changed"
+      },
+      "transform": {
+        "schemaVersion": 1,
+        "adapter": "utf8-declaration-label-restoration-v1",
+        "status": "derived",
+        "originalSha256": "fa522cfd5cb9c3758c4fe5a68a7d9d091ab3773d14571bdd6233280cfe34b306",
+        "rawCandidateSha256": "23083f53cb576481e3a90162b787c113d701ba19fdee0d54fad0557867371767",
+        "derivedCandidateSha256": "ca3a161075b4d67499b7c8d74d3057ed6c0f312ce006c91d5c488c137c2becc4",
+        "changedParts": [
+          {
+            "partUri": "/word/document.xml",
+            "rawPartSha256": "46bbe2f1cedac183db130ba5bc5fff58583037096aff6f950ea9b8983425cbbb",
+            "derivedPartSha256": "4aab0054002248f32239bd0e6483a063127ddbcb917e84573ac6862de38af112"
+          },
+          {
+            "partUri": "/word/settings.xml",
+            "rawPartSha256": "811384997ac51f2e6a0b08d568ac5311d6616f52673cbcba8c3b69130590a3f8",
+            "derivedPartSha256": "1012de6ca783b75f6fe41b0c1e057327ec2e1119cbddda026ea8f1306493d7df"
+          },
+          {
+            "partUri": "/word/styles.xml",
+            "rawPartSha256": "8a2a577dcf666d72e715a06af84fbca835a034b160ce45d308a0575af0be99ff",
+            "derivedPartSha256": "cae7caba2c4f5a1c3fa2acc32bf0bb1a5761c2a34af83250e2c077c045a101ec"
+          }
+        ],
+        "substantiveValidationPerformed": false
+      },
+      "finalValidation": {
+        "schemaVersion": 1,
+        "validator": "literal-first-matched-run-exact-topology-v1",
+        "inputSha256": "fa522cfd5cb9c3758c4fe5a68a7d9d091ab3773d14571bdd6233280cfe34b306",
+        "outputSha256": "ca3a161075b4d67499b7c8d74d3057ed6c0f312ce006c91d5c488c137c2becc4",
+        "targetPartUri": "/word/document.xml",
+        "beforeNodeSha256": "dacf9769598628a3e89d381e690c4f7e1fc94051af3254009455aee6c97b669e",
+        "afterNodeSha256": "0427dea6f25e0b2e8f267610138c908481561c492e382f7b9e255646ec98afd3",
+        "afterTextSha256": "adb735cd144991821127b4ec851c54323c8065b6f8ff03fc8b10d08db056516a",
+        "status": "passed",
+        "intraTargetFormattingVerified": true,
+        "wordCompatibilityVerified": false,
+        "scope": "one literal edit in an ordinary paragraph; exact package delta and unchanged run structure; not Word compatibility",
+        "formattingPolicy": "replacement-inherits-first-matched-run; exact original run and text-leaf topology",
+        "startUtf8": 10,
+        "endUtf8": 14,
+        "replacementSha256": "8bec5de10ecaf9875ef67d4645a120a2546cbafea2b0abb25e8a9eacc12f6630"
+      },
+      "spacePolicyValidation": {
+        "schemaVersion": 1,
+        "validator": "literal-touched-leaf-space-preserve-v2",
+        "inputSha256": "fa522cfd5cb9c3758c4fe5a68a7d9d091ab3773d14571bdd6233280cfe34b306",
+        "outputSha256": "ca3a161075b4d67499b7c8d74d3057ed6c0f312ce006c91d5c488c137c2becc4",
+        "targetPartUri": "/word/document.xml",
+        "beforeNodeSha256": "dacf9769598628a3e89d381e690c4f7e1fc94051af3254009455aee6c97b669e",
+        "afterNodeSha256": "0427dea6f25e0b2e8f267610138c908481561c492e382f7b9e255646ec98afd3",
+        "afterTextSha256": "adb735cd144991821127b4ec851c54323c8065b6f8ff03fc8b10d08db056516a",
+        "status": "passed",
+        "intraTargetFormattingVerified": true,
+        "wordCompatibilityVerified": false,
+        "scope": "one literal edit in an ordinary paragraph; exact package delta and unchanged run structure; not Word compatibility; explicit touched-leaf whitespace policy with ambiguous original whitespace refused",
+        "formattingPolicy": "replacement-inherits-first-matched-run; exact original run and text-leaf topology; xml:space=preserve required on precisely touched text leaves",
+        "startUtf8": 10,
+        "endUtf8": 14,
+        "replacementSha256": "8bec5de10ecaf9875ef67d4645a120a2546cbafea2b0abb25e8a9eacc12f6630"
+      },
+      "rebound": {
+        "candidateSha256": "ca3a161075b4d67499b7c8d74d3057ed6c0f312ce006c91d5c488c137c2becc4",
+        "candidateInputVersionId": "12d9fc8f-2ded-5941-a2e2-b2b4423a1066",
+        "candidateProjectionSha256": "1920e509581e5da9ba251ba5b756ef073a3e06534f1e78fe8c4434616e59e3f7",
+        "reboundParagraphs": 3,
+        "sourceOutOfProfileCount": 0,
+        "sameSessionInfoCrosscheck": true,
+        "privateHandlesRetained": false
+      },
+      "candidatePublished": false,
+      "originalUnchanged": true
+    }
+  ]
+}

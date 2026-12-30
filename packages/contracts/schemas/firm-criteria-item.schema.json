@@ -1,0 +1,15 @@
+{
+  "$id": "urn:open-legal-workbench:firm-criteria-item:1",
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "additionalProperties": false,
+  "properties": {
+    "createdAt": { "format": "date-time", "type": "string" },
+    "createdBy": { "format": "uuid", "type": "string" },
+    "firmId": { "format": "uuid", "type": "string" },
+    "id": { "format": "uuid", "type": "string" },
+    "revision": { "maximum": 100, "minimum": 1, "type": "integer" },
+    "schemaVersion": { "const": 1, "type": "number" }
+  },
+  "required": ["schemaVersion", "id", "firmId", "revision", "createdBy", "createdAt"],
+  "type": "object"
+}

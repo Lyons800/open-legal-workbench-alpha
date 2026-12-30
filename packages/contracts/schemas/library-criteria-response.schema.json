@@ -1,0 +1,12 @@
+{
+  "$id": "urn:open-legal-workbench:library-criteria-response:1",
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "additionalProperties": false,
+  "properties": {
+    "criteria": { "$ref": "urn:open-legal-workbench:review-criteria-detail:1" },
+    "matterId": { "format": "uuid", "type": "string" },
+    "matterTitle": { "maxLength": 180, "minLength": 1, "type": "string" }
+  },
+  "required": ["matterId", "matterTitle", "criteria"],
+  "type": "object"
+}

@@ -1,0 +1,49 @@
+{
+  "schemaVersion": 1,
+  "platform": "linux/amd64",
+  "nodeVersion": "24.22.1",
+  "uid": 10001,
+  "gid": 10001,
+  "images": {
+    "node": "node:24.22.1-trixie-slim@sha256:c8c4a7483bb04544293c82a3eecc3081c37ff5dfedcaf819d60e6e4aaad35b12",
+    "runtime": "debian:trixie-slim@sha256:1e1a22175fbf1b32157ddaf0219e1db4e5401fab2b94ed285add64d18587cd2d",
+    "postgres": "postgres:17.11-trixie@sha256:0b81cec82228160abfa753aeaad0609b709eb26eeb950f2e404ad2326e1cc370"
+  },
+  "snapshot": "20261031T000000Z",
+  "repositories": [
+    "http://snapshot.debian.org/archive/debian/20261031T000000Z/ trixie main",
+    "http://snapshot.debian.org/archive/debian/20261031T000000Z/ trixie-updates main",
+    "http://snapshot.debian.org/archive/debian-security/20261031T000000Z/ trixie-security main"
+  ],
+  "packages": {
+    "bubblewrap": "0.12.0-1~deb13u1",
+    "ca-certificates": "20250419+deb13u1",
+    "libatomic1": "14.2.0-19",
+    "libstdc++6": "14.2.0-19",
+    "python3": "3.13.5-1",
+    "util-linux": "2.41.5-0+deb13u1"
+  },
+  "bootstrapBuild": {
+    "packages": {
+      "binutils": "2.44-3",
+      "gcc": "4:14.2.0-1",
+      "libc6-dev": "2.41-12+deb13u4"
+    },
+    "compiler": "/usr/bin/gcc",
+    "flags": [
+      "-std=c11",
+      "-O2",
+      "-Wall",
+      "-Wextra",
+      "-Werror",
+      "-D_FORTIFY_SOURCE=3",
+      "-fstack-protector-strong",
+      "-fPIE",
+      "-pie",
+      "-ffile-prefix-map=/build=/usr/src/legal-parser-bootstrap",
+      "-Wl,-z,relro,-z,now,-z,noexecstack"
+    ],
+    "neededLibraries": ["libc.so.6"],
+    "interpreter": "/lib64/ld-linux-x86-64.so.2"
+  }
+}

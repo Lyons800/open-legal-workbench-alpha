@@ -1,0 +1,70 @@
+{
+  "$id": "urn:open-legal-workbench:assessment-run-request-summary:1",
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "additionalProperties": false,
+  "properties": {
+    "configurationSha256": { "pattern": "^[a-f0-9]{64}$", "type": "string" },
+    "criteria": {
+      "items": { "$ref": "urn:open-legal-workbench:model-review-criterion:1" },
+      "maxItems": 10,
+      "minItems": 1,
+      "type": "array"
+    },
+    "idempotencyKey": { "format": "uuid", "type": "string" },
+    "inputs": {
+      "items": {
+        "additionalProperties": false,
+        "properties": {
+          "documentVersionId": { "format": "uuid", "type": "string" },
+          "extractionVersionId": { "format": "uuid", "type": "string" },
+          "role": {
+            "anyOf": [
+              { "const": "contract", "type": "string" },
+              { "const": "amendment", "type": "string" }
+            ]
+          }
+        },
+        "required": ["documentVersionId", "extractionVersionId", "role"],
+        "type": "object"
+      },
+      "maxItems": 2,
+      "minItems": 1,
+      "type": "array"
+    },
+    "inputSetSha256": { "pattern": "^[a-f0-9]{64}$", "type": "string" },
+    "jurisdictionProfile": {
+      "anyOf": [
+        { "const": "england-wales", "type": "string" },
+        { "const": "scotland", "type": "string" },
+        { "const": "northern-ireland", "type": "string" },
+        { "const": "ireland", "type": "string" }
+      ]
+    },
+    "matterId": { "format": "uuid", "type": "string" },
+    "profileId": {
+      "maxLength": 64,
+      "minLength": 1,
+      "pattern": "^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$",
+      "type": "string"
+    },
+    "requestedModel": { "maxLength": 256, "minLength": 1, "pattern": "\\S", "type": "string" },
+    "reviewId": { "format": "uuid", "type": "string" },
+    "reviewRevision": { "maximum": 9007199254740991, "minimum": 0, "type": "integer" },
+    "runId": { "format": "uuid", "type": "string" }
+  },
+  "required": [
+    "runId",
+    "idempotencyKey",
+    "reviewId",
+    "matterId",
+    "reviewRevision",
+    "inputSetSha256",
+    "jurisdictionProfile",
+    "profileId",
+    "configurationSha256",
+    "requestedModel",
+    "inputs",
+    "criteria"
+  ],
+  "type": "object"
+}

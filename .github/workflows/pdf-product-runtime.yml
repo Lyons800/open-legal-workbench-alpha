@@ -1,0 +1,203 @@
+name: Product PDF runtime consumption
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pdf-product-runtime-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  native:
+    if: github.event.repository.private
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1
+        with:
+          node-version-file: .node-version
+      - name: Locked ephemeral build dependencies without lifecycle scripts
+        run: |
+          npm install --global pnpm@10.20.0 --ignore-scripts
+          pnpm install --frozen-lockfile --ignore-scripts
+          pnpm build
+      - name: Candidate-free context and transport guards
+        run: |
+          node --test ops/self-host/pdf-runtime/context.test.mjs
+          python3 -I -S -B ops/self-host/pdf-runtime/test_context_archive.py
+      - name: Existing scoped native prerequisites
+        run: |
+          sudo apt-get update
+          sudo apt-get install --yes bubblewrap apparmor-profiles
+          if [ -f /sys/module/apparmor/parameters/enabled ] && [ "$(cat /sys/module/apparmor/parameters/enabled)" = Y ]; then
+            sudo install -m 0644 /usr/share/apparmor/extra-profiles/bwrap-userns-restrict /etc/apparmor.d/bwrap-userns-restrict
+            sudo apparmor_parser -r /etc/apparmor.d/bwrap-userns-restrict
+          fi
+      - name: Exact wheel transport without pip or resolver
+        run: |
+          mkdir -p .artifacts/pdf-product-runtime
+          python3 -I -S -B - <<'PYTHON'
+          import hashlib,json,pathlib,urllib.request
+          item=json.loads(pathlib.Path('services/documents/pdf/package-lock.json').read_bytes())['package']
+          with urllib.request.urlopen(item['url'],timeout=30) as response:
+              raw=response.read(441184)
+          if len(raw)!=441183 or hashlib.sha256(raw).hexdigest()!='50c057d2928b337757944aff50d9da4f72666381f9f94f3684f490f1380bd3f7':
+              raise ValueError('Pinned wheel transport refused')
+          pathlib.Path('.artifacts/pdf-product-runtime/pypdf.whl').write_bytes(raw)
+          PYTHON
+      - name: Native closure, fixed probe, 28 corpus cases and separate 10 plus 5 controls
+        run: |
+          if ! node scripts/pdf-runtime-assembly.mjs --output "$GITHUB_WORKSPACE/.artifacts/pdf-product-runtime/native" --wheel "$GITHUB_WORKSPACE/.artifacts/pdf-product-runtime/pypdf.whl" --profile native > .artifacts/pdf-product-runtime/native-assembly.json 2> .artifacts/pdf-product-runtime/native-assembly-diagnostic.json; then
+            cat .artifacts/pdf-product-runtime/native-assembly-diagnostic.json
+            exit 1
+          fi
+          configuration="$(python3 -I -S -B -c "import hashlib,pathlib;print(hashlib.sha256(pathlib.Path('.artifacts/pdf-product-runtime/native/configuration.json').read_bytes()).hexdigest())")"
+          node scripts/pdf-runtime-acceptance.mjs --runtime "$GITHUB_WORKSPACE/.artifacts/pdf-product-runtime/native" --configuration "$configuration" --profile native --report "$GITHUB_WORKSPACE/.artifacts/pdf-product-runtime/native-factory.json"
+          node scripts/pdf-runtime-original-view.mjs --runtime "$GITHUB_WORKSPACE/.artifacts/pdf-product-runtime/native" --configuration "$configuration" --profile native --report "$GITHUB_WORKSPACE/.artifacts/pdf-product-runtime/native-original-view.json"
+          node scripts/pdf-runtime-controls.mjs --runtime "$GITHUB_WORKSPACE/.artifacts/pdf-product-runtime/native" --configuration "$configuration" --profile native --report "$GITHUB_WORKSPACE/.artifacts/pdf-product-runtime/native-controls.json"
+          node --input-type=module -e "import {pdfOuterInventory} from './ops/self-host/pdf-runtime/outer-inventory.mjs';console.log(JSON.stringify(await pdfOuterInventory()));" > .artifacts/pdf-product-runtime/native-outer-inventory.json
+      - name: Separate allowlisted verified release dependency closure plus PDF overlay
+        run: |
+          node ops/self-host/pdf-runtime/prepare-context.mjs --output "$GITHUB_WORKSPACE/.artifacts/pdf-product-runtime/context" --wheel "$GITHUB_WORKSPACE/.artifacts/pdf-product-runtime/pypdf.whl" > .artifacts/pdf-product-runtime/context-receipt.json
+      - name: Preserve exact modes and contained package symlinks in a bounded capsule
+        run: |
+          python3 -I -S -B ops/self-host/pdf-runtime/context-archive.py create "$GITHUB_WORKSPACE/.artifacts/pdf-product-runtime/context" "$GITHUB_WORKSPACE/.artifacts/pdf-product-runtime/context.tar.gz" - > .artifacts/pdf-product-runtime/context.tar.gz.sha256
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        if: always()
+        with:
+          name: pdf-product-context
+          path: |
+            .artifacts/pdf-product-runtime/context.tar.gz
+            .artifacts/pdf-product-runtime/context.tar.gz.sha256
+            .artifacts/pdf-product-runtime/native-factory.json
+            .artifacts/pdf-product-runtime/native-assembly.json
+            .artifacts/pdf-product-runtime/native-assembly-diagnostic.json
+            .artifacts/pdf-product-runtime/native-original-view.json
+            .artifacts/pdf-product-runtime/native/configuration.json
+            .artifacts/pdf-product-runtime/native-controls.json
+            .artifacts/pdf-product-runtime/native-outer-inventory.json
+            .artifacts/pdf-product-runtime/context-receipt.json
+          retention-days: 1
+          if-no-files-found: error
+
+  image:
+    needs: native
+    if: github.event.repository.private
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
+        with:
+          name: pdf-product-context
+          path: .artifacts/pdf-product-runtime
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1
+        with:
+          node-version-file: .node-version
+      - name: Verify exact transferred context, then build separate pinned PDF image
+        run: |
+          python3 -I -S -B ops/self-host/pdf-runtime/context-archive.py extract "$GITHUB_WORKSPACE/.artifacts/pdf-product-runtime/context.tar.gz" "$GITHUB_WORKSPACE/.artifacts/pdf-product-runtime/context" "$(cat .artifacts/pdf-product-runtime/context.tar.gz.sha256)"
+          node --input-type=module -e "import {verifyPdfBuildContext} from './ops/self-host/pdf-runtime/verify-context.mjs';await verifyPdfBuildContext(process.cwd()+'/.artifacts/pdf-product-runtime/context',process.argv[1]);" "$(git rev-parse HEAD)"
+          python3 scripts/container-apt-cache.py --cache "$RUNNER_TEMP/legal-debian-apt" build \
+            --context .artifacts/pdf-product-runtime/context --source-commit "$(git rev-parse HEAD)" \
+            --iidfile .artifacts/pdf-product-runtime/image-id
+          docker image save --output .artifacts/pdf-product-runtime/image.tar "$(cat .artifacts/pdf-product-runtime/image-id)"
+          sha256sum .artifacts/pdf-product-runtime/image.tar > .artifacts/pdf-product-runtime/image.tar.sha256
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: pdf-product-image
+          path: |
+            .artifacts/pdf-product-runtime/image.tar
+            .artifacts/pdf-product-runtime/image.tar.sha256
+            .artifacts/pdf-product-runtime/image-id
+            .artifacts/pdf-product-runtime/native-factory.json
+            .artifacts/pdf-product-runtime/native-original-view.json
+            .artifacts/pdf-product-runtime/native/configuration.json
+            .artifacts/pdf-product-runtime/native-controls.json
+            .artifacts/pdf-product-runtime/native-outer-inventory.json
+            .artifacts/pdf-product-runtime/context-receipt.json
+          compression-level: 0
+          retention-days: 1
+          if-no-files-found: error
+
+  fresh-container:
+    needs: image
+    if: github.event.repository.private
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
+        with:
+          name: pdf-product-image
+          path: .artifacts/pdf-product-runtime
+      - name: Exact saved image under scoped outer policy and32MiB controller-only transport tmpfs
+        run: |
+          sha256sum --check .artifacts/pdf-product-runtime/image.tar.sha256
+          python3 -I -S -B - <<'PYTHON'
+          import pathlib,re
+          raw=pathlib.Path('.artifacts/pdf-product-runtime/image-id').read_bytes()
+          if not re.fullmatch(b'sha256:[a-f0-9]{64}'+bytes([10])+b'?',raw):
+              raise ValueError('Exact image selector refused')
+          PYTHON
+          docker image load --input .artifacts/pdf-product-runtime/image.tar
+          test "$(docker image inspect --format '{{.Id}}' "$(cat .artifacts/pdf-product-runtime/image-id)")" = "$(cat .artifacts/pdf-product-runtime/image-id)"
+          test "$(docker image inspect --format '{{index .Config.Labels "org.opencontainers.image.revision"}}' "$(cat .artifacts/pdf-product-runtime/image-id)")" = "$(git rev-parse HEAD)"
+          test "$(cat /sys/module/apparmor/parameters/enabled)" = Y
+          sudo apparmor_parser --replace --skip-cache ops/self-host/container/security/apparmor.profile
+          sudo grep -F 'legal-workbench-container-v1 (enforce)' /sys/kernel/security/apparmor/profiles
+          docker run --pull=never --rm --init --network none --ipc private --cgroupns private --user 10001:10001 --read-only --cap-drop ALL --security-opt no-new-privileges:true --security-opt "seccomp=$GITHUB_WORKSPACE/ops/self-host/container/security/seccomp.json" --security-opt apparmor=legal-workbench-container-v1 --pids-limit 128 --memory 512m --memory-swap 512m --cpus 1 --tmpfs /tmp:rw,noexec,nosuid,nodev,size=33554432,mode=1777 "$(cat .artifacts/pdf-product-runtime/image-id)" > .artifacts/pdf-product-runtime/container-report.json
+      - name: Compare actual native and fresh-container semantics
+        run: |
+          python3 -I -S -B - <<'PYTHON'
+          import json,pathlib
+          root=pathlib.Path('.artifacts/pdf-product-runtime')
+          native=json.loads((root/'native-factory.json').read_bytes())
+          controls=json.loads((root/'native-controls.json').read_bytes())
+          originalviews=json.loads((root/'native-original-view.json').read_bytes())
+          container=json.loads((root/'container-report.json').read_bytes())
+          import subprocess
+          if container['sourceCommit']!=subprocess.check_output(['git','rev-parse','HEAD'],text=True).strip():
+              raise ValueError('Container source identity divergence')
+          if not container['accepted'] or native['failures'] or controls['failures'] or originalviews['failures']:
+              raise ValueError('Product PDF runtime failed')
+          factory=lambda value:{(r['corpus'],r['id']):r['actual'] for r in value['results'] if r['accepted']}
+          constructors=lambda value:{r['id']:r['outcome']['value'] for r in value['results'] if r['id'].startswith('constructor:') and r['accepted']}
+          if len(factory(native))!=28 or factory(native)!=factory(container['factory']['report']):
+              raise ValueError('Product PDF semantic divergence')
+          if len(constructors(controls))!=4 or constructors(controls)!=constructors(container['controls']['report']):
+              raise ValueError('Actual product constructor divergence')
+          views=lambda value:{r['kind']:{k:r.get(k) for k in ('accepted','error','callerPropertyReads','inputSha256','textSha256','sourceMutatedImmediatelyAfterCall')} for r in value['results']}
+          if len(views(originalviews))!=5 or views(originalviews)!=views(container['originalView']['report']):
+              raise ValueError('Original-view ownership divergence')
+          print(json.dumps({'factoryCases':28,'constructorControls':4,'resourceControls':6,'originalViewControls':5,'scope':'actual runtime only; no product admission'}))
+          PYTHON
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        if: always()
+        with:
+          name: pdf-product-reports
+          path: |
+            .artifacts/pdf-product-runtime/container-report.json
+            .artifacts/pdf-product-runtime/image-id
+            .artifacts/pdf-product-runtime/image.tar.sha256
+            .artifacts/pdf-product-runtime/native-factory.json
+            .artifacts/pdf-product-runtime/native-original-view.json
+            .artifacts/pdf-product-runtime/native/configuration.json
+            .artifacts/pdf-product-runtime/native-controls.json
+            .artifacts/pdf-product-runtime/native-outer-inventory.json
+            .artifacts/pdf-product-runtime/context-receipt.json
+          retention-days: 1
+          if-no-files-found: error

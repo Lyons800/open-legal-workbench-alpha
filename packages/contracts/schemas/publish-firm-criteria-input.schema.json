@@ -1,0 +1,50 @@
+{
+  "$id": "urn:open-legal-workbench:publish-firm-criteria-input:1",
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "additionalProperties": false,
+  "properties": {
+    "authorshipAttested": { "const": true, "type": "boolean" },
+    "criteria": {
+      "items": { "$ref": "urn:open-legal-workbench:review-table-criterion:1" },
+      "maxItems": 10,
+      "minItems": 1,
+      "type": "array"
+    },
+    "instructions": {
+      "maxLength": 4000,
+      "pattern": "^[^\\u0000\\uD800-\\uDFFF]*$",
+      "type": "string"
+    },
+    "itemId": { "format": "uuid", "type": "string" },
+    "operationId": { "format": "uuid", "type": "string" },
+    "permissionStatement": {
+      "maxLength": 2000,
+      "minLength": 1,
+      "pattern": "^(?=[\\s\\S]*\\S)[^\\u0000\\uD800-\\uDFFF]*$",
+      "type": "string"
+    },
+    "provenance": {
+      "maxLength": 2000,
+      "minLength": 1,
+      "pattern": "^(?=[\\s\\S]*\\S)[^\\u0000\\uD800-\\uDFFF]*$",
+      "type": "string"
+    },
+    "title": {
+      "maxLength": 200,
+      "minLength": 1,
+      "pattern": "^(?=[\\s\\S]*\\S)[^\\u0000\\uD800-\\uDFFF]*$",
+      "type": "string"
+    }
+  },
+  "required": [
+    "itemId",
+    "operationId",
+    "title",
+    "instructions",
+    "provenance",
+    "permissionStatement",
+    "criteria",
+    "authorshipAttested"
+  ],
+  "type": "object"
+}

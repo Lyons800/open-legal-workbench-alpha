@@ -1,0 +1,67 @@
+{
+  "$id": "urn:open-legal-workbench:proposal-binding-projection:1",
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "additionalProperties": false,
+  "properties": {
+    "extraction": {
+      "additionalProperties": false,
+      "properties": {
+        "extractorId": { "const": "open-legal-workbench-stdlib-text", "type": "string" },
+        "extractorVersion": { "const": "1.0.0", "type": "string" },
+        "normalizedText": { "maxLength": 2097152, "type": "string" },
+        "warnings": {
+          "items": { "pattern": "^[A-Z_]{1,128}$", "type": "string" },
+          "maxItems": 32,
+          "type": "array"
+        }
+      },
+      "required": ["normalizedText", "warnings", "extractorId", "extractorVersion"],
+      "type": "object"
+    },
+    "inputSha256": { "pattern": "^[a-f0-9]{64}$", "type": "string" },
+    "profileId": { "const": "stdlib-main-single-run-v1", "type": "string" },
+    "profileSha256": {
+      "const": "c49e995a15f7ff4ac74a91c6cbfa9dfc4a86bfc58bbe0a3ab0bb2980b1e6a1ea",
+      "type": "string"
+    },
+    "schemaVersion": { "const": 1, "type": "number" },
+    "selection": {
+      "anyOf": [
+        {
+          "additionalProperties": false,
+          "properties": {
+            "paragraphText": { "maxLength": 65536, "type": "string" },
+            "status": { "const": "resolved", "type": "string" },
+            "target": { "$ref": "urn:open-legal-workbench:proposal-binding-target:1" }
+          },
+          "required": ["status", "target", "paragraphText"],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "reason": {
+              "anyOf": [
+                { "const": "protected_document", "type": "string" },
+                { "const": "unsupported_target", "type": "string" },
+                { "const": "generated_boundary", "type": "string" }
+              ]
+            },
+            "status": { "const": "unsupported", "type": "string" }
+          },
+          "required": ["status", "reason"],
+          "type": "object"
+        }
+      ]
+    }
+  },
+  "required": [
+    "schemaVersion",
+    "profileId",
+    "profileSha256",
+    "inputSha256",
+    "extraction",
+    "selection"
+  ],
+  "type": "object"
+}

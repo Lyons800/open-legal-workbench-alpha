@@ -1,0 +1,13 @@
+{
+  "$id": "urn:open-legal-workbench:matter-conversation-source-envelope:1",
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "additionalProperties": false,
+  "properties": {
+    "conversationId": { "format": "uuid", "type": "string" },
+    "planSha256": { "pattern": "^[a-f0-9]{64}$", "type": "string" },
+    "source": { "$ref": "urn:open-legal-workbench:matter-conversation-source-response:1" },
+    "turnId": { "format": "uuid", "type": "string" }
+  },
+  "required": ["source", "conversationId", "turnId", "planSha256"],
+  "type": "object"
+}

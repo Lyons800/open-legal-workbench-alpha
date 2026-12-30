@@ -1,0 +1,19 @@
+{
+  "$id": "urn:open-legal-workbench:create-matter-input:1",
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "additionalProperties": false,
+  "properties": {
+    "jurisdiction": {
+      "anyOf": [
+        { "const": "england-wales", "type": "string" },
+        { "const": "scotland", "type": "string" },
+        { "const": "northern-ireland", "type": "string" },
+        { "const": "ireland", "type": "string" }
+      ]
+    },
+    "reference": { "maxLength": 80, "minLength": 1, "type": "string" },
+    "title": { "maxLength": 180, "minLength": 1, "type": "string" }
+  },
+  "required": ["reference", "title", "jurisdiction"],
+  "type": "object"
+}

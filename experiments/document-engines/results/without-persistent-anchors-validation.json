@@ -1,0 +1,3128 @@
+{
+  "schemaVersion": 1,
+  "validator": "Docxodus14.2.0 OpenXML SDK Office2019 deliverable validation; candidate-supplied, not independent Word validation",
+  "records": [
+    {
+      "fixture": "01-plain",
+      "analysisCompleted": true,
+      "checks": [
+        {
+          "check": "deliverable.package_manifest",
+          "status": "completed",
+          "findingCount": 0,
+          "diagnostic": null
+        },
+        {
+          "check": "deliverable.open_xml",
+          "status": "completed",
+          "findingCount": 0,
+          "diagnostic": "fileFormatVersion=Office2019"
+        },
+        {
+          "check": "deliverable.wordprocessing_closure",
+          "status": "completed",
+          "findingCount": 0,
+          "diagnostic": null
+        },
+        {
+          "check": "deliverable.workflow_and_revision_registry",
+          "status": "completed",
+          "findingCount": 0,
+          "diagnostic": null
+        },
+        {
+          "check": "companion_artifacts",
+          "status": "completed",
+          "findingCount": 0,
+          "diagnostic": null
+        }
+      ],
+      "findings": [],
+      "allFindingCodes": []
+    },
+    {
+      "fixture": "02-styles",
+      "analysisCompleted": true,
+      "checks": [
+        {
+          "check": "deliverable.package_manifest",
+          "status": "completed",
+          "findingCount": 0,
+          "diagnostic": null
+        },
+        {
+          "check": "deliverable.open_xml",
+          "status": "completed",
+          "findingCount": 0,
+          "diagnostic": "fileFormatVersion=Office2019"
+        },
+        {
+          "check": "deliverable.wordprocessing_closure",
+          "status": "completed",
+          "findingCount": 0,
+          "diagnostic": null
+        },
+        {
+          "check": "deliverable.workflow_and_revision_registry",
+          "status": "completed",
+          "findingCount": 0,
+          "diagnostic": null
+        },
+        {
+          "check": "companion_artifacts",
+          "status": "completed",
+          "findingCount": 0,
+          "diagnostic": null
+        }
+      ],
+      "findings": [],
+      "allFindingCodes": []
+    },
+    {
+      "fixture": "03-split-runs",
+      "analysisCompleted": true,
+      "checks": [
+        {
+          "check": "deliverable.package_manifest",
+          "status": "completed",
+          "findingCount": 0,
+          "diagnostic": null
+        },
+        {
+          "check": "deliverable.open_xml",
+          "status": "completed",
+          "findingCount": 0,
+          "diagnostic": "fileFormatVersion=Office2019"
+        },
+        {
+          "check": "deliverable.wordprocessing_closure",
+          "status": "completed",
+          "findingCount": 0,
+          "diagnostic": null
+        },
+        {
+          "check": "deliverable.workflow_and_revision_registry",
+          "status": "completed",
+          "findingCount": 0,
+          "diagnostic": null
+        },
+        {
+          "check": "companion_artifacts",
+          "status": "completed",
+          "findingCount": 0,
+          "diagnostic": null
+        }
+      ],
+      "findings": [],
+      "allFindingCodes": []
+    },
+    {
+      "fixture": "04-unicode-composed",
+      "analysisCompleted": true,
+      "checks": [
+        {
+          "check": "deliverable.package_manifest",
+          "status": "completed",
+          "findingCount": 0,
+          "diagnostic": null
+        },
+        {
+          "check": "deliverable.open_xml",
+          "status": "completed",
+          "findingCount": 0,
+          "diagnostic": "fileFormatVersion=Office2019"
+        },
+        {
+          "check": "deliverable.wordprocessing_closure",
+          "status": "completed",
+          "findingCount": 0,
+          "diagnostic": null
+        },
+        {
+          "check": "deliverable.workflow_and_revision_registry",
+          "status": "completed",
+          "findingCount": 0,
+          "diagnostic": null
+        },
+        {
+          "check": "companion_artifacts",
+          "status": "completed",
+          "findingCount": 0,
+          "diagnostic": null
+        }
+      ],
+      "findings": [],
+      "allFindingCodes": []
+    },
+    {
+      "fixture": "05-unicode-decomposed",
+      "analysisCompleted": true,
+      "checks": [
+        {
+          "check": "deliverable.package_manifest",
+          "status": "completed",
+          "findingCount": 0,
+          "diagnostic": null
+        },
+        {
+          "check": "deliverable.open_xml",
+          "status": "completed",
+          "findingCount": 0,
+          "diagnostic": "fileFormatVersion=Office2019"
+        },
+        {
+          "check": "deliverable.wordprocessing_closure",
+          "status": "completed",
+          "findingCount": 0,
+          "diagnostic": null
+        },
+        {
+          "check": "deliverable.workflow_and_revision_registry",
+          "status": "completed",
+          "findingCount": 0,
+          "diagnostic": null
+        },
+        {
+          "check": "companion_artifacts",
+          "status": "completed",
+          "findingCount": 0,
+          "diagnostic": null
+        }
+      ],
+      "findings": [],
+      "allFindingCodes": []
+    },
+    {
+      "fixture": "06-emoji-rtl",
+      "analysisCompleted": true,
+      "checks": [
+        {
+          "check": "deliverable.package_manifest",
+          "status": "completed",
+          "findingCount": 0,
+          "diagnostic": null
+        },
+        {
+          "check": "deliverable.open_xml",
+          "status": "completed",
+          "findingCount": 0,
+          "diagnostic": "fileFormatVersion=Office2019"
+        },
+        {
+          "check": "deliverable.wordprocessing_closure",
+          "status": "completed",
+          "findingCount": 0,
+          "diagnostic": null
+        },
+        {
+          "check": "deliverable.workflow_and_revision_registry",
+          "status": "completed",
+          "findingCount": 0,
+          "diagnostic": null
+        },
+        {
+          "check": "companion_artifacts",
+          "status": "completed",
+          "findingCount": 0,
+          "diagnostic": null
+        }
+      ],
+      "findings": [],
+      "allFindingCodes": []
+    },
+    {
+      "fixture": "07-table",
+      "analysisCompleted": true,
+      "checks": [
+        {
+          "check": "deliverable.package_manifest",
+          "status": "completed",
+          "findingCount": 0,
+          "diagnostic": null
+        },
+        {
+          "check": "deliverable.open_xml",
+          "status": "completed",
+          "findingCount": 0,
+          "diagnostic": "fileFormatVersion=Office2019"
+        },
+        {
+          "check": "deliverable.wordprocessing_closure",
+          "status": "completed",
+          "findingCount": 0,
+          "diagnostic": null
+        },
+        {
+          "check": "deliverable.workflow_and_revision_registry",
+          "status": "completed",
+          "findingCount": 0,
+          "diagnostic": null
+        },
+        {
+          "check": "companion_artifacts",
+          "status": "completed",
+          "findingCount": 0,
+          "diagnostic": null
+        }
+      ],
+      "findings": [],
+      "allFindingCodes": []
+    },
+    {
+      "fixture": "08-merged-table",
+      "analysisCompleted": true,
+      "checks": [
+        {
+          "check": "deliverable.package_manifest",
+          "status": "completed",
+          "findingCount": 0,
+          "diagnostic": null
+        },
+        {
+          "check": "deliverable.open_xml",
+          "status": "completed",
+          "findingCount": 0,
+          "diagnostic": "fileFormatVersion=Office2019"
+        },
+        {
+          "check": "deliverable.wordprocessing_closure",
+          "status": "completed",
+          "findingCount": 0,
+          "diagnostic": null
+        },
+        {
+          "check": "deliverable.workflow_and_revision_registry",
+          "status": "completed",
+          "findingCount": 0,
+          "diagnostic": null
+        },
+        {
+          "check": "companion_artifacts",
+          "status": "completed",
+          "findingCount": 0,
+          "diagnostic": null
+        }
+      ],
+      "findings": [],
+      "allFindingCodes": []
+    },
+    {
+      "fixture": "09-nested-table",
+      "analysisCompleted": true,
+      "checks": [
+        {
+          "check": "deliverable.package_manifest",
+          "status": "completed",
+          "findingCount": 0,
+          "diagnostic": null
+        },
+        {
+          "check": "deliverable.open_xml",
+          "status": "completed",
+          "findingCount": 0,
+          "diagnostic": "fileFormatVersion=Office2019"
+        },
+        {
+          "check": "deliverable.wordprocessing_closure",
+          "status": "completed",
+          "findingCount": 0,
+          "diagnostic": null
+        },
+        {
+          "check": "deliverable.workflow_and_revision_registry",
+          "status": "completed",
+          "findingCount": 0,
+          "diagnostic": null
+        },
+        {
+          "check": "companion_artifacts",
+          "status": "completed",
+          "findingCount": 0,
+          "diagnostic": null
+        }
+      ],
+      "findings": [],
+      "allFindingCodes": []
+    },
+    {
+      "fixture": "10-decimal-numbering",
+      "analysisCompleted": true,
+      "checks": [
+        {
+          "check": "deliverable.package_manifest",
+          "status": "completed",
+          "findingCount": 0,
+          "diagnostic": null
+        },
+        {
+          "check": "deliverable.open_xml",
+          "status": "completed",
+          "findingCount": 0,
+          "diagnostic": "fileFormatVersion=Office2019"
+        },
+        {
+          "check": "deliverable.wordprocessing_closure",
+          "status": "completed",
+          "findingCount": 0,
+          "diagnostic": null
+        },
+        {
+          "check": "deliverable.workflow_and_revision_registry",
+          "status": "completed",
+          "findingCount": 0,
+          "diagnostic": null
+        },
+        {
+          "check": "companion_artifacts",
+          "status": "completed",
+          "findingCount": 0,
+          "diagnostic": null
+        }
+      ],
+      "findings": [],
+      "allFindingCodes": []
+    },
+    {
+      "fixture": "11-multilevel-numbering",
+      "analysisCompleted": true,
+      "checks": [
+        {
+          "check": "deliverable.package_manifest",
+          "status": "completed",
+          "findingCount": 0,
+          "diagnostic": null
+        },
+        {
+          "check": "deliverable.open_xml",
+          "status": "completed",
+          "findingCount": 0,
+          "diagnostic": "fileFormatVersion=Office2019"
+        },
+        {
+          "check": "deliverable.wordprocessing_closure",
+          "status": "completed",
+          "findingCount": 0,
+          "diagnostic": null
+        },
+        {
+          "check": "deliverable.workflow_and_revision_registry",
+          "status": "completed",
+          "findingCount": 0,
+          "diagnostic": null
+        },
+        {
+          "check": "companion_artifacts",
+          "status": "completed",
+          "findingCount": 0,
+          "diagnostic": null
+        }
+      ],
+      "findings": [],
+      "allFindingCodes": []
+    },
+    {
+      "fixture": "12-header",
+      "analysisCompleted": true,
+      "checks": [
+        {
+          "check": "deliverable.package_manifest",
+          "status": "completed",
+          "findingCount": 0,
+          "diagnostic": null
+        },
+        {
+          "check": "deliverable.open_xml",
+          "status": "completed",
+          "findingCount": 0,
+          "diagnostic": "fileFormatVersion=Office2019"
+        },
+        {
+          "check": "deliverable.wordprocessing_closure",
+          "status": "completed",
+          "findingCount": 0,
+          "diagnostic": null
+        },
+        {
+          "check": "deliverable.workflow_and_revision_registry",
+          "status": "completed",
+          "findingCount": 0,
+          "diagnostic": null
+        },
+        {
+          "check": "companion_artifacts",
+          "status": "completed",
+          "findingCount": 0,
+          "diagnostic": null
+        }
+      ],
+      "findings": [],
+      "allFindingCodes": []
+    },
+    {
+      "fixture": "13-footer",
+      "analysisCompleted": true,
+      "checks": [
+        {
+          "check": "deliverable.package_manifest",
+          "status": "completed",
+          "findingCount": 0,
+          "diagnostic": null
+        },
+        {
+          "check": "deliverable.open_xml",
+          "status": "completed",
+          "findingCount": 0,
+          "diagnostic": "fileFormatVersion=Office2019"
+        },
+        {
+          "check": "deliverable.wordprocessing_closure",
+          "status": "completed",
+          "findingCount": 0,
+          "diagnostic": null
+        },
+        {
+          "check": "deliverable.workflow_and_revision_registry",
+          "status": "completed",
+          "findingCount": 0,
+          "diagnostic": null
+        },
+        {
+          "check": "companion_artifacts",
+          "status": "completed",
+          "findingCount": 0,
+          "diagnostic": null
+        }
+      ],
+      "findings": [],
+      "allFindingCodes": []
+    },
+    {
+      "fixture": "14-footnotes",
+      "analysisCompleted": true,
+      "checks": [
+        {
+          "check": "deliverable.package_manifest",
+          "status": "completed",
+          "findingCount": 0,
+          "diagnostic": null
+        },
+        {
+          "check": "deliverable.open_xml",
+          "status": "completed",
+          "findingCount": 0,
+          "diagnostic": "fileFormatVersion=Office2019"
+        },
+        {
+          "check": "deliverable.wordprocessing_closure",
+          "status": "completed",
+          "findingCount": 0,
+          "diagnostic": null
+        },
+        {
+          "check": "deliverable.workflow_and_revision_registry",
+          "status": "completed",
+          "findingCount": 0,
+          "diagnostic": null
+        },
+        {
+          "check": "companion_artifacts",
+          "status": "completed",
+          "findingCount": 0,
+          "diagnostic": null
+        }
+      ],
+      "findings": [],
+      "allFindingCodes": []
+    },
+    {
+      "fixture": "15-endnotes",
+      "analysisCompleted": true,
+      "checks": [
+        {
+          "check": "deliverable.package_manifest",
+          "status": "completed",
+          "findingCount": 0,
+          "diagnostic": null
+        },
+        {
+          "check": "deliverable.open_xml",
+          "status": "completed",
+          "findingCount": 0,
+          "diagnostic": "fileFormatVersion=Office2019"
+        },
+        {
+          "check": "deliverable.wordprocessing_closure",
+          "status": "completed",
+          "findingCount": 0,
+          "diagnostic": null
+        },
+        {
+          "check": "deliverable.workflow_and_revision_registry",
+          "status": "completed",
+          "findingCount": 0,
+          "diagnostic": null
+        },
+        {
+          "check": "companion_artifacts",
+          "status": "completed",
+          "findingCount": 0,
+          "diagnostic": null
+        }
+      ],
+      "findings": [],
+      "allFindingCodes": []
+    },
+    {
+      "fixture": "16-one-comment",
+      "analysisCompleted": true,
+      "checks": [
+        {
+          "check": "deliverable.package_manifest",
+          "status": "completed",
+          "findingCount": 0,
+          "diagnostic": null
+        },
+        {
+          "check": "deliverable.open_xml",
+          "status": "completed",
+          "findingCount": 0,
+          "diagnostic": "fileFormatVersion=Office2019"
+        },
+        {
+          "check": "deliverable.wordprocessing_closure",
+          "status": "completed",
+          "findingCount": 0,
+          "diagnostic": null
+        },
+        {
+          "check": "deliverable.workflow_and_revision_registry",
+          "status": "completed",
+          "findingCount": 0,
+          "diagnostic": null
+        },
+        {
+          "check": "companion_artifacts",
+          "status": "completed",
+          "findingCount": 0,
+          "diagnostic": null
+        }
+      ],
+      "findings": [],
+      "allFindingCodes": []
+    },
+    {
+      "fixture": "17-reviewer-comments",
+      "analysisCompleted": true,
+      "checks": [
+        {
+          "check": "deliverable.package_manifest",
+          "status": "completed",
+          "findingCount": 0,
+          "diagnostic": null
+        },
+        {
+          "check": "deliverable.open_xml",
+          "status": "completed",
+          "findingCount": 0,
+          "diagnostic": "fileFormatVersion=Office2019"
+        },
+        {
+          "check": "deliverable.wordprocessing_closure",
+          "status": "completed",
+          "findingCount": 0,
+          "diagnostic": null
+        },
+        {
+          "check": "deliverable.workflow_and_revision_registry",
+          "status": "completed",
+          "findingCount": 0,
+          "diagnostic": null
+        },
+        {
+          "check": "companion_artifacts",
+          "status": "completed",
+          "findingCount": 0,
+          "diagnostic": null
+        }
+      ],
+      "findings": [],
+      "allFindingCodes": []
+    },
+    {
+      "fixture": "18-insertion",
+      "analysisCompleted": true,
+      "checks": [
+        {
+          "check": "deliverable.package_manifest",
+          "status": "completed",
+          "findingCount": 0,
+          "diagnostic": null
+        },
+        {
+          "check": "deliverable.open_xml",
+          "status": "completed",
+          "findingCount": 0,
+          "diagnostic": "fileFormatVersion=Office2019"
+        },
+        {
+          "check": "deliverable.wordprocessing_closure",
+          "status": "completed",
+          "findingCount": 0,
+          "diagnostic": null
+        },
+        {
+          "check": "deliverable.workflow_and_revision_registry",
+          "status": "completed",
+          "findingCount": 0,
+          "diagnostic": null
+        },
+        {
+          "check": "companion_artifacts",
+          "status": "completed",
+          "findingCount": 0,
+          "diagnostic": null
+        }
+      ],
+      "findings": [],
+      "allFindingCodes": []
+    },
+    {
+      "fixture": "19-deletion",
+      "analysisCompleted": true,
+      "checks": [
+        {
+          "check": "deliverable.package_manifest",
+          "status": "completed",
+          "findingCount": 0,
+          "diagnostic": null
+        },
+        {
+          "check": "deliverable.open_xml",
+          "status": "completed",
+          "findingCount": 0,
+          "diagnostic": "fileFormatVersion=Office2019"
+        },
+        {
+          "check": "deliverable.wordprocessing_closure",
+          "status": "completed",
+          "findingCount": 0,
+          "diagnostic": null
+        },
+        {
+          "check": "deliverable.workflow_and_revision_registry",
+          "status": "completed",
+          "findingCount": 0,
+          "diagnostic": null
+        },
+        {
+          "check": "companion_artifacts",
+          "status": "completed",
+          "findingCount": 0,
+          "diagnostic": null
+        }
+      ],
+      "findings": [],
+      "allFindingCodes": []
+    },
+    {
+      "fixture": "20-reviewer-revisions",
+      "analysisCompleted": true,
+      "checks": [
+        {
+          "check": "deliverable.package_manifest",
+          "status": "completed",
+          "findingCount": 0,
+          "diagnostic": null
+        },
+        {
+          "check": "deliverable.open_xml",
+          "status": "completed",
+          "findingCount": 0,
+          "diagnostic": "fileFormatVersion=Office2019"
+        },
+        {
+          "check": "deliverable.wordprocessing_closure",
+          "status": "completed",
+          "findingCount": 0,
+          "diagnostic": null
+        },
+        {
+          "check": "deliverable.workflow_and_revision_registry",
+          "status": "completed",
+          "findingCount": 0,
+          "diagnostic": null
+        },
+        {
+          "check": "companion_artifacts",
+          "status": "completed",
+          "findingCount": 0,
+          "diagnostic": null
+        }
+      ],
+      "findings": [],
+      "allFindingCodes": []
+    },
+    {
+      "fixture": "21-move-pair",
+      "analysisCompleted": true,
+      "checks": [
+        {
+          "check": "deliverable.package_manifest",
+          "status": "completed",
+          "findingCount": 0,
+          "diagnostic": null
+        },
+        {
+          "check": "deliverable.open_xml",
+          "status": "completed",
+          "findingCount": 0,
+          "diagnostic": "fileFormatVersion=Office2019"
+        },
+        {
+          "check": "deliverable.wordprocessing_closure",
+          "status": "completed",
+          "findingCount": 0,
+          "diagnostic": null
+        },
+        {
+          "check": "deliverable.workflow_and_revision_registry",
+          "status": "completed",
+          "findingCount": 0,
+          "diagnostic": null
+        },
+        {
+          "check": "companion_artifacts",
+          "status": "completed",
+          "findingCount": 0,
+          "diagnostic": null
+        }
+      ],
+      "findings": [],
+      "allFindingCodes": []
+    },
+    {
+      "fixture": "22-simple-field",
+      "analysisCompleted": true,
+      "checks": [
+        {
+          "check": "deliverable.package_manifest",
+          "status": "completed",
+          "findingCount": 0,
+          "diagnostic": null
+        },
+        {
+          "check": "deliverable.open_xml",
+          "status": "completed",
+          "findingCount": 0,
+          "diagnostic": "fileFormatVersion=Office2019"
+        },
+        {
+          "check": "deliverable.wordprocessing_closure",
+          "status": "completed",
+          "findingCount": 0,
+          "diagnostic": null
+        },
+        {
+          "check": "deliverable.workflow_and_revision_registry",
+          "status": "completed",
+          "findingCount": 0,
+          "diagnostic": null
+        },
+        {
+          "check": "companion_artifacts",
+          "status": "completed",
+          "findingCount": 0,
+          "diagnostic": null
+        }
+      ],
+      "findings": [],
+      "allFindingCodes": []
+    },
+    {
+      "fixture": "23-complex-field",
+      "analysisCompleted": true,
+      "checks": [
+        {
+          "check": "deliverable.package_manifest",
+          "status": "completed",
+          "findingCount": 0,
+          "diagnostic": null
+        },
+        {
+          "check": "deliverable.open_xml",
+          "status": "completed",
+          "findingCount": 0,
+          "diagnostic": "fileFormatVersion=Office2019"
+        },
+        {
+          "check": "deliverable.wordprocessing_closure",
+          "status": "completed",
+          "findingCount": 0,
+          "diagnostic": null
+        },
+        {
+          "check": "deliverable.workflow_and_revision_registry",
+          "status": "completed",
+          "findingCount": 0,
+          "diagnostic": null
+        },
+        {
+          "check": "companion_artifacts",
+          "status": "completed",
+          "findingCount": 0,
+          "diagnostic": null
+        }
+      ],
+      "findings": [],
+      "allFindingCodes": []
+    },
+    {
+      "fixture": "24-bookmark",
+      "analysisCompleted": true,
+      "checks": [
+        {
+          "check": "deliverable.package_manifest",
+          "status": "completed",
+          "findingCount": 0,
+          "diagnostic": null
+        },
+        {
+          "check": "deliverable.open_xml",
+          "status": "completed",
+          "findingCount": 0,
+          "diagnostic": "fileFormatVersion=Office2019"
+        },
+        {
+          "check": "deliverable.wordprocessing_closure",
+          "status": "completed",
+          "findingCount": 0,
+          "diagnostic": null
+        },
+        {
+          "check": "deliverable.workflow_and_revision_registry",
+          "status": "completed",
+          "findingCount": 0,
+          "diagnostic": null
+        },
+        {
+          "check": "companion_artifacts",
+          "status": "completed",
+          "findingCount": 0,
+          "diagnostic": null
+        }
+      ],
+      "findings": [],
+      "allFindingCodes": []
+    },
+    {
+      "fixture": "25-external-hyperlink",
+      "analysisCompleted": true,
+      "checks": [
+        {
+          "check": "deliverable.package_manifest",
+          "status": "completed",
+          "findingCount": 0,
+          "diagnostic": null
+        },
+        {
+          "check": "deliverable.open_xml",
+          "status": "completed",
+          "findingCount": 0,
+          "diagnostic": "fileFormatVersion=Office2019"
+        },
+        {
+          "check": "deliverable.wordprocessing_closure",
+          "status": "completed",
+          "findingCount": 0,
+          "diagnostic": null
+        },
+        {
+          "check": "deliverable.workflow_and_revision_registry",
+          "status": "completed",
+          "findingCount": 0,
+          "diagnostic": null
+        },
+        {
+          "check": "companion_artifacts",
+          "status": "completed",
+          "findingCount": 0,
+          "diagnostic": null
+        }
+      ],
+      "findings": [],
+      "allFindingCodes": []
+    },
+    {
+      "fixture": "26-internal-hyperlink",
+      "analysisCompleted": true,
+      "checks": [
+        {
+          "check": "deliverable.package_manifest",
+          "status": "completed",
+          "findingCount": 0,
+          "diagnostic": null
+        },
+        {
+          "check": "deliverable.open_xml",
+          "status": "completed",
+          "findingCount": 0,
+          "diagnostic": "fileFormatVersion=Office2019"
+        },
+        {
+          "check": "deliverable.wordprocessing_closure",
+          "status": "completed",
+          "findingCount": 0,
+          "diagnostic": null
+        },
+        {
+          "check": "deliverable.workflow_and_revision_registry",
+          "status": "completed",
+          "findingCount": 0,
+          "diagnostic": null
+        },
+        {
+          "check": "companion_artifacts",
+          "status": "completed",
+          "findingCount": 0,
+          "diagnostic": null
+        }
+      ],
+      "findings": [],
+      "allFindingCodes": []
+    },
+    {
+      "fixture": "27-content-control",
+      "analysisCompleted": true,
+      "checks": [
+        {
+          "check": "deliverable.package_manifest",
+          "status": "completed",
+          "findingCount": 0,
+          "diagnostic": null
+        },
+        {
+          "check": "deliverable.open_xml",
+          "status": "completed",
+          "findingCount": 0,
+          "diagnostic": "fileFormatVersion=Office2019"
+        },
+        {
+          "check": "deliverable.wordprocessing_closure",
+          "status": "completed",
+          "findingCount": 0,
+          "diagnostic": null
+        },
+        {
+          "check": "deliverable.workflow_and_revision_registry",
+          "status": "completed",
+          "findingCount": 0,
+          "diagnostic": null
+        },
+        {
+          "check": "companion_artifacts",
+          "status": "completed",
+          "findingCount": 0,
+          "diagnostic": null
+        }
+      ],
+      "findings": [],
+      "allFindingCodes": []
+    },
+    {
+      "fixture": "28-tabs-breaks",
+      "analysisCompleted": true,
+      "checks": [
+        {
+          "check": "deliverable.package_manifest",
+          "status": "completed",
+          "findingCount": 0,
+          "diagnostic": null
+        },
+        {
+          "check": "deliverable.open_xml",
+          "status": "completed",
+          "findingCount": 0,
+          "diagnostic": "fileFormatVersion=Office2019"
+        },
+        {
+          "check": "deliverable.wordprocessing_closure",
+          "status": "completed",
+          "findingCount": 0,
+          "diagnostic": null
+        },
+        {
+          "check": "deliverable.workflow_and_revision_registry",
+          "status": "completed",
+          "findingCount": 0,
+          "diagnostic": null
+        },
+        {
+          "check": "companion_artifacts",
+          "status": "completed",
+          "findingCount": 0,
+          "diagnostic": null
+        }
+      ],
+      "findings": [],
+      "allFindingCodes": []
+    },
+    {
+      "fixture": "29-section-break",
+      "analysisCompleted": true,
+      "checks": [
+        {
+          "check": "deliverable.package_manifest",
+          "status": "completed",
+          "findingCount": 0,
+          "diagnostic": null
+        },
+        {
+          "check": "deliverable.open_xml",
+          "status": "completed",
+          "findingCount": 0,
+          "diagnostic": "fileFormatVersion=Office2019"
+        },
+        {
+          "check": "deliverable.wordprocessing_closure",
+          "status": "completed",
+          "findingCount": 0,
+          "diagnostic": null
+        },
+        {
+          "check": "deliverable.workflow_and_revision_registry",
+          "status": "completed",
+          "findingCount": 0,
+          "diagnostic": null
+        },
+        {
+          "check": "companion_artifacts",
+          "status": "completed",
+          "findingCount": 0,
+          "diagnostic": null
+        }
+      ],
+      "findings": [],
+      "allFindingCodes": []
+    },
+    {
+      "fixture": "30-landscape",
+      "analysisCompleted": true,
+      "checks": [
+        {
+          "check": "deliverable.package_manifest",
+          "status": "completed",
+          "findingCount": 0,
+          "diagnostic": null
+        },
+        {
+          "check": "deliverable.open_xml",
+          "status": "completed",
+          "findingCount": 0,
+          "diagnostic": "fileFormatVersion=Office2019"
+        },
+        {
+          "check": "deliverable.wordprocessing_closure",
+          "status": "completed",
+          "findingCount": 0,
+          "diagnostic": null
+        },
+        {
+          "check": "deliverable.workflow_and_revision_registry",
+          "status": "completed",
+          "findingCount": 0,
+          "diagnostic": null
+        },
+        {
+          "check": "companion_artifacts",
+          "status": "completed",
+          "findingCount": 0,
+          "diagnostic": null
+        }
+      ],
+      "findings": [],
+      "allFindingCodes": []
+    },
+    {
+      "fixture": "31-image",
+      "analysisCompleted": true,
+      "checks": [
+        {
+          "check": "deliverable.package_manifest",
+          "status": "completed",
+          "findingCount": 0,
+          "diagnostic": null
+        },
+        {
+          "check": "deliverable.open_xml",
+          "status": "completed",
+          "findingCount": 0,
+          "diagnostic": "fileFormatVersion=Office2019"
+        },
+        {
+          "check": "deliverable.wordprocessing_closure",
+          "status": "completed",
+          "findingCount": 0,
+          "diagnostic": null
+        },
+        {
+          "check": "deliverable.workflow_and_revision_registry",
+          "status": "completed",
+          "findingCount": 0,
+          "diagnostic": null
+        },
+        {
+          "check": "companion_artifacts",
+          "status": "completed",
+          "findingCount": 0,
+          "diagnostic": null
+        }
+      ],
+      "findings": [],
+      "allFindingCodes": []
+    },
+    {
+      "fixture": "32-math",
+      "analysisCompleted": true,
+      "checks": [
+        {
+          "check": "deliverable.package_manifest",
+          "status": "completed",
+          "findingCount": 0,
+          "diagnostic": null
+        },
+        {
+          "check": "deliverable.open_xml",
+          "status": "completed",
+          "findingCount": 0,
+          "diagnostic": "fileFormatVersion=Office2019"
+        },
+        {
+          "check": "deliverable.wordprocessing_closure",
+          "status": "completed",
+          "findingCount": 1,
+          "diagnostic": null
+        },
+        {
+          "check": "deliverable.workflow_and_revision_registry",
+          "status": "completed",
+          "findingCount": 0,
+          "diagnostic": null
+        },
+        {
+          "check": "companion_artifacts",
+          "status": "completed",
+          "findingCount": 0,
+          "diagnostic": null
+        }
+      ],
+      "findings": [],
+      "allFindingCodes": ["render.unsupported_content"]
+    },
+    {
+      "fixture": "33-borders-shading",
+      "analysisCompleted": true,
+      "checks": [
+        {
+          "check": "deliverable.package_manifest",
+          "status": "completed",
+          "findingCount": 0,
+          "diagnostic": null
+        },
+        {
+          "check": "deliverable.open_xml",
+          "status": "completed",
+          "findingCount": 0,
+          "diagnostic": "fileFormatVersion=Office2019"
+        },
+        {
+          "check": "deliverable.wordprocessing_closure",
+          "status": "completed",
+          "findingCount": 0,
+          "diagnostic": null
+        },
+        {
+          "check": "deliverable.workflow_and_revision_registry",
+          "status": "completed",
+          "findingCount": 0,
+          "diagnostic": null
+        },
+        {
+          "check": "companion_artifacts",
+          "status": "completed",
+          "findingCount": 0,
+          "diagnostic": null
+        }
+      ],
+      "findings": [],
+      "allFindingCodes": []
+    },
+    {
+      "fixture": "34-character-format",
+      "analysisCompleted": true,
+      "checks": [
+        {
+          "check": "deliverable.package_manifest",
+          "status": "completed",
+          "findingCount": 0,
+          "diagnostic": null
+        },
+        {
+          "check": "deliverable.open_xml",
+          "status": "completed",
+          "findingCount": 0,
+          "diagnostic": "fileFormatVersion=Office2019"
+        },
+        {
+          "check": "deliverable.wordprocessing_closure",
+          "status": "completed",
+          "findingCount": 0,
+          "diagnostic": null
+        },
+        {
+          "check": "deliverable.workflow_and_revision_registry",
+          "status": "completed",
+          "findingCount": 0,
+          "diagnostic": null
+        },
+        {
+          "check": "companion_artifacts",
+          "status": "completed",
+          "findingCount": 0,
+          "diagnostic": null
+        }
+      ],
+      "findings": [],
+      "allFindingCodes": []
+    },
+    {
+      "fixture": "35-numbering-restart",
+      "analysisCompleted": true,
+      "checks": [
+        {
+          "check": "deliverable.package_manifest",
+          "status": "completed",
+          "findingCount": 0,
+          "diagnostic": null
+        },
+        {
+          "check": "deliverable.open_xml",
+          "status": "completed",
+          "findingCount": 0,
+          "diagnostic": "fileFormatVersion=Office2019"
+        },
+        {
+          "check": "deliverable.wordprocessing_closure",
+          "status": "completed",
+          "findingCount": 0,
+          "diagnostic": null
+        },
+        {
+          "check": "deliverable.workflow_and_revision_registry",
+          "status": "completed",
+          "findingCount": 0,
+          "diagnostic": null
+        },
+        {
+          "check": "companion_artifacts",
+          "status": "completed",
+          "findingCount": 0,
+          "diagnostic": null
+        }
+      ],
+      "findings": [],
+      "allFindingCodes": []
+    },
+    {
+      "fixture": "36-comments-revisions",
+      "analysisCompleted": true,
+      "checks": [
+        {
+          "check": "deliverable.package_manifest",
+          "status": "completed",
+          "findingCount": 0,
+          "diagnostic": null
+        },
+        {
+          "check": "deliverable.open_xml",
+          "status": "completed",
+          "findingCount": 0,
+          "diagnostic": "fileFormatVersion=Office2019"
+        },
+        {
+          "check": "deliverable.wordprocessing_closure",
+          "status": "completed",
+          "findingCount": 0,
+          "diagnostic": null
+        },
+        {
+          "check": "deliverable.workflow_and_revision_registry",
+          "status": "completed",
+          "findingCount": 0,
+          "diagnostic": null
+        },
+        {
+          "check": "companion_artifacts",
+          "status": "completed",
+          "findingCount": 0,
+          "diagnostic": null
+        }
+      ],
+      "findings": [],
+      "allFindingCodes": []
+    },
+    {
+      "fixture": "37-notes-table",
+      "analysisCompleted": true,
+      "checks": [
+        {
+          "check": "deliverable.package_manifest",
+          "status": "completed",
+          "findingCount": 0,
+          "diagnostic": null
+        },
+        {
+          "check": "deliverable.open_xml",
+          "status": "completed",
+          "findingCount": 0,
+          "diagnostic": "fileFormatVersion=Office2019"
+        },
+        {
+          "check": "deliverable.wordprocessing_closure",
+          "status": "completed",
+          "findingCount": 0,
+          "diagnostic": null
+        },
+        {
+          "check": "deliverable.workflow_and_revision_registry",
+          "status": "completed",
+          "findingCount": 0,
+          "diagnostic": null
+        },
+        {
+          "check": "companion_artifacts",
+          "status": "completed",
+          "findingCount": 0,
+          "diagnostic": null
+        }
+      ],
+      "findings": [],
+      "allFindingCodes": []
+    },
+    {
+      "fixture": "38-combined",
+      "analysisCompleted": true,
+      "checks": [
+        {
+          "check": "deliverable.package_manifest",
+          "status": "completed",
+          "findingCount": 0,
+          "diagnostic": null
+        },
+        {
+          "check": "deliverable.open_xml",
+          "status": "completed",
+          "findingCount": 0,
+          "diagnostic": "fileFormatVersion=Office2019"
+        },
+        {
+          "check": "deliverable.wordprocessing_closure",
+          "status": "completed",
+          "findingCount": 0,
+          "diagnostic": null
+        },
+        {
+          "check": "deliverable.workflow_and_revision_registry",
+          "status": "completed",
+          "findingCount": 0,
+          "diagnostic": null
+        },
+        {
+          "check": "companion_artifacts",
+          "status": "completed",
+          "findingCount": 0,
+          "diagnostic": null
+        }
+      ],
+      "findings": [],
+      "allFindingCodes": []
+    },
+    {
+      "fixture": "39-long-document",
+      "analysisCompleted": true,
+      "checks": [
+        {
+          "check": "deliverable.package_manifest",
+          "status": "completed",
+          "findingCount": 0,
+          "diagnostic": null
+        },
+        {
+          "check": "deliverable.open_xml",
+          "status": "completed",
+          "findingCount": 0,
+          "diagnostic": "fileFormatVersion=Office2019"
+        },
+        {
+          "check": "deliverable.wordprocessing_closure",
+          "status": "completed",
+          "findingCount": 0,
+          "diagnostic": null
+        },
+        {
+          "check": "deliverable.workflow_and_revision_registry",
+          "status": "completed",
+          "findingCount": 0,
+          "diagnostic": null
+        },
+        {
+          "check": "companion_artifacts",
+          "status": "completed",
+          "findingCount": 0,
+          "diagnostic": null
+        }
+      ],
+      "findings": [],
+      "allFindingCodes": []
+    },
+    {
+      "fixture": "40-empty-paragraphs",
+      "analysisCompleted": true,
+      "checks": [
+        {
+          "check": "deliverable.package_manifest",
+          "status": "completed",
+          "findingCount": 0,
+          "diagnostic": null
+        },
+        {
+          "check": "deliverable.open_xml",
+          "status": "completed",
+          "findingCount": 0,
+          "diagnostic": "fileFormatVersion=Office2019"
+        },
+        {
+          "check": "deliverable.wordprocessing_closure",
+          "status": "completed",
+          "findingCount": 0,
+          "diagnostic": null
+        },
+        {
+          "check": "deliverable.workflow_and_revision_registry",
+          "status": "completed",
+          "findingCount": 0,
+          "diagnostic": null
+        },
+        {
+          "check": "companion_artifacts",
+          "status": "completed",
+          "findingCount": 0,
+          "diagnostic": null
+        }
+      ],
+      "findings": [],
+      "allFindingCodes": []
+    }
+  ],
+  "outputs": [
+    {
+      "fixture": "01-plain",
+      "mode": "noop",
+      "findings": [],
+      "findingCount": 0,
+      "findingCodes": [],
+      "findingsTruncated": false
+    },
+    {
+      "fixture": "01-plain",
+      "mode": "direct",
+      "findings": [],
+      "findingCount": 0,
+      "findingCodes": [],
+      "findingsTruncated": false
+    },
+    {
+      "fixture": "01-plain",
+      "mode": "tracked",
+      "findings": [],
+      "findingCount": 0,
+      "findingCodes": [],
+      "findingsTruncated": false
+    },
+    {
+      "fixture": "01-plain",
+      "mode": "accept-new",
+      "findings": [],
+      "findingCount": 0,
+      "findingCodes": [],
+      "findingsTruncated": false
+    },
+    {
+      "fixture": "01-plain",
+      "mode": "reject-new",
+      "findings": [],
+      "findingCount": 0,
+      "findingCodes": [],
+      "findingsTruncated": false
+    },
+    {
+      "fixture": "02-styles",
+      "mode": "noop",
+      "findings": [],
+      "findingCount": 0,
+      "findingCodes": [],
+      "findingsTruncated": false
+    },
+    {
+      "fixture": "02-styles",
+      "mode": "direct",
+      "findings": [],
+      "findingCount": 0,
+      "findingCodes": [],
+      "findingsTruncated": false
+    },
+    {
+      "fixture": "02-styles",
+      "mode": "tracked",
+      "findings": [],
+      "findingCount": 0,
+      "findingCodes": [],
+      "findingsTruncated": false
+    },
+    {
+      "fixture": "02-styles",
+      "mode": "accept-new",
+      "findings": [],
+      "findingCount": 0,
+      "findingCodes": [],
+      "findingsTruncated": false
+    },
+    {
+      "fixture": "02-styles",
+      "mode": "reject-new",
+      "findings": [],
+      "findingCount": 0,
+      "findingCodes": [],
+      "findingsTruncated": false
+    },
+    {
+      "fixture": "03-split-runs",
+      "mode": "noop",
+      "findings": [],
+      "findingCount": 0,
+      "findingCodes": [],
+      "findingsTruncated": false
+    },
+    {
+      "fixture": "03-split-runs",
+      "mode": "direct",
+      "findings": [],
+      "findingCount": 0,
+      "findingCodes": [],
+      "findingsTruncated": false
+    },
+    {
+      "fixture": "03-split-runs",
+      "mode": "tracked",
+      "findings": [],
+      "findingCount": 0,
+      "findingCodes": [],
+      "findingsTruncated": false
+    },
+    {
+      "fixture": "03-split-runs",
+      "mode": "accept-new",
+      "findings": [],
+      "findingCount": 0,
+      "findingCodes": [],
+      "findingsTruncated": false
+    },
+    {
+      "fixture": "03-split-runs",
+      "mode": "reject-new",
+      "findings": [],
+      "findingCount": 0,
+      "findingCodes": [],
+      "findingsTruncated": false
+    },
+    {
+      "fixture": "04-unicode-composed",
+      "mode": "noop",
+      "findings": [],
+      "findingCount": 0,
+      "findingCodes": [],
+      "findingsTruncated": false
+    },
+    {
+      "fixture": "04-unicode-composed",
+      "mode": "direct",
+      "findings": [],
+      "findingCount": 0,
+      "findingCodes": [],
+      "findingsTruncated": false
+    },
+    {
+      "fixture": "04-unicode-composed",
+      "mode": "tracked",
+      "findings": [],
+      "findingCount": 0,
+      "findingCodes": [],
+      "findingsTruncated": false
+    },
+    {
+      "fixture": "04-unicode-composed",
+      "mode": "accept-new",
+      "findings": [],
+      "findingCount": 0,
+      "findingCodes": [],
+      "findingsTruncated": false
+    },
+    {
+      "fixture": "04-unicode-composed",
+      "mode": "reject-new",
+      "findings": [],
+      "findingCount": 0,
+      "findingCodes": [],
+      "findingsTruncated": false
+    },
+    {
+      "fixture": "05-unicode-decomposed",
+      "mode": "noop",
+      "findings": [],
+      "findingCount": 0,
+      "findingCodes": [],
+      "findingsTruncated": false
+    },
+    {
+      "fixture": "05-unicode-decomposed",
+      "mode": "direct",
+      "findings": [],
+      "findingCount": 0,
+      "findingCodes": [],
+      "findingsTruncated": false
+    },
+    {
+      "fixture": "05-unicode-decomposed",
+      "mode": "tracked",
+      "findings": [],
+      "findingCount": 0,
+      "findingCodes": [],
+      "findingsTruncated": false
+    },
+    {
+      "fixture": "05-unicode-decomposed",
+      "mode": "accept-new",
+      "findings": [],
+      "findingCount": 0,
+      "findingCodes": [],
+      "findingsTruncated": false
+    },
+    {
+      "fixture": "05-unicode-decomposed",
+      "mode": "reject-new",
+      "findings": [],
+      "findingCount": 0,
+      "findingCodes": [],
+      "findingsTruncated": false
+    },
+    {
+      "fixture": "06-emoji-rtl",
+      "mode": "noop",
+      "findings": [],
+      "findingCount": 0,
+      "findingCodes": [],
+      "findingsTruncated": false
+    },
+    {
+      "fixture": "06-emoji-rtl",
+      "mode": "direct",
+      "findings": [],
+      "findingCount": 0,
+      "findingCodes": [],
+      "findingsTruncated": false
+    },
+    {
+      "fixture": "06-emoji-rtl",
+      "mode": "tracked",
+      "findings": [],
+      "findingCount": 0,
+      "findingCodes": [],
+      "findingsTruncated": false
+    },
+    {
+      "fixture": "06-emoji-rtl",
+      "mode": "accept-new",
+      "findings": [],
+      "findingCount": 0,
+      "findingCodes": [],
+      "findingsTruncated": false
+    },
+    {
+      "fixture": "06-emoji-rtl",
+      "mode": "reject-new",
+      "findings": [],
+      "findingCount": 0,
+      "findingCodes": [],
+      "findingsTruncated": false
+    },
+    {
+      "fixture": "07-table",
+      "mode": "noop",
+      "findings": [],
+      "findingCount": 0,
+      "findingCodes": [],
+      "findingsTruncated": false
+    },
+    {
+      "fixture": "07-table",
+      "mode": "direct",
+      "findings": [],
+      "findingCount": 0,
+      "findingCodes": [],
+      "findingsTruncated": false
+    },
+    {
+      "fixture": "07-table",
+      "mode": "tracked",
+      "findings": [],
+      "findingCount": 0,
+      "findingCodes": [],
+      "findingsTruncated": false
+    },
+    {
+      "fixture": "07-table",
+      "mode": "accept-new",
+      "findings": [],
+      "findingCount": 0,
+      "findingCodes": [],
+      "findingsTruncated": false
+    },
+    {
+      "fixture": "07-table",
+      "mode": "reject-new",
+      "findings": [],
+      "findingCount": 0,
+      "findingCodes": [],
+      "findingsTruncated": false
+    },
+    {
+      "fixture": "08-merged-table",
+      "mode": "noop",
+      "findings": [],
+      "findingCount": 0,
+      "findingCodes": [],
+      "findingsTruncated": false
+    },
+    {
+      "fixture": "08-merged-table",
+      "mode": "direct",
+      "findings": [],
+      "findingCount": 0,
+      "findingCodes": [],
+      "findingsTruncated": false
+    },
+    {
+      "fixture": "08-merged-table",
+      "mode": "tracked",
+      "findings": [],
+      "findingCount": 0,
+      "findingCodes": [],
+      "findingsTruncated": false
+    },
+    {
+      "fixture": "08-merged-table",
+      "mode": "accept-new",
+      "findings": [],
+      "findingCount": 0,
+      "findingCodes": [],
+      "findingsTruncated": false
+    },
+    {
+      "fixture": "08-merged-table",
+      "mode": "reject-new",
+      "findings": [],
+      "findingCount": 0,
+      "findingCodes": [],
+      "findingsTruncated": false
+    },
+    {
+      "fixture": "09-nested-table",
+      "mode": "noop",
+      "findings": [],
+      "findingCount": 0,
+      "findingCodes": [],
+      "findingsTruncated": false
+    },
+    {
+      "fixture": "09-nested-table",
+      "mode": "direct",
+      "findings": [],
+      "findingCount": 0,
+      "findingCodes": [],
+      "findingsTruncated": false
+    },
+    {
+      "fixture": "09-nested-table",
+      "mode": "tracked",
+      "findings": [],
+      "findingCount": 0,
+      "findingCodes": [],
+      "findingsTruncated": false
+    },
+    {
+      "fixture": "09-nested-table",
+      "mode": "accept-new",
+      "findings": [],
+      "findingCount": 0,
+      "findingCodes": [],
+      "findingsTruncated": false
+    },
+    {
+      "fixture": "09-nested-table",
+      "mode": "reject-new",
+      "findings": [],
+      "findingCount": 0,
+      "findingCodes": [],
+      "findingsTruncated": false
+    },
+    {
+      "fixture": "10-decimal-numbering",
+      "mode": "noop",
+      "findings": [],
+      "findingCount": 0,
+      "findingCodes": [],
+      "findingsTruncated": false
+    },
+    {
+      "fixture": "10-decimal-numbering",
+      "mode": "direct",
+      "findings": [],
+      "findingCount": 0,
+      "findingCodes": [],
+      "findingsTruncated": false
+    },
+    {
+      "fixture": "10-decimal-numbering",
+      "mode": "tracked",
+      "findings": [],
+      "findingCount": 0,
+      "findingCodes": [],
+      "findingsTruncated": false
+    },
+    {
+      "fixture": "10-decimal-numbering",
+      "mode": "accept-new",
+      "findings": [],
+      "findingCount": 0,
+      "findingCodes": [],
+      "findingsTruncated": false
+    },
+    {
+      "fixture": "10-decimal-numbering",
+      "mode": "reject-new",
+      "findings": [],
+      "findingCount": 0,
+      "findingCodes": [],
+      "findingsTruncated": false
+    },
+    {
+      "fixture": "11-multilevel-numbering",
+      "mode": "noop",
+      "findings": [],
+      "findingCount": 0,
+      "findingCodes": [],
+      "findingsTruncated": false
+    },
+    {
+      "fixture": "11-multilevel-numbering",
+      "mode": "direct",
+      "findings": [],
+      "findingCount": 0,
+      "findingCodes": [],
+      "findingsTruncated": false
+    },
+    {
+      "fixture": "11-multilevel-numbering",
+      "mode": "tracked",
+      "findings": [],
+      "findingCount": 0,
+      "findingCodes": [],
+      "findingsTruncated": false
+    },
+    {
+      "fixture": "11-multilevel-numbering",
+      "mode": "accept-new",
+      "findings": [],
+      "findingCount": 0,
+      "findingCodes": [],
+      "findingsTruncated": false
+    },
+    {
+      "fixture": "11-multilevel-numbering",
+      "mode": "reject-new",
+      "findings": [],
+      "findingCount": 0,
+      "findingCodes": [],
+      "findingsTruncated": false
+    },
+    {
+      "fixture": "12-header",
+      "mode": "noop",
+      "findings": [],
+      "findingCount": 0,
+      "findingCodes": [],
+      "findingsTruncated": false
+    },
+    {
+      "fixture": "12-header",
+      "mode": "direct",
+      "findings": [],
+      "findingCount": 0,
+      "findingCodes": [],
+      "findingsTruncated": false
+    },
+    {
+      "fixture": "12-header",
+      "mode": "tracked",
+      "findings": [],
+      "findingCount": 0,
+      "findingCodes": [],
+      "findingsTruncated": false
+    },
+    {
+      "fixture": "12-header",
+      "mode": "accept-new",
+      "findings": [],
+      "findingCount": 0,
+      "findingCodes": [],
+      "findingsTruncated": false
+    },
+    {
+      "fixture": "12-header",
+      "mode": "reject-new",
+      "findings": [],
+      "findingCount": 0,
+      "findingCodes": [],
+      "findingsTruncated": false
+    },
+    {
+      "fixture": "13-footer",
+      "mode": "noop",
+      "findings": [],
+      "findingCount": 0,
+      "findingCodes": [],
+      "findingsTruncated": false
+    },
+    {
+      "fixture": "13-footer",
+      "mode": "direct",
+      "findings": [],
+      "findingCount": 0,
+      "findingCodes": [],
+      "findingsTruncated": false
+    },
+    {
+      "fixture": "13-footer",
+      "mode": "tracked",
+      "findings": [],
+      "findingCount": 0,
+      "findingCodes": [],
+      "findingsTruncated": false
+    },
+    {
+      "fixture": "13-footer",
+      "mode": "accept-new",
+      "findings": [],
+      "findingCount": 0,
+      "findingCodes": [],
+      "findingsTruncated": false
+    },
+    {
+      "fixture": "13-footer",
+      "mode": "reject-new",
+      "findings": [],
+      "findingCount": 0,
+      "findingCodes": [],
+      "findingsTruncated": false
+    },
+    {
+      "fixture": "14-footnotes",
+      "mode": "noop",
+      "findings": [],
+      "findingCount": 0,
+      "findingCodes": [],
+      "findingsTruncated": false
+    },
+    {
+      "fixture": "14-footnotes",
+      "mode": "direct",
+      "findings": [],
+      "findingCount": 0,
+      "findingCodes": [],
+      "findingsTruncated": false
+    },
+    {
+      "fixture": "14-footnotes",
+      "mode": "tracked",
+      "findings": [],
+      "findingCount": 0,
+      "findingCodes": [],
+      "findingsTruncated": false
+    },
+    {
+      "fixture": "14-footnotes",
+      "mode": "accept-new",
+      "findings": [],
+      "findingCount": 0,
+      "findingCodes": [],
+      "findingsTruncated": false
+    },
+    {
+      "fixture": "14-footnotes",
+      "mode": "reject-new",
+      "findings": [],
+      "findingCount": 0,
+      "findingCodes": [],
+      "findingsTruncated": false
+    },
+    {
+      "fixture": "15-endnotes",
+      "mode": "noop",
+      "findings": [],
+      "findingCount": 0,
+      "findingCodes": [],
+      "findingsTruncated": false
+    },
+    {
+      "fixture": "15-endnotes",
+      "mode": "direct",
+      "findings": [],
+      "findingCount": 0,
+      "findingCodes": [],
+      "findingsTruncated": false
+    },
+    {
+      "fixture": "15-endnotes",
+      "mode": "tracked",
+      "findings": [],
+      "findingCount": 0,
+      "findingCodes": [],
+      "findingsTruncated": false
+    },
+    {
+      "fixture": "15-endnotes",
+      "mode": "accept-new",
+      "findings": [],
+      "findingCount": 0,
+      "findingCodes": [],
+      "findingsTruncated": false
+    },
+    {
+      "fixture": "15-endnotes",
+      "mode": "reject-new",
+      "findings": [],
+      "findingCount": 0,
+      "findingCodes": [],
+      "findingsTruncated": false
+    },
+    {
+      "fixture": "16-one-comment",
+      "mode": "noop",
+      "findings": [],
+      "findingCount": 0,
+      "findingCodes": [],
+      "findingsTruncated": false
+    },
+    {
+      "fixture": "16-one-comment",
+      "mode": "direct",
+      "findings": [],
+      "findingCount": 0,
+      "findingCodes": [],
+      "findingsTruncated": false
+    },
+    {
+      "fixture": "16-one-comment",
+      "mode": "tracked",
+      "findings": [],
+      "findingCount": 0,
+      "findingCodes": [],
+      "findingsTruncated": false
+    },
+    {
+      "fixture": "16-one-comment",
+      "mode": "accept-new",
+      "findings": [],
+      "findingCount": 0,
+      "findingCodes": [],
+      "findingsTruncated": false
+    },
+    {
+      "fixture": "16-one-comment",
+      "mode": "reject-new",
+      "findings": [],
+      "findingCount": 0,
+      "findingCodes": [],
+      "findingsTruncated": false
+    },
+    {
+      "fixture": "17-reviewer-comments",
+      "mode": "noop",
+      "findings": [],
+      "findingCount": 0,
+      "findingCodes": [],
+      "findingsTruncated": false
+    },
+    {
+      "fixture": "17-reviewer-comments",
+      "mode": "direct",
+      "findings": [],
+      "findingCount": 0,
+      "findingCodes": [],
+      "findingsTruncated": false
+    },
+    {
+      "fixture": "17-reviewer-comments",
+      "mode": "tracked",
+      "findings": [],
+      "findingCount": 0,
+      "findingCodes": [],
+      "findingsTruncated": false
+    },
+    {
+      "fixture": "17-reviewer-comments",
+      "mode": "accept-new",
+      "findings": [],
+      "findingCount": 0,
+      "findingCodes": [],
+      "findingsTruncated": false
+    },
+    {
+      "fixture": "17-reviewer-comments",
+      "mode": "reject-new",
+      "findings": [],
+      "findingCount": 0,
+      "findingCodes": [],
+      "findingsTruncated": false
+    },
+    {
+      "fixture": "18-insertion",
+      "mode": "noop",
+      "findings": [],
+      "findingCount": 0,
+      "findingCodes": [],
+      "findingsTruncated": false
+    },
+    {
+      "fixture": "18-insertion",
+      "mode": "direct",
+      "findings": [],
+      "findingCount": 0,
+      "findingCodes": [],
+      "findingsTruncated": false
+    },
+    {
+      "fixture": "18-insertion",
+      "mode": "tracked",
+      "findings": [],
+      "findingCount": 0,
+      "findingCodes": [],
+      "findingsTruncated": false
+    },
+    {
+      "fixture": "18-insertion",
+      "mode": "accept-new",
+      "findings": [],
+      "findingCount": 0,
+      "findingCodes": [],
+      "findingsTruncated": false
+    },
+    {
+      "fixture": "18-insertion",
+      "mode": "reject-new",
+      "findings": [],
+      "findingCount": 0,
+      "findingCodes": [],
+      "findingsTruncated": false
+    },
+    {
+      "fixture": "19-deletion",
+      "mode": "noop",
+      "findings": [],
+      "findingCount": 0,
+      "findingCodes": [],
+      "findingsTruncated": false
+    },
+    {
+      "fixture": "19-deletion",
+      "mode": "direct",
+      "findings": [],
+      "findingCount": 0,
+      "findingCodes": [],
+      "findingsTruncated": false
+    },
+    {
+      "fixture": "19-deletion",
+      "mode": "tracked",
+      "findings": [],
+      "findingCount": 0,
+      "findingCodes": [],
+      "findingsTruncated": false
+    },
+    {
+      "fixture": "19-deletion",
+      "mode": "accept-new",
+      "findings": [],
+      "findingCount": 0,
+      "findingCodes": [],
+      "findingsTruncated": false
+    },
+    {
+      "fixture": "19-deletion",
+      "mode": "reject-new",
+      "findings": [],
+      "findingCount": 0,
+      "findingCodes": [],
+      "findingsTruncated": false
+    },
+    {
+      "fixture": "20-reviewer-revisions",
+      "mode": "noop",
+      "findings": [],
+      "findingCount": 0,
+      "findingCodes": [],
+      "findingsTruncated": false
+    },
+    {
+      "fixture": "20-reviewer-revisions",
+      "mode": "direct",
+      "findings": [],
+      "findingCount": 0,
+      "findingCodes": [],
+      "findingsTruncated": false
+    },
+    {
+      "fixture": "20-reviewer-revisions",
+      "mode": "tracked",
+      "findings": [],
+      "findingCount": 0,
+      "findingCodes": [],
+      "findingsTruncated": false
+    },
+    {
+      "fixture": "20-reviewer-revisions",
+      "mode": "accept-new",
+      "findings": [],
+      "findingCount": 0,
+      "findingCodes": [],
+      "findingsTruncated": false
+    },
+    {
+      "fixture": "20-reviewer-revisions",
+      "mode": "reject-new",
+      "findings": [],
+      "findingCount": 0,
+      "findingCodes": [],
+      "findingsTruncated": false
+    },
+    {
+      "fixture": "21-move-pair",
+      "mode": "noop",
+      "findings": [],
+      "findingCount": 0,
+      "findingCodes": [],
+      "findingsTruncated": false
+    },
+    {
+      "fixture": "21-move-pair",
+      "mode": "direct",
+      "findings": [],
+      "findingCount": 0,
+      "findingCodes": [],
+      "findingsTruncated": false
+    },
+    {
+      "fixture": "21-move-pair",
+      "mode": "tracked",
+      "findings": [],
+      "findingCount": 0,
+      "findingCodes": [],
+      "findingsTruncated": false
+    },
+    {
+      "fixture": "21-move-pair",
+      "mode": "accept-new",
+      "findings": [],
+      "findingCount": 0,
+      "findingCodes": [],
+      "findingsTruncated": false
+    },
+    {
+      "fixture": "21-move-pair",
+      "mode": "reject-new",
+      "findings": [],
+      "findingCount": 0,
+      "findingCodes": [],
+      "findingsTruncated": false
+    },
+    {
+      "fixture": "22-simple-field",
+      "mode": "noop",
+      "findings": [],
+      "findingCount": 0,
+      "findingCodes": [],
+      "findingsTruncated": false
+    },
+    {
+      "fixture": "22-simple-field",
+      "mode": "direct",
+      "findings": [],
+      "findingCount": 0,
+      "findingCodes": [],
+      "findingsTruncated": false
+    },
+    {
+      "fixture": "22-simple-field",
+      "mode": "tracked",
+      "findings": [],
+      "findingCount": 0,
+      "findingCodes": [],
+      "findingsTruncated": false
+    },
+    {
+      "fixture": "22-simple-field",
+      "mode": "accept-new",
+      "findings": [],
+      "findingCount": 0,
+      "findingCodes": [],
+      "findingsTruncated": false
+    },
+    {
+      "fixture": "22-simple-field",
+      "mode": "reject-new",
+      "findings": [],
+      "findingCount": 0,
+      "findingCodes": [],
+      "findingsTruncated": false
+    },
+    {
+      "fixture": "23-complex-field",
+      "mode": "noop",
+      "findings": [],
+      "findingCount": 0,
+      "findingCodes": [],
+      "findingsTruncated": false
+    },
+    {
+      "fixture": "23-complex-field",
+      "mode": "direct",
+      "findings": [],
+      "findingCount": 0,
+      "findingCodes": [],
+      "findingsTruncated": false
+    },
+    {
+      "fixture": "23-complex-field",
+      "mode": "tracked",
+      "findings": [],
+      "findingCount": 0,
+      "findingCodes": [],
+      "findingsTruncated": false
+    },
+    {
+      "fixture": "23-complex-field",
+      "mode": "accept-new",
+      "findings": [],
+      "findingCount": 0,
+      "findingCodes": [],
+      "findingsTruncated": false
+    },
+    {
+      "fixture": "23-complex-field",
+      "mode": "reject-new",
+      "findings": [],
+      "findingCount": 0,
+      "findingCodes": [],
+      "findingsTruncated": false
+    },
+    {
+      "fixture": "24-bookmark",
+      "mode": "noop",
+      "findings": [],
+      "findingCount": 0,
+      "findingCodes": [],
+      "findingsTruncated": false
+    },
+    {
+      "fixture": "24-bookmark",
+      "mode": "direct",
+      "findings": [],
+      "findingCount": 0,
+      "findingCodes": [],
+      "findingsTruncated": false
+    },
+    {
+      "fixture": "24-bookmark",
+      "mode": "tracked",
+      "findings": [],
+      "findingCount": 0,
+      "findingCodes": [],
+      "findingsTruncated": false
+    },
+    {
+      "fixture": "24-bookmark",
+      "mode": "accept-new",
+      "findings": [],
+      "findingCount": 0,
+      "findingCodes": [],
+      "findingsTruncated": false
+    },
+    {
+      "fixture": "24-bookmark",
+      "mode": "reject-new",
+      "findings": [],
+      "findingCount": 0,
+      "findingCodes": [],
+      "findingsTruncated": false
+    },
+    {
+      "fixture": "25-external-hyperlink",
+      "mode": "noop",
+      "findings": [],
+      "findingCount": 0,
+      "findingCodes": [],
+      "findingsTruncated": false
+    },
+    {
+      "fixture": "25-external-hyperlink",
+      "mode": "direct",
+      "findings": [],
+      "findingCount": 0,
+      "findingCodes": [],
+      "findingsTruncated": false
+    },
+    {
+      "fixture": "25-external-hyperlink",
+      "mode": "tracked",
+      "findings": [],
+      "findingCount": 0,
+      "findingCodes": [],
+      "findingsTruncated": false
+    },
+    {
+      "fixture": "25-external-hyperlink",
+      "mode": "accept-new",
+      "findings": [],
+      "findingCount": 0,
+      "findingCodes": [],
+      "findingsTruncated": false
+    },
+    {
+      "fixture": "25-external-hyperlink",
+      "mode": "reject-new",
+      "findings": [],
+      "findingCount": 0,
+      "findingCodes": [],
+      "findingsTruncated": false
+    },
+    {
+      "fixture": "26-internal-hyperlink",
+      "mode": "noop",
+      "findings": [],
+      "findingCount": 0,
+      "findingCodes": [],
+      "findingsTruncated": false
+    },
+    {
+      "fixture": "26-internal-hyperlink",
+      "mode": "direct",
+      "findings": [],
+      "findingCount": 0,
+      "findingCodes": [],
+      "findingsTruncated": false
+    },
+    {
+      "fixture": "26-internal-hyperlink",
+      "mode": "tracked",
+      "findings": [],
+      "findingCount": 0,
+      "findingCodes": [],
+      "findingsTruncated": false
+    },
+    {
+      "fixture": "26-internal-hyperlink",
+      "mode": "accept-new",
+      "findings": [],
+      "findingCount": 0,
+      "findingCodes": [],
+      "findingsTruncated": false
+    },
+    {
+      "fixture": "26-internal-hyperlink",
+      "mode": "reject-new",
+      "findings": [],
+      "findingCount": 0,
+      "findingCodes": [],
+      "findingsTruncated": false
+    },
+    {
+      "fixture": "27-content-control",
+      "mode": "noop",
+      "findings": [],
+      "findingCount": 0,
+      "findingCodes": [],
+      "findingsTruncated": false
+    },
+    {
+      "fixture": "27-content-control",
+      "mode": "direct",
+      "findings": [],
+      "findingCount": 0,
+      "findingCodes": [],
+      "findingsTruncated": false
+    },
+    {
+      "fixture": "27-content-control",
+      "mode": "tracked",
+      "findings": [],
+      "findingCount": 0,
+      "findingCodes": [],
+      "findingsTruncated": false
+    },
+    {
+      "fixture": "27-content-control",
+      "mode": "accept-new",
+      "findings": [],
+      "findingCount": 0,
+      "findingCodes": [],
+      "findingsTruncated": false
+    },
+    {
+      "fixture": "27-content-control",
+      "mode": "reject-new",
+      "findings": [],
+      "findingCount": 0,
+      "findingCodes": [],
+      "findingsTruncated": false
+    },
+    {
+      "fixture": "28-tabs-breaks",
+      "mode": "noop",
+      "findings": [],
+      "findingCount": 0,
+      "findingCodes": [],
+      "findingsTruncated": false
+    },
+    {
+      "fixture": "28-tabs-breaks",
+      "mode": "direct",
+      "findings": [],
+      "findingCount": 0,
+      "findingCodes": [],
+      "findingsTruncated": false
+    },
+    {
+      "fixture": "28-tabs-breaks",
+      "mode": "tracked",
+      "findings": [],
+      "findingCount": 0,
+      "findingCodes": [],
+      "findingsTruncated": false
+    },
+    {
+      "fixture": "28-tabs-breaks",
+      "mode": "accept-new",
+      "findings": [],
+      "findingCount": 0,
+      "findingCodes": [],
+      "findingsTruncated": false
+    },
+    {
+      "fixture": "28-tabs-breaks",
+      "mode": "reject-new",
+      "findings": [],
+      "findingCount": 0,
+      "findingCodes": [],
+      "findingsTruncated": false
+    },
+    {
+      "fixture": "29-section-break",
+      "mode": "noop",
+      "findings": [],
+      "findingCount": 0,
+      "findingCodes": [],
+      "findingsTruncated": false
+    },
+    {
+      "fixture": "29-section-break",
+      "mode": "direct",
+      "findings": [],
+      "findingCount": 0,
+      "findingCodes": [],
+      "findingsTruncated": false
+    },
+    {
+      "fixture": "29-section-break",
+      "mode": "tracked",
+      "findings": [],
+      "findingCount": 0,
+      "findingCodes": [],
+      "findingsTruncated": false
+    },
+    {
+      "fixture": "29-section-break",
+      "mode": "accept-new",
+      "findings": [],
+      "findingCount": 0,
+      "findingCodes": [],
+      "findingsTruncated": false
+    },
+    {
+      "fixture": "29-section-break",
+      "mode": "reject-new",
+      "findings": [],
+      "findingCount": 0,
+      "findingCodes": [],
+      "findingsTruncated": false
+    },
+    {
+      "fixture": "30-landscape",
+      "mode": "noop",
+      "findings": [],
+      "findingCount": 0,
+      "findingCodes": [],
+      "findingsTruncated": false
+    },
+    {
+      "fixture": "30-landscape",
+      "mode": "direct",
+      "findings": [],
+      "findingCount": 0,
+      "findingCodes": [],
+      "findingsTruncated": false
+    },
+    {
+      "fixture": "30-landscape",
+      "mode": "tracked",
+      "findings": [],
+      "findingCount": 0,
+      "findingCodes": [],
+      "findingsTruncated": false
+    },
+    {
+      "fixture": "30-landscape",
+      "mode": "accept-new",
+      "findings": [],
+      "findingCount": 0,
+      "findingCodes": [],
+      "findingsTruncated": false
+    },
+    {
+      "fixture": "30-landscape",
+      "mode": "reject-new",
+      "findings": [],
+      "findingCount": 0,
+      "findingCodes": [],
+      "findingsTruncated": false
+    },
+    {
+      "fixture": "31-image",
+      "mode": "noop",
+      "findings": [],
+      "findingCount": 0,
+      "findingCodes": [],
+      "findingsTruncated": false
+    },
+    {
+      "fixture": "31-image",
+      "mode": "direct",
+      "findings": [],
+      "findingCount": 0,
+      "findingCodes": [],
+      "findingsTruncated": false
+    },
+    {
+      "fixture": "31-image",
+      "mode": "tracked",
+      "findings": [],
+      "findingCount": 0,
+      "findingCodes": [],
+      "findingsTruncated": false
+    },
+    {
+      "fixture": "31-image",
+      "mode": "accept-new",
+      "findings": [],
+      "findingCount": 0,
+      "findingCodes": [],
+      "findingsTruncated": false
+    },
+    {
+      "fixture": "31-image",
+      "mode": "reject-new",
+      "findings": [],
+      "findingCount": 0,
+      "findingCodes": [],
+      "findingsTruncated": false
+    },
+    {
+      "fixture": "32-math",
+      "mode": "noop",
+      "findings": [],
+      "findingCount": 0,
+      "findingCodes": [],
+      "findingsTruncated": false
+    },
+    {
+      "fixture": "32-math",
+      "mode": "direct",
+      "findings": [],
+      "findingCount": 0,
+      "findingCodes": [],
+      "findingsTruncated": false
+    },
+    {
+      "fixture": "32-math",
+      "mode": "tracked",
+      "findings": [],
+      "findingCount": 0,
+      "findingCodes": [],
+      "findingsTruncated": false
+    },
+    {
+      "fixture": "32-math",
+      "mode": "accept-new",
+      "findings": [],
+      "findingCount": 0,
+      "findingCodes": [],
+      "findingsTruncated": false
+    },
+    {
+      "fixture": "32-math",
+      "mode": "reject-new",
+      "findings": [],
+      "findingCount": 0,
+      "findingCodes": [],
+      "findingsTruncated": false
+    },
+    {
+      "fixture": "33-borders-shading",
+      "mode": "noop",
+      "findings": [],
+      "findingCount": 0,
+      "findingCodes": [],
+      "findingsTruncated": false
+    },
+    {
+      "fixture": "33-borders-shading",
+      "mode": "direct",
+      "findings": [],
+      "findingCount": 0,
+      "findingCodes": [],
+      "findingsTruncated": false
+    },
+    {
+      "fixture": "33-borders-shading",
+      "mode": "tracked",
+      "findings": [],
+      "findingCount": 0,
+      "findingCodes": [],
+      "findingsTruncated": false
+    },
+    {
+      "fixture": "33-borders-shading",
+      "mode": "accept-new",
+      "findings": [],
+      "findingCount": 0,
+      "findingCodes": [],
+      "findingsTruncated": false
+    },
+    {
+      "fixture": "33-borders-shading",
+      "mode": "reject-new",
+      "findings": [],
+      "findingCount": 0,
+      "findingCodes": [],
+      "findingsTruncated": false
+    },
+    {
+      "fixture": "34-character-format",
+      "mode": "noop",
+      "findings": [],
+      "findingCount": 0,
+      "findingCodes": [],
+      "findingsTruncated": false
+    },
+    {
+      "fixture": "34-character-format",
+      "mode": "direct",
+      "findings": [],
+      "findingCount": 0,
+      "findingCodes": [],
+      "findingsTruncated": false
+    },
+    {
+      "fixture": "34-character-format",
+      "mode": "tracked",
+      "findings": [],
+      "findingCount": 0,
+      "findingCodes": [],
+      "findingsTruncated": false
+    },
+    {
+      "fixture": "34-character-format",
+      "mode": "accept-new",
+      "findings": [],
+      "findingCount": 0,
+      "findingCodes": [],
+      "findingsTruncated": false
+    },
+    {
+      "fixture": "34-character-format",
+      "mode": "reject-new",
+      "findings": [],
+      "findingCount": 0,
+      "findingCodes": [],
+      "findingsTruncated": false
+    },
+    {
+      "fixture": "35-numbering-restart",
+      "mode": "noop",
+      "findings": [],
+      "findingCount": 0,
+      "findingCodes": [],
+      "findingsTruncated": false
+    },
+    {
+      "fixture": "35-numbering-restart",
+      "mode": "direct",
+      "findings": [],
+      "findingCount": 0,
+      "findingCodes": [],
+      "findingsTruncated": false
+    },
+    {
+      "fixture": "35-numbering-restart",
+      "mode": "tracked",
+      "findings": [],
+      "findingCount": 0,
+      "findingCodes": [],
+      "findingsTruncated": false
+    },
+    {
+      "fixture": "35-numbering-restart",
+      "mode": "accept-new",
+      "findings": [],
+      "findingCount": 0,
+      "findingCodes": [],
+      "findingsTruncated": false
+    },
+    {
+      "fixture": "35-numbering-restart",
+      "mode": "reject-new",
+      "findings": [],
+      "findingCount": 0,
+      "findingCodes": [],
+      "findingsTruncated": false
+    },
+    {
+      "fixture": "36-comments-revisions",
+      "mode": "noop",
+      "findings": [],
+      "findingCount": 0,
+      "findingCodes": [],
+      "findingsTruncated": false
+    },
+    {
+      "fixture": "36-comments-revisions",
+      "mode": "direct",
+      "findings": [],
+      "findingCount": 0,
+      "findingCodes": [],
+      "findingsTruncated": false
+    },
+    {
+      "fixture": "36-comments-revisions",
+      "mode": "tracked",
+      "findings": [],
+      "findingCount": 0,
+      "findingCodes": [],
+      "findingsTruncated": false
+    },
+    {
+      "fixture": "36-comments-revisions",
+      "mode": "accept-new",
+      "findings": [],
+      "findingCount": 0,
+      "findingCodes": [],
+      "findingsTruncated": false
+    },
+    {
+      "fixture": "36-comments-revisions",
+      "mode": "reject-new",
+      "findings": [],
+      "findingCount": 0,
+      "findingCodes": [],
+      "findingsTruncated": false
+    },
+    {
+      "fixture": "37-notes-table",
+      "mode": "noop",
+      "findings": [],
+      "findingCount": 0,
+      "findingCodes": [],
+      "findingsTruncated": false
+    },
+    {
+      "fixture": "37-notes-table",
+      "mode": "direct",
+      "findings": [],
+      "findingCount": 0,
+      "findingCodes": [],
+      "findingsTruncated": false
+    },
+    {
+      "fixture": "37-notes-table",
+      "mode": "tracked",
+      "findings": [],
+      "findingCount": 0,
+      "findingCodes": [],
+      "findingsTruncated": false
+    },
+    {
+      "fixture": "37-notes-table",
+      "mode": "accept-new",
+      "findings": [],
+      "findingCount": 0,
+      "findingCodes": [],
+      "findingsTruncated": false
+    },
+    {
+      "fixture": "37-notes-table",
+      "mode": "reject-new",
+      "findings": [],
+      "findingCount": 0,
+      "findingCodes": [],
+      "findingsTruncated": false
+    },
+    {
+      "fixture": "38-combined",
+      "mode": "noop",
+      "findings": [],
+      "findingCount": 0,
+      "findingCodes": [],
+      "findingsTruncated": false
+    },
+    {
+      "fixture": "38-combined",
+      "mode": "direct",
+      "findings": [],
+      "findingCount": 0,
+      "findingCodes": [],
+      "findingsTruncated": false
+    },
+    {
+      "fixture": "38-combined",
+      "mode": "tracked",
+      "findings": [],
+      "findingCount": 0,
+      "findingCodes": [],
+      "findingsTruncated": false
+    },
+    {
+      "fixture": "38-combined",
+      "mode": "accept-new",
+      "findings": [],
+      "findingCount": 0,
+      "findingCodes": [],
+      "findingsTruncated": false
+    },
+    {
+      "fixture": "38-combined",
+      "mode": "reject-new",
+      "findings": [],
+      "findingCount": 0,
+      "findingCodes": [],
+      "findingsTruncated": false
+    },
+    {
+      "fixture": "39-long-document",
+      "mode": "noop",
+      "findings": [],
+      "findingCount": 0,
+      "findingCodes": [],
+      "findingsTruncated": false
+    },
+    {
+      "fixture": "39-long-document",
+      "mode": "direct",
+      "findings": [],
+      "findingCount": 0,
+      "findingCodes": [],
+      "findingsTruncated": false
+    },
+    {
+      "fixture": "39-long-document",
+      "mode": "tracked",
+      "findings": [],
+      "findingCount": 0,
+      "findingCodes": [],
+      "findingsTruncated": false
+    },
+    {
+      "fixture": "39-long-document",
+      "mode": "accept-new",
+      "findings": [],
+      "findingCount": 0,
+      "findingCodes": [],
+      "findingsTruncated": false
+    },
+    {
+      "fixture": "39-long-document",
+      "mode": "reject-new",
+      "findings": [],
+      "findingCount": 0,
+      "findingCodes": [],
+      "findingsTruncated": false
+    },
+    {
+      "fixture": "40-empty-paragraphs",
+      "mode": "noop",
+      "findings": [],
+      "findingCount": 0,
+      "findingCodes": [],
+      "findingsTruncated": false
+    },
+    {
+      "fixture": "40-empty-paragraphs",
+      "mode": "direct",
+      "findings": [],
+      "findingCount": 0,
+      "findingCodes": [],
+      "findingsTruncated": false
+    },
+    {
+      "fixture": "40-empty-paragraphs",
+      "mode": "tracked",
+      "findings": [],
+      "findingCount": 0,
+      "findingCodes": [],
+      "findingsTruncated": false
+    },
+    {
+      "fixture": "40-empty-paragraphs",
+      "mode": "accept-new",
+      "findings": [],
+      "findingCount": 0,
+      "findingCodes": [],
+      "findingsTruncated": false
+    },
+    {
+      "fixture": "40-empty-paragraphs",
+      "mode": "reject-new",
+      "findings": [],
+      "findingCount": 0,
+      "findingCodes": [],
+      "findingsTruncated": false
+    }
+  ]
+}

@@ -1,0 +1,110 @@
+{
+  "$id": "urn:open-legal-workbench:table-assistance-save:1",
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "additionalProperties": false,
+  "properties": {
+    "answerVersion": { "maximum": 100, "minimum": 1, "type": "integer" },
+    "appliedCellRevision": { "maximum": 100, "minimum": 1, "type": "integer" },
+    "criterionId": { "format": "uuid", "type": "string" },
+    "id": { "format": "uuid", "type": "string" },
+    "matterId": { "format": "uuid", "type": "string" },
+    "operationId": { "format": "uuid", "type": "string" },
+    "rationale": {
+      "maxLength": 4000,
+      "minLength": 1,
+      "pattern": "^(?=[\\s\\S]*\\S)[^\\u0000\\uD800-\\uDFFF]*$",
+      "type": "string"
+    },
+    "resultContentSha256": { "pattern": "^[a-f0-9]{64}$", "type": "string" },
+    "resultId": { "format": "uuid", "type": "string" },
+    "rowDocumentVersionId": { "format": "uuid", "type": "string" },
+    "runId": { "format": "uuid", "type": "string" },
+    "savedAt": { "format": "date-time", "type": "string" },
+    "savedBy": { "format": "uuid", "type": "string" },
+    "schemaVersion": { "const": 1, "type": "number" },
+    "sourceCellRevision": { "maximum": 100, "minimum": 0, "type": "integer" },
+    "spans": {
+      "items": { "$ref": "urn:open-legal-workbench:source-span:1" },
+      "maxItems": 8,
+      "minItems": 1,
+      "type": "array",
+      "uniqueItems": true
+    },
+    "tableId": { "format": "uuid", "type": "string" },
+    "value": {
+      "anyOf": [
+        {
+          "additionalProperties": false,
+          "properties": {
+            "text": {
+              "maxLength": 4000,
+              "minLength": 1,
+              "pattern": "^(?=[\\s\\S]*\\S)[^\\u0000\\uD800-\\uDFFF]*$",
+              "type": "string"
+            },
+            "type": { "const": "text", "type": "string" }
+          },
+          "required": ["type", "text"],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "boolean": { "type": "boolean" },
+            "type": { "const": "boolean", "type": "string" }
+          },
+          "required": ["type", "boolean"],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "date": {
+              "format": "date",
+              "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$",
+              "type": "string"
+            },
+            "type": { "const": "date", "type": "string" }
+          },
+          "required": ["type", "date"],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "choice": {
+              "maxLength": 120,
+              "minLength": 1,
+              "pattern": "^(?=[\\s\\S]*\\S)[^\\u0000\\uD800-\\uDFFF]*$",
+              "type": "string"
+            },
+            "type": { "const": "choice", "type": "string" }
+          },
+          "required": ["type", "choice"],
+          "type": "object"
+        }
+      ]
+    }
+  },
+  "required": [
+    "schemaVersion",
+    "id",
+    "runId",
+    "resultId",
+    "resultContentSha256",
+    "matterId",
+    "tableId",
+    "rowDocumentVersionId",
+    "criterionId",
+    "sourceCellRevision",
+    "appliedCellRevision",
+    "answerVersion",
+    "operationId",
+    "savedBy",
+    "savedAt",
+    "value",
+    "rationale",
+    "spans"
+  ],
+  "type": "object"
+}

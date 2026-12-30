@@ -1,0 +1,161 @@
+{
+  "$id": "urn:open-legal-workbench:ingestion-job:2",
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "anyOf": [
+    { "$ref": "urn:open-legal-workbench:retained-ingestion-job:2" },
+    {
+      "additionalProperties": false,
+      "properties": {
+        "attempt": { "maximum": 3, "minimum": 0, "type": "integer" },
+        "byteLength": { "maximum": 5242880, "minimum": 1, "type": "integer" },
+        "createdAt": { "format": "date-time", "type": "string" },
+        "filename": {
+          "maxLength": 255,
+          "minLength": 1,
+          "pattern": "^(?!\\s*$)[^\\x00-\\x1F\\x7F/\\\\]+$",
+          "type": "string"
+        },
+        "id": { "format": "uuid", "type": "string" },
+        "intakeProfile": { "const": "docx-txt-intake-v1", "type": "string" },
+        "matterId": { "format": "uuid", "type": "string" },
+        "maxAttempts": { "const": 3, "type": "number" },
+        "mediaType": {
+          "anyOf": [
+            { "const": "text/plain", "type": "string" },
+            {
+              "const": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+              "type": "string"
+            }
+          ]
+        },
+        "original": {
+          "additionalProperties": false,
+          "properties": {
+            "documentVersion": {
+              "additionalProperties": false,
+              "properties": {
+                "byteLength": { "maximum": 9007199254740991, "minimum": 0, "type": "integer" },
+                "contentSha256": { "pattern": "^[a-f0-9]{64}$", "type": "string" },
+                "createdAt": { "format": "date-time", "type": "string" },
+                "id": { "format": "uuid", "type": "string" },
+                "matterId": { "format": "uuid", "type": "string" },
+                "mediaType": {
+                  "anyOf": [
+                    { "const": "text/plain", "type": "string" },
+                    {
+                      "const": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "schemaVersion": { "const": 1, "type": "number" }
+              },
+              "required": [
+                "schemaVersion",
+                "id",
+                "matterId",
+                "contentSha256",
+                "mediaType",
+                "byteLength",
+                "createdAt"
+              ],
+              "type": "object"
+            },
+            "kind": { "const": "committed", "type": "string" }
+          },
+          "required": ["kind", "documentVersion"],
+          "type": "object"
+        },
+        "schemaVersion": { "const": 2, "type": "number" },
+        "status": { "const": "succeeded", "type": "string" },
+        "updatedAt": { "format": "date-time", "type": "string" }
+      },
+      "required": [
+        "schemaVersion",
+        "id",
+        "matterId",
+        "filename",
+        "byteLength",
+        "attempt",
+        "maxAttempts",
+        "createdAt",
+        "updatedAt",
+        "intakeProfile",
+        "mediaType",
+        "status",
+        "original"
+      ],
+      "type": "object"
+    },
+    {
+      "additionalProperties": false,
+      "properties": {
+        "attempt": { "maximum": 3, "minimum": 0, "type": "integer" },
+        "byteLength": { "maximum": 5242880, "minimum": 1, "type": "integer" },
+        "configurationSha256": { "pattern": "^[a-f0-9]{64}$", "type": "string" },
+        "createdAt": { "format": "date-time", "type": "string" },
+        "filename": {
+          "maxLength": 255,
+          "minLength": 1,
+          "pattern": "^(?!\\s*$)[^\\x00-\\x1F\\x7F/\\\\]+$",
+          "type": "string"
+        },
+        "id": { "format": "uuid", "type": "string" },
+        "intakeProfile": { "const": "native-pdf-intake-v1", "type": "string" },
+        "matterId": { "format": "uuid", "type": "string" },
+        "maxAttempts": { "const": 3, "type": "number" },
+        "mediaType": { "const": "application/pdf", "type": "string" },
+        "original": {
+          "additionalProperties": false,
+          "properties": {
+            "documentVersion": {
+              "additionalProperties": false,
+              "properties": {
+                "byteLength": { "maximum": 9007199254740991, "minimum": 0, "type": "integer" },
+                "contentSha256": { "pattern": "^[a-f0-9]{64}$", "type": "string" },
+                "createdAt": { "format": "date-time", "type": "string" },
+                "id": { "format": "uuid", "type": "string" },
+                "matterId": { "format": "uuid", "type": "string" },
+                "mediaType": { "const": "application/pdf", "type": "string" },
+                "schemaVersion": { "const": 1, "type": "number" }
+              },
+              "required": [
+                "schemaVersion",
+                "id",
+                "matterId",
+                "contentSha256",
+                "mediaType",
+                "byteLength",
+                "createdAt"
+              ],
+              "type": "object"
+            },
+            "kind": { "const": "committed", "type": "string" }
+          },
+          "required": ["kind", "documentVersion"],
+          "type": "object"
+        },
+        "schemaVersion": { "const": 2, "type": "number" },
+        "status": { "const": "succeeded", "type": "string" },
+        "updatedAt": { "format": "date-time", "type": "string" }
+      },
+      "required": [
+        "schemaVersion",
+        "id",
+        "matterId",
+        "filename",
+        "byteLength",
+        "attempt",
+        "maxAttempts",
+        "createdAt",
+        "updatedAt",
+        "intakeProfile",
+        "mediaType",
+        "configurationSha256",
+        "status",
+        "original"
+      ],
+      "type": "object"
+    }
+  ]
+}

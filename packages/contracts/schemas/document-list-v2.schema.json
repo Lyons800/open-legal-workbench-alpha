@@ -1,0 +1,20 @@
+{
+  "$id": "urn:open-legal-workbench:document-list:2",
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "additionalProperties": false,
+  "properties": {
+    "documents": {
+      "items": { "$ref": "urn:open-legal-workbench:document-summary:2" },
+      "maxItems": 500,
+      "type": "array"
+    },
+    "matterId": { "format": "uuid", "type": "string" },
+    "nextCursor": {
+      "anyOf": [{ "type": "null" }, { "maxLength": 2048, "minLength": 1, "type": "string" }]
+    },
+    "profile": { "const": "mixed-docx-txt-pdf-v1", "type": "string" },
+    "schemaVersion": { "const": 2, "type": "number" }
+  },
+  "required": ["schemaVersion", "profile", "matterId", "documents", "nextCursor"],
+  "type": "object"
+}

@@ -1,0 +1,15 @@
+{
+  "$id": "urn:open-legal-workbench:matter-note-list-v3:1",
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "additionalProperties": false,
+  "properties": {
+    "matterId": { "format": "uuid", "type": "string" },
+    "notes": {
+      "items": { "$ref": "urn:open-legal-workbench:matter-note-summary-v3:1" },
+      "maxItems": 100,
+      "type": "array"
+    }
+  },
+  "required": ["matterId", "notes"],
+  "type": "object"
+}

@@ -1,0 +1,8 @@
+{
+  "$id": "urn:open-legal-workbench:firm-criteria-response:1",
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "additionalProperties": false,
+  "properties": { "firmCriteria": { "$ref": "urn:open-legal-workbench:firm-criteria-detail:1" } },
+  "required": ["firmCriteria"],
+  "type": "object"
+}

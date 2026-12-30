@@ -1,0 +1,27 @@
+{
+  "$id": "urn:open-legal-workbench:review-table-input-list:1",
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "additionalProperties": false,
+  "properties": {
+    "hasMore": { "type": "boolean" },
+    "items": {
+      "items": {
+        "additionalProperties": false,
+        "properties": {
+          "document": { "$ref": "urn:open-legal-workbench:document-summary:1" },
+          "input": { "$ref": "urn:open-legal-workbench:review-input-document:1" }
+        },
+        "required": ["document", "input"],
+        "type": "object"
+      },
+      "maxItems": 100,
+      "type": "array"
+    },
+    "limit": { "const": 100, "type": "number" },
+    "matterId": { "format": "uuid", "type": "string" },
+    "observedAt": { "format": "date-time", "type": "string" },
+    "scope": { "const": "current-principal-authorized", "type": "string" }
+  },
+  "required": ["matterId", "items", "scope", "limit", "hasMore", "observedAt"],
+  "type": "object"
+}

@@ -1,0 +1,9 @@
+{
+  "name": "open-legal-workbench-document-engine-spike",
+  "private": true,
+  "type": "module",
+  "license": "Apache-2.0",
+  "dependencies": {
+    "docxodus": "14.2.0"
+  }
+}

@@ -1,0 +1,1309 @@
+{
+  "schemaVersion": 1,
+  "experiment": "tracked-native-batch-proof-v1",
+  "harnessStatus": "passed",
+  "capabilityStatus": "passed-within-single-run-tracked-profile",
+  "node": "v24.22.1",
+  "engine": {
+    "name": "docxodus-experimental-source-build",
+    "sourceCommit": "ceb5cde9dfc767a6ecc4726e06456f15b1249213",
+    "sourceArchiveSha256": "dc787abb3b735a6b82ad4e0e1c4d0cc0887f237a7104b2dc1a406dec55d49515",
+    "patchSha256": "8e717fa74b0803ecabac972706926cb4dca2b1929ffb450fe4d8ca97c6565a55",
+    "profile": "upstream-release-profiled-aot-sdk10.0.301-workload10.0.300",
+    "sdkVersion": "10.0.301",
+    "workloadSet": "10.0.300",
+    "artifactCount": 227,
+    "artifactManifestSha256": "2c5f8179b26362752d8c280d9af74226013a1ad3bf436ace4911a36372cbe074"
+  },
+  "fixtureCount": 6,
+  "positiveOperationCount": 12,
+  "protectedRefusalCount": 2,
+  "originalLegacyHashesVerified": 40,
+  "structuralControlsReproduced": 4,
+  "historicalReports": [
+    {
+      "path": "../structural-proof/results/bridge-proof.json",
+      "sha256": "4d9fa1b82fa23ca13c74b6592d3a513669f2bf34f4eaeefc8ba64c16af6ee46e"
+    },
+    {
+      "path": "../live-session-proof/results/live-session-proof.json",
+      "sha256": "1b0a8675e59ffcefc333255511991bf4b2cd11df3649cc8b9878a825252bed0c"
+    },
+    {
+      "path": "../saved-candidate-proof/results/saved-candidate-proof.json",
+      "sha256": "d1eaaee6167b82f58f6ae7e458751dc73d008ecf07ec6795b365cd7ec7cd1f41"
+    }
+  ],
+  "historicalReportsModified": false,
+  "privateHandlesInRetainedReport": false,
+  "rawReceiptDiagnosticsContainPrivateHandles": true,
+  "receiptPackageHashScope": "logical engine checkpoint; distinct from saved-byte SHA256",
+  "observedRevisionDatesScope": "engine execution clock, not verified human attribution or reproducible bytes",
+  "candidatePublished": false,
+  "productEngineAdopted": false,
+  "wordCompatibilityVerified": false,
+  "scope": "Owned offline single-run targets only. Raw tracked revision decisions precede explicit declaration/settings derivation; no durable artifacts, final-derived approval, general tracked-target plain rebind, Word or browser adoption.",
+  "rollback": {
+    "atomicFailureRolledBack": true,
+    "emptyUndoRedoHistoryPreserved": true,
+    "versionUnchanged": true,
+    "packageManifestUnchanged": true,
+    "revisionInventoryUnchanged": true,
+    "failedStepIndex": 1,
+    "rawReceiptSha256": "041f220c94b73a879fd638bcb626a2a52a07b04f74fe0674419f38f0e23b26e6"
+  },
+  "protectedRefusals": [
+    {
+      "fixture": "48-protected-on",
+      "protectedSourceRefusedBeforeOpen": true,
+      "candidateProduced": false
+    },
+    {
+      "fixture": "49-protected-off",
+      "protectedSourceRefusedBeforeOpen": true,
+      "candidateProduced": false
+    }
+  ],
+  "records": [
+    {
+      "fixture": "45-tracking-absent",
+      "operation": "tracked",
+      "originalSha256": "bb7c5fbf1e474ddd74b6ac762f4d17653ab20edbfb14f985f4818030741fd5f1",
+      "finalSha256": "40d6f884ecec1c6fe1beaf4b3bbbf3ab25d77980bc9860fa5b6fd21983e6cb1d",
+      "measurements": {
+        "inputSha256": "bb7c5fbf1e474ddd74b6ac762f4d17653ab20edbfb14f985f4818030741fd5f1",
+        "rawCandidateSha256": "a2aa72c47e333961949f6f5bd21a85bdc86f841d9108a89926b75b0a180becb0",
+        "rawReceiptSha256": "a8176e357e6775acf303aaae478b2b1e04540be635c72258967e9e7f2c6a320e",
+        "beforeRevisionCount": 2,
+        "afterRevisionCount": 4,
+        "addedNativeRevisions": [
+          {
+            "partUri": "/word/document.xml",
+            "family": "content_delete",
+            "type": "delete",
+            "nativeIds": ["1001"],
+            "nativeKeys": [
+              "kind=Content:http://schemas.openxmlformats.org/wordprocessingml/2006/main:del:1001"
+            ],
+            "textSha256": "624b60c58c9d8bfb6ff1886c2fd605d2adeb6ea4da576068201b6c6958ce93f4",
+            "authorSha256": "52a07a5e0ab4057fd769c6aa3cd43e47f9bf7d6801c4589c7a68c469594ffd57",
+            "date": "2026-10-28T15:32:36Z",
+            "resolutionStatus": "supported"
+          },
+          {
+            "partUri": "/word/document.xml",
+            "family": "content_insert",
+            "type": "insert",
+            "nativeIds": ["1002"],
+            "nativeKeys": [
+              "kind=Content:http://schemas.openxmlformats.org/wordprocessingml/2006/main:ins:1002"
+            ],
+            "textSha256": "39fa9ec190eee7b6f4dff1100d6343e10918d044c75eac8f9e9a2596173f80c9",
+            "authorSha256": "52a07a5e0ab4057fd769c6aa3cd43e47f9bf7d6801c4589c7a68c469594ffd57",
+            "date": "2026-10-28T15:32:36Z",
+            "resolutionStatus": "supported"
+          }
+        ],
+        "inheritedNativeRevisionCount": 2,
+        "revisionChangesComplete": true,
+        "warnings": [
+          "Tracked-revision date attributes may use the execution clock; compare revision ids, authors, types, text, and anchors across separate executions."
+        ],
+        "packageHash": "7a5ccad4790c60f94b8d80c6bb131ab101b0369ca33a8e63a0376a288cdc924d",
+        "atomicVersionBefore": 0,
+        "atomicVersionAfter": 1,
+        "originalUnchanged": true,
+        "trackedTargetPlainRebindSupported": false,
+        "privateHandlesPublished": false,
+        "preservationVerified": false
+      },
+      "declarationReceipt": {
+        "schemaVersion": 1,
+        "adapter": "utf8-declaration-label-restoration-v1",
+        "status": "derived",
+        "originalSha256": "bb7c5fbf1e474ddd74b6ac762f4d17653ab20edbfb14f985f4818030741fd5f1",
+        "rawCandidateSha256": "a2aa72c47e333961949f6f5bd21a85bdc86f841d9108a89926b75b0a180becb0",
+        "derivedCandidateSha256": "4ad5ca003bc46e6a87f6c8fe4049bede21180644c11b598ea8c5a87e00bb4aec",
+        "changedParts": [
+          {
+            "partUri": "/word/document.xml",
+            "rawPartSha256": "7b8fa4b37a75b035b19d8a315d409061c076e8945c4379d8d7c76b696cb54f6c",
+            "derivedPartSha256": "6384550b8c7f6ace765fa1387ef2bbc67402c9068f16c66207520bccaa5d2333"
+          },
+          {
+            "partUri": "/word/settings.xml",
+            "rawPartSha256": "e5f6b8ab1f1ae7df5cb11dc9855ef7353e4ca9dc26de90448ead4d7665bac345",
+            "derivedPartSha256": "c499695037cbd4b68aa02fc8f20d7488c1131f4806043c7d7de6f87cf5e6ee20"
+          },
+          {
+            "partUri": "/word/styles.xml",
+            "rawPartSha256": "8a2a577dcf666d72e715a06af84fbca835a034b160ce45d308a0575af0be99ff",
+            "derivedPartSha256": "cae7caba2c4f5a1c3fa2acc32bf0bb1a5761c2a34af83250e2c077c045a101ec"
+          }
+        ],
+        "substantiveValidationPerformed": false
+      },
+      "settingsReceipt": {
+        "schemaVersion": 1,
+        "adapter": "exact-track-revisions-restoration-v1",
+        "status": "derived",
+        "originalSha256": "bb7c5fbf1e474ddd74b6ac762f4d17653ab20edbfb14f985f4818030741fd5f1",
+        "candidateSha256": "4ad5ca003bc46e6a87f6c8fe4049bede21180644c11b598ea8c5a87e00bb4aec",
+        "derivedCandidateSha256": "40d6f884ecec1c6fe1beaf4b3bbbf3ab25d77980bc9860fa5b6fd21983e6cb1d",
+        "settingsPartUri": "/word/settings.xml",
+        "originalSettingsSha256": "f512cfe87e7b73f932720303d88d2a802a45dd52864e78b371c67538a4c4fc49",
+        "candidateSettingsSha256": "c499695037cbd4b68aa02fc8f20d7488c1131f4806043c7d7de6f87cf5e6ee20",
+        "derivedSettingsSha256": "1012de6ca783b75f6fe41b0c1e057327ec2e1119cbddda026ea8f1306493d7df",
+        "sourceTrackingPresent": false,
+        "restoredSubtreeByteLength": 0,
+        "otherPartPayloadsChanged": false,
+        "substantiveValidationPerformed": false
+      },
+      "validation": {
+        "schemaVersion": 1,
+        "validator": "single-run-tracked-native-batch-v1",
+        "status": "passed",
+        "operation": "tracked",
+        "inputSha256": "bb7c5fbf1e474ddd74b6ac762f4d17653ab20edbfb14f985f4818030741fd5f1",
+        "rawTrackedSha256": "a2aa72c47e333961949f6f5bd21a85bdc86f841d9108a89926b75b0a180becb0",
+        "trackedSha256": "40d6f884ecec1c6fe1beaf4b3bbbf3ab25d77980bc9860fa5b6fd21983e6cb1d",
+        "candidateSha256": "40d6f884ecec1c6fe1beaf4b3bbbf3ab25d77980bc9860fa5b6fd21983e6cb1d",
+        "inheritedCarrierCount": 2,
+        "newCarrierCount": 2,
+        "targetPartUri": "/word/document.xml",
+        "targetSourceAnchorId": "0c628288-7e7c-5585-842b-959de15bd131",
+        "targetNodeSha256": "ddb599568dbc22c933fe4dddd4c2ad1789e44c9aae7079e71a3c3f9f6dcd4d24",
+        "trackingStatePreserved": true,
+        "inheritedNativeCarriersPreserved": true,
+        "intraTargetFormattingVerified": true,
+        "dateAuthority": "observed engine execution clock; not trusted legal timestamp",
+        "wordCompatibilityVerified": false
+      },
+      "validationRequestSha256": "bb70e4eef25c4097ee562e1ac326419bc6a52128d1052f7a68de79456dabf043",
+      "plainTrackedTargetRebindSupported": false,
+      "candidatePublished": false
+    },
+    {
+      "fixture": "45-tracking-absent",
+      "operation": "accept",
+      "originalSha256": "bb7c5fbf1e474ddd74b6ac762f4d17653ab20edbfb14f985f4818030741fd5f1",
+      "finalSha256": "483f1d84edd5145568c8969df2d7280deac3a696dbe7961a8c8404b23317856a",
+      "measurements": {
+        "decision": "accept",
+        "inputRawCandidateSha256": "a2aa72c47e333961949f6f5bd21a85bdc86f841d9108a89926b75b0a180becb0",
+        "outputRawCandidateSha256": "76121273e3337c1e5df4f6332d75e6cac2b9507319bc7e1457fc2aa5e2609da3",
+        "resolvedNativeKeys": [
+          "[\"/word/document.xml\",\"del\",\"1001\"]",
+          "[\"/word/document.xml\",\"ins\",\"1002\"]"
+        ],
+        "inheritedRevisionCount": 2,
+        "inheritedRevisionsUnchanged": true,
+        "versionBefore": 0,
+        "versionAfter": 1,
+        "privateHandlesPublished": false,
+        "preservationVerified": false
+      },
+      "rawResolutionReceiptSha256": "1a2a8af65a8107bc5fbfd6b1983b026c90d76ac8b0fa7c46040d80f4c1896466",
+      "declarationReceipt": {
+        "schemaVersion": 1,
+        "adapter": "utf8-declaration-label-restoration-v1",
+        "status": "derived",
+        "originalSha256": "bb7c5fbf1e474ddd74b6ac762f4d17653ab20edbfb14f985f4818030741fd5f1",
+        "rawCandidateSha256": "76121273e3337c1e5df4f6332d75e6cac2b9507319bc7e1457fc2aa5e2609da3",
+        "derivedCandidateSha256": "b8377a5a01a368842a3f6460e4ac840aa97b19b431d7e09b368dd850e2e1a0d1",
+        "changedParts": [
+          {
+            "partUri": "/word/document.xml",
+            "rawPartSha256": "5e6b82f0e5ff3aa162b9ca0857988c9f937818c119367865f76e4b93d09eb816",
+            "derivedPartSha256": "494d0d101b8fa95855e43180ffdc71df45d4d552927fb1ef1ac01d87670a64ec"
+          },
+          {
+            "partUri": "/word/settings.xml",
+            "rawPartSha256": "e5f6b8ab1f1ae7df5cb11dc9855ef7353e4ca9dc26de90448ead4d7665bac345",
+            "derivedPartSha256": "c499695037cbd4b68aa02fc8f20d7488c1131f4806043c7d7de6f87cf5e6ee20"
+          },
+          {
+            "partUri": "/word/styles.xml",
+            "rawPartSha256": "8a2a577dcf666d72e715a06af84fbca835a034b160ce45d308a0575af0be99ff",
+            "derivedPartSha256": "cae7caba2c4f5a1c3fa2acc32bf0bb1a5761c2a34af83250e2c077c045a101ec"
+          }
+        ],
+        "substantiveValidationPerformed": false
+      },
+      "settingsReceipt": {
+        "schemaVersion": 1,
+        "adapter": "exact-track-revisions-restoration-v1",
+        "status": "derived",
+        "originalSha256": "bb7c5fbf1e474ddd74b6ac762f4d17653ab20edbfb14f985f4818030741fd5f1",
+        "candidateSha256": "b8377a5a01a368842a3f6460e4ac840aa97b19b431d7e09b368dd850e2e1a0d1",
+        "derivedCandidateSha256": "483f1d84edd5145568c8969df2d7280deac3a696dbe7961a8c8404b23317856a",
+        "settingsPartUri": "/word/settings.xml",
+        "originalSettingsSha256": "f512cfe87e7b73f932720303d88d2a802a45dd52864e78b371c67538a4c4fc49",
+        "candidateSettingsSha256": "c499695037cbd4b68aa02fc8f20d7488c1131f4806043c7d7de6f87cf5e6ee20",
+        "derivedSettingsSha256": "1012de6ca783b75f6fe41b0c1e057327ec2e1119cbddda026ea8f1306493d7df",
+        "sourceTrackingPresent": false,
+        "restoredSubtreeByteLength": 0,
+        "otherPartPayloadsChanged": false,
+        "substantiveValidationPerformed": false
+      },
+      "validation": {
+        "schemaVersion": 1,
+        "validator": "single-run-tracked-native-batch-v1",
+        "status": "passed",
+        "operation": "accept",
+        "inputSha256": "bb7c5fbf1e474ddd74b6ac762f4d17653ab20edbfb14f985f4818030741fd5f1",
+        "rawTrackedSha256": "a2aa72c47e333961949f6f5bd21a85bdc86f841d9108a89926b75b0a180becb0",
+        "trackedSha256": "40d6f884ecec1c6fe1beaf4b3bbbf3ab25d77980bc9860fa5b6fd21983e6cb1d",
+        "candidateSha256": "483f1d84edd5145568c8969df2d7280deac3a696dbe7961a8c8404b23317856a",
+        "inheritedCarrierCount": 2,
+        "newCarrierCount": 2,
+        "targetPartUri": "/word/document.xml",
+        "targetSourceAnchorId": "0c628288-7e7c-5585-842b-959de15bd131",
+        "targetNodeSha256": "a22761728fce4407d6f0e5aeb1e7908677db4b9e91aeaeedd2963fcce63ece0e",
+        "trackingStatePreserved": true,
+        "inheritedNativeCarriersPreserved": true,
+        "intraTargetFormattingVerified": true,
+        "dateAuthority": "observed engine execution clock; not trusted legal timestamp",
+        "wordCompatibilityVerified": false
+      },
+      "validationRequestSha256": "8475ee1ea3c15a13603e5e64d6bd098787665b9884bd83ed2df5a3044788c982",
+      "rebound": {
+        "candidateSha256": "483f1d84edd5145568c8969df2d7280deac3a696dbe7961a8c8404b23317856a",
+        "candidateInputVersionId": "189710cd-231d-52c8-800e-59368387fcaa",
+        "candidateProjectionSha256": "1920e509581e5da9ba251ba5b756ef073a3e06534f1e78fe8c4434616e59e3f7",
+        "reboundParagraphs": 3,
+        "sourceOutOfProfileCount": 0,
+        "sameSessionInfoCrosscheck": true,
+        "privateHandlesRetained": false
+      },
+      "resolutionInputScope": "exact raw tracked package; no approval of a derived artifact",
+      "candidatePublished": false
+    },
+    {
+      "fixture": "45-tracking-absent",
+      "operation": "reject",
+      "originalSha256": "bb7c5fbf1e474ddd74b6ac762f4d17653ab20edbfb14f985f4818030741fd5f1",
+      "finalSha256": "b6c542b1c8208f8d75bffe40cd11eed480ccd4855fa1fa59a5299722464790cd",
+      "measurements": {
+        "decision": "reject",
+        "inputRawCandidateSha256": "a2aa72c47e333961949f6f5bd21a85bdc86f841d9108a89926b75b0a180becb0",
+        "outputRawCandidateSha256": "f82bd47e801d307205bbc1be95a72e1ccd0eda3e136521647255839a1580e9d9",
+        "resolvedNativeKeys": [
+          "[\"/word/document.xml\",\"del\",\"1001\"]",
+          "[\"/word/document.xml\",\"ins\",\"1002\"]"
+        ],
+        "inheritedRevisionCount": 2,
+        "inheritedRevisionsUnchanged": true,
+        "versionBefore": 0,
+        "versionAfter": 1,
+        "privateHandlesPublished": false,
+        "preservationVerified": false
+      },
+      "rawResolutionReceiptSha256": "bda3967a5a0862ab25ca6dcbe32c683b2424850e7be1a552ee69245ad4def538",
+      "declarationReceipt": {
+        "schemaVersion": 1,
+        "adapter": "utf8-declaration-label-restoration-v1",
+        "status": "derived",
+        "originalSha256": "bb7c5fbf1e474ddd74b6ac762f4d17653ab20edbfb14f985f4818030741fd5f1",
+        "rawCandidateSha256": "f82bd47e801d307205bbc1be95a72e1ccd0eda3e136521647255839a1580e9d9",
+        "derivedCandidateSha256": "ab4403e0c121a332e6191095f00e499acd4c153ad89c9be3a713109b95dbc5ff",
+        "changedParts": [
+          {
+            "partUri": "/word/document.xml",
+            "rawPartSha256": "c8fc2b335e4e5696832cd556ed6d2137ad212957f60daed4bfed82669aff89d7",
+            "derivedPartSha256": "26b3288ce360d285af6fd29e86894ce2203d3c72f20f9f36a795d8fc3f29b118"
+          },
+          {
+            "partUri": "/word/settings.xml",
+            "rawPartSha256": "e5f6b8ab1f1ae7df5cb11dc9855ef7353e4ca9dc26de90448ead4d7665bac345",
+            "derivedPartSha256": "c499695037cbd4b68aa02fc8f20d7488c1131f4806043c7d7de6f87cf5e6ee20"
+          },
+          {
+            "partUri": "/word/styles.xml",
+            "rawPartSha256": "8a2a577dcf666d72e715a06af84fbca835a034b160ce45d308a0575af0be99ff",
+            "derivedPartSha256": "cae7caba2c4f5a1c3fa2acc32bf0bb1a5761c2a34af83250e2c077c045a101ec"
+          }
+        ],
+        "substantiveValidationPerformed": false
+      },
+      "settingsReceipt": {
+        "schemaVersion": 1,
+        "adapter": "exact-track-revisions-restoration-v1",
+        "status": "derived",
+        "originalSha256": "bb7c5fbf1e474ddd74b6ac762f4d17653ab20edbfb14f985f4818030741fd5f1",
+        "candidateSha256": "ab4403e0c121a332e6191095f00e499acd4c153ad89c9be3a713109b95dbc5ff",
+        "derivedCandidateSha256": "b6c542b1c8208f8d75bffe40cd11eed480ccd4855fa1fa59a5299722464790cd",
+        "settingsPartUri": "/word/settings.xml",
+        "originalSettingsSha256": "f512cfe87e7b73f932720303d88d2a802a45dd52864e78b371c67538a4c4fc49",
+        "candidateSettingsSha256": "c499695037cbd4b68aa02fc8f20d7488c1131f4806043c7d7de6f87cf5e6ee20",
+        "derivedSettingsSha256": "1012de6ca783b75f6fe41b0c1e057327ec2e1119cbddda026ea8f1306493d7df",
+        "sourceTrackingPresent": false,
+        "restoredSubtreeByteLength": 0,
+        "otherPartPayloadsChanged": false,
+        "substantiveValidationPerformed": false
+      },
+      "validation": {
+        "schemaVersion": 1,
+        "validator": "single-run-tracked-native-batch-v1",
+        "status": "passed",
+        "operation": "reject",
+        "inputSha256": "bb7c5fbf1e474ddd74b6ac762f4d17653ab20edbfb14f985f4818030741fd5f1",
+        "rawTrackedSha256": "a2aa72c47e333961949f6f5bd21a85bdc86f841d9108a89926b75b0a180becb0",
+        "trackedSha256": "40d6f884ecec1c6fe1beaf4b3bbbf3ab25d77980bc9860fa5b6fd21983e6cb1d",
+        "candidateSha256": "b6c542b1c8208f8d75bffe40cd11eed480ccd4855fa1fa59a5299722464790cd",
+        "inheritedCarrierCount": 2,
+        "newCarrierCount": 2,
+        "targetPartUri": "/word/document.xml",
+        "targetSourceAnchorId": "0c628288-7e7c-5585-842b-959de15bd131",
+        "targetNodeSha256": "98f319bda1f481e5909f205a8dc4c30d136605c7ded81464c6af5ffdc734eb2c",
+        "trackingStatePreserved": true,
+        "inheritedNativeCarriersPreserved": true,
+        "intraTargetFormattingVerified": true,
+        "dateAuthority": "observed engine execution clock; not trusted legal timestamp",
+        "wordCompatibilityVerified": false
+      },
+      "validationRequestSha256": "f9b352117ac49771c2bfea8d26a34d651ad814999cb046a07df024cc58fd8d97",
+      "rebound": {
+        "candidateSha256": "b6c542b1c8208f8d75bffe40cd11eed480ccd4855fa1fa59a5299722464790cd",
+        "candidateInputVersionId": "f7248803-e3e0-5ce9-80b9-175772d4d6ee",
+        "candidateProjectionSha256": "1920e509581e5da9ba251ba5b756ef073a3e06534f1e78fe8c4434616e59e3f7",
+        "reboundParagraphs": 3,
+        "sourceOutOfProfileCount": 0,
+        "sameSessionInfoCrosscheck": true,
+        "privateHandlesRetained": false
+      },
+      "resolutionInputScope": "exact raw tracked package; no approval of a derived artifact",
+      "candidatePublished": false
+    },
+    {
+      "fixture": "46-tracking-on",
+      "operation": "tracked",
+      "originalSha256": "ee71d62374ed96d162e876be61e35b021c27d97a77a076219f431df84c76879c",
+      "finalSha256": "6a960c27cc90a77c4c27e6fe425a0c11fdd84667136a3f748129a1cc7b29d2d3",
+      "measurements": {
+        "inputSha256": "ee71d62374ed96d162e876be61e35b021c27d97a77a076219f431df84c76879c",
+        "rawCandidateSha256": "d6da0ba826ba7d574b6e7128fcbd0f1cd154239d1926f7d742d815289ee9d3b4",
+        "rawReceiptSha256": "7dffd9f172c1c2fdbbc9b98ff8ac4ea4f7dd346f1a9ff03a8618867450335d76",
+        "beforeRevisionCount": 2,
+        "afterRevisionCount": 4,
+        "addedNativeRevisions": [
+          {
+            "partUri": "/word/document.xml",
+            "family": "content_delete",
+            "type": "delete",
+            "nativeIds": ["1001"],
+            "nativeKeys": [
+              "kind=Content:http://schemas.openxmlformats.org/wordprocessingml/2006/main:del:1001"
+            ],
+            "textSha256": "624b60c58c9d8bfb6ff1886c2fd605d2adeb6ea4da576068201b6c6958ce93f4",
+            "authorSha256": "52a07a5e0ab4057fd769c6aa3cd43e47f9bf7d6801c4589c7a68c469594ffd57",
+            "date": "2026-10-28T15:32:37Z",
+            "resolutionStatus": "supported"
+          },
+          {
+            "partUri": "/word/document.xml",
+            "family": "content_insert",
+            "type": "insert",
+            "nativeIds": ["1002"],
+            "nativeKeys": [
+              "kind=Content:http://schemas.openxmlformats.org/wordprocessingml/2006/main:ins:1002"
+            ],
+            "textSha256": "39fa9ec190eee7b6f4dff1100d6343e10918d044c75eac8f9e9a2596173f80c9",
+            "authorSha256": "52a07a5e0ab4057fd769c6aa3cd43e47f9bf7d6801c4589c7a68c469594ffd57",
+            "date": "2026-10-28T15:32:37Z",
+            "resolutionStatus": "supported"
+          }
+        ],
+        "inheritedNativeRevisionCount": 2,
+        "revisionChangesComplete": true,
+        "warnings": [
+          "Tracked-revision date attributes may use the execution clock; compare revision ids, authors, types, text, and anchors across separate executions."
+        ],
+        "packageHash": "c9e4024a4151b08d1dbf25087d216dd60c74219553a6aa1b893cbe3375c1505f",
+        "atomicVersionBefore": 0,
+        "atomicVersionAfter": 1,
+        "originalUnchanged": true,
+        "trackedTargetPlainRebindSupported": false,
+        "privateHandlesPublished": false,
+        "preservationVerified": false
+      },
+      "declarationReceipt": {
+        "schemaVersion": 1,
+        "adapter": "utf8-declaration-label-restoration-v1",
+        "status": "derived",
+        "originalSha256": "ee71d62374ed96d162e876be61e35b021c27d97a77a076219f431df84c76879c",
+        "rawCandidateSha256": "d6da0ba826ba7d574b6e7128fcbd0f1cd154239d1926f7d742d815289ee9d3b4",
+        "derivedCandidateSha256": "31dc2565cd7d37afeae8f6516b6550d277064771e2ec2f9475c289b71e1c7f68",
+        "changedParts": [
+          {
+            "partUri": "/word/document.xml",
+            "rawPartSha256": "9ce015871daaec82b59669b6622567237d9bb852e9c4a7b0c95ad2c7947d20d7",
+            "derivedPartSha256": "8651a46f7e88814b723130730d8e5688ee194859d9dedbf44b2eab79a23c3eb1"
+          },
+          {
+            "partUri": "/word/settings.xml",
+            "rawPartSha256": "4257ec44c13e9f9c64bca5004cb4539d4683eeb826db4196dd03b2ceb798b423",
+            "derivedPartSha256": "3775cbc2129a995e8313fc499c9c3cad48a1fefa729d7d3505080f2428728e9b"
+          },
+          {
+            "partUri": "/word/styles.xml",
+            "rawPartSha256": "8a2a577dcf666d72e715a06af84fbca835a034b160ce45d308a0575af0be99ff",
+            "derivedPartSha256": "cae7caba2c4f5a1c3fa2acc32bf0bb1a5761c2a34af83250e2c077c045a101ec"
+          }
+        ],
+        "substantiveValidationPerformed": false
+      },
+      "settingsReceipt": {
+        "schemaVersion": 1,
+        "adapter": "exact-track-revisions-restoration-v1",
+        "status": "derived",
+        "originalSha256": "ee71d62374ed96d162e876be61e35b021c27d97a77a076219f431df84c76879c",
+        "candidateSha256": "31dc2565cd7d37afeae8f6516b6550d277064771e2ec2f9475c289b71e1c7f68",
+        "derivedCandidateSha256": "6a960c27cc90a77c4c27e6fe425a0c11fdd84667136a3f748129a1cc7b29d2d3",
+        "settingsPartUri": "/word/settings.xml",
+        "originalSettingsSha256": "70c9e41d8e5e5d72a43649d07d40a1e21adfad2373ccd4c5c35deae599e4e166",
+        "candidateSettingsSha256": "3775cbc2129a995e8313fc499c9c3cad48a1fefa729d7d3505080f2428728e9b",
+        "derivedSettingsSha256": "5e346340b799a0638548ccfe77252660ac353773c1684444081c32eadb14d108",
+        "sourceTrackingPresent": true,
+        "restoredSubtreeByteLength": 19,
+        "otherPartPayloadsChanged": false,
+        "substantiveValidationPerformed": false
+      },
+      "validation": {
+        "schemaVersion": 1,
+        "validator": "single-run-tracked-native-batch-v1",
+        "status": "passed",
+        "operation": "tracked",
+        "inputSha256": "ee71d62374ed96d162e876be61e35b021c27d97a77a076219f431df84c76879c",
+        "rawTrackedSha256": "d6da0ba826ba7d574b6e7128fcbd0f1cd154239d1926f7d742d815289ee9d3b4",
+        "trackedSha256": "6a960c27cc90a77c4c27e6fe425a0c11fdd84667136a3f748129a1cc7b29d2d3",
+        "candidateSha256": "6a960c27cc90a77c4c27e6fe425a0c11fdd84667136a3f748129a1cc7b29d2d3",
+        "inheritedCarrierCount": 2,
+        "newCarrierCount": 2,
+        "targetPartUri": "/word/document.xml",
+        "targetSourceAnchorId": "37a01251-b0f4-5f1c-b470-32505c178017",
+        "targetNodeSha256": "09995db0b01eaef49bd805d8b3f56a6088ef67962bd2cfb9d8d50b656129f5a4",
+        "trackingStatePreserved": true,
+        "inheritedNativeCarriersPreserved": true,
+        "intraTargetFormattingVerified": true,
+        "dateAuthority": "observed engine execution clock; not trusted legal timestamp",
+        "wordCompatibilityVerified": false
+      },
+      "validationRequestSha256": "057372af128bca9e80983a0f34daafc3482c7a07e9eddc2331ceb86792baf59e",
+      "plainTrackedTargetRebindSupported": false,
+      "candidatePublished": false
+    },
+    {
+      "fixture": "46-tracking-on",
+      "operation": "accept",
+      "originalSha256": "ee71d62374ed96d162e876be61e35b021c27d97a77a076219f431df84c76879c",
+      "finalSha256": "8ac2221b9239f65920e694b198dab6afff0167d9b65eb218202fd75c5a50f88d",
+      "measurements": {
+        "decision": "accept",
+        "inputRawCandidateSha256": "d6da0ba826ba7d574b6e7128fcbd0f1cd154239d1926f7d742d815289ee9d3b4",
+        "outputRawCandidateSha256": "b2f9f59f48a3ce7d6c74b737f2b209229c22820ee604bb81da2bc5898c4786ec",
+        "resolvedNativeKeys": [
+          "[\"/word/document.xml\",\"del\",\"1001\"]",
+          "[\"/word/document.xml\",\"ins\",\"1002\"]"
+        ],
+        "inheritedRevisionCount": 2,
+        "inheritedRevisionsUnchanged": true,
+        "versionBefore": 0,
+        "versionAfter": 1,
+        "privateHandlesPublished": false,
+        "preservationVerified": false
+      },
+      "rawResolutionReceiptSha256": "090eb50d477f1d2dc515f3ab6ea27ecf83541f53f06392c924e7b82e8e841b95",
+      "declarationReceipt": {
+        "schemaVersion": 1,
+        "adapter": "utf8-declaration-label-restoration-v1",
+        "status": "derived",
+        "originalSha256": "ee71d62374ed96d162e876be61e35b021c27d97a77a076219f431df84c76879c",
+        "rawCandidateSha256": "b2f9f59f48a3ce7d6c74b737f2b209229c22820ee604bb81da2bc5898c4786ec",
+        "derivedCandidateSha256": "6b7255945e1bfb967c6993948db7ac3aa1d41d38d917ea4aa6c28ade797dcf59",
+        "changedParts": [
+          {
+            "partUri": "/word/document.xml",
+            "rawPartSha256": "62f995d32b826b7f80cbda2403bf2750e2c48a0d74ffe55f9afe98f1645a4f0b",
+            "derivedPartSha256": "933982faa2ecc02ca67ff7e3dcf80053aca29b23e4dffe9df5e8279f9f85f3da"
+          },
+          {
+            "partUri": "/word/settings.xml",
+            "rawPartSha256": "4257ec44c13e9f9c64bca5004cb4539d4683eeb826db4196dd03b2ceb798b423",
+            "derivedPartSha256": "3775cbc2129a995e8313fc499c9c3cad48a1fefa729d7d3505080f2428728e9b"
+          },
+          {
+            "partUri": "/word/styles.xml",
+            "rawPartSha256": "8a2a577dcf666d72e715a06af84fbca835a034b160ce45d308a0575af0be99ff",
+            "derivedPartSha256": "cae7caba2c4f5a1c3fa2acc32bf0bb1a5761c2a34af83250e2c077c045a101ec"
+          }
+        ],
+        "substantiveValidationPerformed": false
+      },
+      "settingsReceipt": {
+        "schemaVersion": 1,
+        "adapter": "exact-track-revisions-restoration-v1",
+        "status": "derived",
+        "originalSha256": "ee71d62374ed96d162e876be61e35b021c27d97a77a076219f431df84c76879c",
+        "candidateSha256": "6b7255945e1bfb967c6993948db7ac3aa1d41d38d917ea4aa6c28ade797dcf59",
+        "derivedCandidateSha256": "8ac2221b9239f65920e694b198dab6afff0167d9b65eb218202fd75c5a50f88d",
+        "settingsPartUri": "/word/settings.xml",
+        "originalSettingsSha256": "70c9e41d8e5e5d72a43649d07d40a1e21adfad2373ccd4c5c35deae599e4e166",
+        "candidateSettingsSha256": "3775cbc2129a995e8313fc499c9c3cad48a1fefa729d7d3505080f2428728e9b",
+        "derivedSettingsSha256": "5e346340b799a0638548ccfe77252660ac353773c1684444081c32eadb14d108",
+        "sourceTrackingPresent": true,
+        "restoredSubtreeByteLength": 19,
+        "otherPartPayloadsChanged": false,
+        "substantiveValidationPerformed": false
+      },
+      "validation": {
+        "schemaVersion": 1,
+        "validator": "single-run-tracked-native-batch-v1",
+        "status": "passed",
+        "operation": "accept",
+        "inputSha256": "ee71d62374ed96d162e876be61e35b021c27d97a77a076219f431df84c76879c",
+        "rawTrackedSha256": "d6da0ba826ba7d574b6e7128fcbd0f1cd154239d1926f7d742d815289ee9d3b4",
+        "trackedSha256": "6a960c27cc90a77c4c27e6fe425a0c11fdd84667136a3f748129a1cc7b29d2d3",
+        "candidateSha256": "8ac2221b9239f65920e694b198dab6afff0167d9b65eb218202fd75c5a50f88d",
+        "inheritedCarrierCount": 2,
+        "newCarrierCount": 2,
+        "targetPartUri": "/word/document.xml",
+        "targetSourceAnchorId": "37a01251-b0f4-5f1c-b470-32505c178017",
+        "targetNodeSha256": "a22761728fce4407d6f0e5aeb1e7908677db4b9e91aeaeedd2963fcce63ece0e",
+        "trackingStatePreserved": true,
+        "inheritedNativeCarriersPreserved": true,
+        "intraTargetFormattingVerified": true,
+        "dateAuthority": "observed engine execution clock; not trusted legal timestamp",
+        "wordCompatibilityVerified": false
+      },
+      "validationRequestSha256": "f62bb8d397d178c30a5c2638db21d131a424e1b69ae88a5806c7dff033289d6a",
+      "rebound": {
+        "candidateSha256": "8ac2221b9239f65920e694b198dab6afff0167d9b65eb218202fd75c5a50f88d",
+        "candidateInputVersionId": "31719069-e3df-58f0-beca-16c46c56d39a",
+        "candidateProjectionSha256": "1920e509581e5da9ba251ba5b756ef073a3e06534f1e78fe8c4434616e59e3f7",
+        "reboundParagraphs": 3,
+        "sourceOutOfProfileCount": 0,
+        "sameSessionInfoCrosscheck": true,
+        "privateHandlesRetained": false
+      },
+      "resolutionInputScope": "exact raw tracked package; no approval of a derived artifact",
+      "candidatePublished": false
+    },
+    {
+      "fixture": "46-tracking-on",
+      "operation": "reject",
+      "originalSha256": "ee71d62374ed96d162e876be61e35b021c27d97a77a076219f431df84c76879c",
+      "finalSha256": "346182165196b53036a8575b5092c7adbfcc73ed10c01e08a01f145b632a3589",
+      "measurements": {
+        "decision": "reject",
+        "inputRawCandidateSha256": "d6da0ba826ba7d574b6e7128fcbd0f1cd154239d1926f7d742d815289ee9d3b4",
+        "outputRawCandidateSha256": "17ba68d47acac9922a7d7b8870ac2af47cc0e94eb33b8e8538798e8c038fb99a",
+        "resolvedNativeKeys": [
+          "[\"/word/document.xml\",\"del\",\"1001\"]",
+          "[\"/word/document.xml\",\"ins\",\"1002\"]"
+        ],
+        "inheritedRevisionCount": 2,
+        "inheritedRevisionsUnchanged": true,
+        "versionBefore": 0,
+        "versionAfter": 1,
+        "privateHandlesPublished": false,
+        "preservationVerified": false
+      },
+      "rawResolutionReceiptSha256": "c436cb949cd2f3c84614883e998ee745bdeb531fa7ba0b94731f66d53b92737f",
+      "declarationReceipt": {
+        "schemaVersion": 1,
+        "adapter": "utf8-declaration-label-restoration-v1",
+        "status": "derived",
+        "originalSha256": "ee71d62374ed96d162e876be61e35b021c27d97a77a076219f431df84c76879c",
+        "rawCandidateSha256": "17ba68d47acac9922a7d7b8870ac2af47cc0e94eb33b8e8538798e8c038fb99a",
+        "derivedCandidateSha256": "81d74398064e9f87899dd9b76b0d67df803d96b06e2bfb641c863bae11204f64",
+        "changedParts": [
+          {
+            "partUri": "/word/document.xml",
+            "rawPartSha256": "78ef3636c92c308148aa81320b4ab00c7fdc1dab026cd2cc89bb64f019e15f4c",
+            "derivedPartSha256": "daeca01d48fa81b363ad22981faf5fa0398b8d37f743a64b8c505683307920ed"
+          },
+          {
+            "partUri": "/word/settings.xml",
+            "rawPartSha256": "4257ec44c13e9f9c64bca5004cb4539d4683eeb826db4196dd03b2ceb798b423",
+            "derivedPartSha256": "3775cbc2129a995e8313fc499c9c3cad48a1fefa729d7d3505080f2428728e9b"
+          },
+          {
+            "partUri": "/word/styles.xml",
+            "rawPartSha256": "8a2a577dcf666d72e715a06af84fbca835a034b160ce45d308a0575af0be99ff",
+            "derivedPartSha256": "cae7caba2c4f5a1c3fa2acc32bf0bb1a5761c2a34af83250e2c077c045a101ec"
+          }
+        ],
+        "substantiveValidationPerformed": false
+      },
+      "settingsReceipt": {
+        "schemaVersion": 1,
+        "adapter": "exact-track-revisions-restoration-v1",
+        "status": "derived",
+        "originalSha256": "ee71d62374ed96d162e876be61e35b021c27d97a77a076219f431df84c76879c",
+        "candidateSha256": "81d74398064e9f87899dd9b76b0d67df803d96b06e2bfb641c863bae11204f64",
+        "derivedCandidateSha256": "346182165196b53036a8575b5092c7adbfcc73ed10c01e08a01f145b632a3589",
+        "settingsPartUri": "/word/settings.xml",
+        "originalSettingsSha256": "70c9e41d8e5e5d72a43649d07d40a1e21adfad2373ccd4c5c35deae599e4e166",
+        "candidateSettingsSha256": "3775cbc2129a995e8313fc499c9c3cad48a1fefa729d7d3505080f2428728e9b",
+        "derivedSettingsSha256": "5e346340b799a0638548ccfe77252660ac353773c1684444081c32eadb14d108",
+        "sourceTrackingPresent": true,
+        "restoredSubtreeByteLength": 19,
+        "otherPartPayloadsChanged": false,
+        "substantiveValidationPerformed": false
+      },
+      "validation": {
+        "schemaVersion": 1,
+        "validator": "single-run-tracked-native-batch-v1",
+        "status": "passed",
+        "operation": "reject",
+        "inputSha256": "ee71d62374ed96d162e876be61e35b021c27d97a77a076219f431df84c76879c",
+        "rawTrackedSha256": "d6da0ba826ba7d574b6e7128fcbd0f1cd154239d1926f7d742d815289ee9d3b4",
+        "trackedSha256": "6a960c27cc90a77c4c27e6fe425a0c11fdd84667136a3f748129a1cc7b29d2d3",
+        "candidateSha256": "346182165196b53036a8575b5092c7adbfcc73ed10c01e08a01f145b632a3589",
+        "inheritedCarrierCount": 2,
+        "newCarrierCount": 2,
+        "targetPartUri": "/word/document.xml",
+        "targetSourceAnchorId": "37a01251-b0f4-5f1c-b470-32505c178017",
+        "targetNodeSha256": "98f319bda1f481e5909f205a8dc4c30d136605c7ded81464c6af5ffdc734eb2c",
+        "trackingStatePreserved": true,
+        "inheritedNativeCarriersPreserved": true,
+        "intraTargetFormattingVerified": true,
+        "dateAuthority": "observed engine execution clock; not trusted legal timestamp",
+        "wordCompatibilityVerified": false
+      },
+      "validationRequestSha256": "5ce464aa1b475274f6ebdc4e23f38fdbdb76e581a7269db3281f7e022b9d71a6",
+      "rebound": {
+        "candidateSha256": "346182165196b53036a8575b5092c7adbfcc73ed10c01e08a01f145b632a3589",
+        "candidateInputVersionId": "7c21fd78-120f-5b04-90ce-49871646a6a3",
+        "candidateProjectionSha256": "1920e509581e5da9ba251ba5b756ef073a3e06534f1e78fe8c4434616e59e3f7",
+        "reboundParagraphs": 3,
+        "sourceOutOfProfileCount": 0,
+        "sameSessionInfoCrosscheck": true,
+        "privateHandlesRetained": false
+      },
+      "resolutionInputScope": "exact raw tracked package; no approval of a derived artifact",
+      "candidatePublished": false
+    },
+    {
+      "fixture": "47-tracking-off",
+      "operation": "tracked",
+      "originalSha256": "1bbe0274a5a754c9b89c7a1242c421f95d3aea8dde3b4bf900501103b12b8332",
+      "finalSha256": "b2dbbf3e28410ed76611ff7d6cd5b93f9db0ee53df623f6c99c25d314d14ced9",
+      "measurements": {
+        "inputSha256": "1bbe0274a5a754c9b89c7a1242c421f95d3aea8dde3b4bf900501103b12b8332",
+        "rawCandidateSha256": "2bd0c757f9b00041639fcbfe4e187aada97dc28576e28066345f206a217aeb21",
+        "rawReceiptSha256": "de447320823b4c439d1dd80d4f95d56ad30f933738667bae00691e567541984b",
+        "beforeRevisionCount": 2,
+        "afterRevisionCount": 4,
+        "addedNativeRevisions": [
+          {
+            "partUri": "/word/document.xml",
+            "family": "content_delete",
+            "type": "delete",
+            "nativeIds": ["1001"],
+            "nativeKeys": [
+              "kind=Content:http://schemas.openxmlformats.org/wordprocessingml/2006/main:del:1001"
+            ],
+            "textSha256": "624b60c58c9d8bfb6ff1886c2fd605d2adeb6ea4da576068201b6c6958ce93f4",
+            "authorSha256": "52a07a5e0ab4057fd769c6aa3cd43e47f9bf7d6801c4589c7a68c469594ffd57",
+            "date": "2026-10-28T15:32:39Z",
+            "resolutionStatus": "supported"
+          },
+          {
+            "partUri": "/word/document.xml",
+            "family": "content_insert",
+            "type": "insert",
+            "nativeIds": ["1002"],
+            "nativeKeys": [
+              "kind=Content:http://schemas.openxmlformats.org/wordprocessingml/2006/main:ins:1002"
+            ],
+            "textSha256": "39fa9ec190eee7b6f4dff1100d6343e10918d044c75eac8f9e9a2596173f80c9",
+            "authorSha256": "52a07a5e0ab4057fd769c6aa3cd43e47f9bf7d6801c4589c7a68c469594ffd57",
+            "date": "2026-10-28T15:32:39Z",
+            "resolutionStatus": "supported"
+          }
+        ],
+        "inheritedNativeRevisionCount": 2,
+        "revisionChangesComplete": true,
+        "warnings": [
+          "Tracked-revision date attributes may use the execution clock; compare revision ids, authors, types, text, and anchors across separate executions."
+        ],
+        "packageHash": "e1027b1b9c8efb599e8370facfd14192038a2475c0dac7b4a694c226a596ba9a",
+        "atomicVersionBefore": 0,
+        "atomicVersionAfter": 1,
+        "originalUnchanged": true,
+        "trackedTargetPlainRebindSupported": false,
+        "privateHandlesPublished": false,
+        "preservationVerified": false
+      },
+      "declarationReceipt": {
+        "schemaVersion": 1,
+        "adapter": "utf8-declaration-label-restoration-v1",
+        "status": "derived",
+        "originalSha256": "1bbe0274a5a754c9b89c7a1242c421f95d3aea8dde3b4bf900501103b12b8332",
+        "rawCandidateSha256": "2bd0c757f9b00041639fcbfe4e187aada97dc28576e28066345f206a217aeb21",
+        "derivedCandidateSha256": "3ed6b64a53b2bdee6c1acf71d11e89dec457a51791ca34fe93e45bfec0a2391c",
+        "changedParts": [
+          {
+            "partUri": "/word/document.xml",
+            "rawPartSha256": "5fa2e420d99aaa816e554f359590a9b3639527c6f50b7253d434e6e319944f71",
+            "derivedPartSha256": "237826cd0713f55b57558e884f9e051a03df5be525e34f7b5b3267e3efb05666"
+          },
+          {
+            "partUri": "/word/settings.xml",
+            "rawPartSha256": "4257ec44c13e9f9c64bca5004cb4539d4683eeb826db4196dd03b2ceb798b423",
+            "derivedPartSha256": "3775cbc2129a995e8313fc499c9c3cad48a1fefa729d7d3505080f2428728e9b"
+          },
+          {
+            "partUri": "/word/styles.xml",
+            "rawPartSha256": "8a2a577dcf666d72e715a06af84fbca835a034b160ce45d308a0575af0be99ff",
+            "derivedPartSha256": "cae7caba2c4f5a1c3fa2acc32bf0bb1a5761c2a34af83250e2c077c045a101ec"
+          }
+        ],
+        "substantiveValidationPerformed": false
+      },
+      "settingsReceipt": {
+        "schemaVersion": 1,
+        "adapter": "exact-track-revisions-restoration-v1",
+        "status": "derived",
+        "originalSha256": "1bbe0274a5a754c9b89c7a1242c421f95d3aea8dde3b4bf900501103b12b8332",
+        "candidateSha256": "3ed6b64a53b2bdee6c1acf71d11e89dec457a51791ca34fe93e45bfec0a2391c",
+        "derivedCandidateSha256": "b2dbbf3e28410ed76611ff7d6cd5b93f9db0ee53df623f6c99c25d314d14ced9",
+        "settingsPartUri": "/word/settings.xml",
+        "originalSettingsSha256": "823d2a0d96c2313ed241976f4ff28b6b7bf2a1dd2e7e66d438c46acb9b1e8eb4",
+        "candidateSettingsSha256": "3775cbc2129a995e8313fc499c9c3cad48a1fefa729d7d3505080f2428728e9b",
+        "derivedSettingsSha256": "31c49a3e8a40bd9c62f44082cc9a099bb2e39f8fe48466aff85261157b7fdeca",
+        "sourceTrackingPresent": true,
+        "restoredSubtreeByteLength": 33,
+        "otherPartPayloadsChanged": false,
+        "substantiveValidationPerformed": false
+      },
+      "validation": {
+        "schemaVersion": 1,
+        "validator": "single-run-tracked-native-batch-v1",
+        "status": "passed",
+        "operation": "tracked",
+        "inputSha256": "1bbe0274a5a754c9b89c7a1242c421f95d3aea8dde3b4bf900501103b12b8332",
+        "rawTrackedSha256": "2bd0c757f9b00041639fcbfe4e187aada97dc28576e28066345f206a217aeb21",
+        "trackedSha256": "b2dbbf3e28410ed76611ff7d6cd5b93f9db0ee53df623f6c99c25d314d14ced9",
+        "candidateSha256": "b2dbbf3e28410ed76611ff7d6cd5b93f9db0ee53df623f6c99c25d314d14ced9",
+        "inheritedCarrierCount": 2,
+        "newCarrierCount": 2,
+        "targetPartUri": "/word/document.xml",
+        "targetSourceAnchorId": "b1be8175-736d-500d-a268-1a28e659d9bc",
+        "targetNodeSha256": "c65dda53a0a2b0bbd3f1e469b3aeedf9a491c2afe27e8380da925534d0c86e78",
+        "trackingStatePreserved": true,
+        "inheritedNativeCarriersPreserved": true,
+        "intraTargetFormattingVerified": true,
+        "dateAuthority": "observed engine execution clock; not trusted legal timestamp",
+        "wordCompatibilityVerified": false
+      },
+      "validationRequestSha256": "5b5ba3e7d4b64db209b1597a9a1f280f67b740e1dcfc23bde9ab757dbcbf7bc5",
+      "plainTrackedTargetRebindSupported": false,
+      "candidatePublished": false
+    },
+    {
+      "fixture": "47-tracking-off",
+      "operation": "accept",
+      "originalSha256": "1bbe0274a5a754c9b89c7a1242c421f95d3aea8dde3b4bf900501103b12b8332",
+      "finalSha256": "66fd018d47643483cc00de0343298b33f1946a716ec0327206c2f0c9ee872cde",
+      "measurements": {
+        "decision": "accept",
+        "inputRawCandidateSha256": "2bd0c757f9b00041639fcbfe4e187aada97dc28576e28066345f206a217aeb21",
+        "outputRawCandidateSha256": "72cfe1a2503ec77f9418f9282587ca0e28862fca70ea6f54ff9c1a2c46e9bc84",
+        "resolvedNativeKeys": [
+          "[\"/word/document.xml\",\"del\",\"1001\"]",
+          "[\"/word/document.xml\",\"ins\",\"1002\"]"
+        ],
+        "inheritedRevisionCount": 2,
+        "inheritedRevisionsUnchanged": true,
+        "versionBefore": 0,
+        "versionAfter": 1,
+        "privateHandlesPublished": false,
+        "preservationVerified": false
+      },
+      "rawResolutionReceiptSha256": "7fef6cbd35ee28c67fd9289ed7a1b4e0e0f54d9b9608bbc2d4c22b07857b031a",
+      "declarationReceipt": {
+        "schemaVersion": 1,
+        "adapter": "utf8-declaration-label-restoration-v1",
+        "status": "derived",
+        "originalSha256": "1bbe0274a5a754c9b89c7a1242c421f95d3aea8dde3b4bf900501103b12b8332",
+        "rawCandidateSha256": "72cfe1a2503ec77f9418f9282587ca0e28862fca70ea6f54ff9c1a2c46e9bc84",
+        "derivedCandidateSha256": "8eaeefdf04842e354e322f9d6b9c721e6bbe6afa50e08b87057a53bc84f44cf0",
+        "changedParts": [
+          {
+            "partUri": "/word/document.xml",
+            "rawPartSha256": "635960c733cd4538423ceea3076b541885a18e3737a0685348fb2d8b6703758c",
+            "derivedPartSha256": "c09bef17b2942c37b65ef884935683a2ae0c875bba99c1ed713c8b5b2438fa34"
+          },
+          {
+            "partUri": "/word/settings.xml",
+            "rawPartSha256": "4257ec44c13e9f9c64bca5004cb4539d4683eeb826db4196dd03b2ceb798b423",
+            "derivedPartSha256": "3775cbc2129a995e8313fc499c9c3cad48a1fefa729d7d3505080f2428728e9b"
+          },
+          {
+            "partUri": "/word/styles.xml",
+            "rawPartSha256": "8a2a577dcf666d72e715a06af84fbca835a034b160ce45d308a0575af0be99ff",
+            "derivedPartSha256": "cae7caba2c4f5a1c3fa2acc32bf0bb1a5761c2a34af83250e2c077c045a101ec"
+          }
+        ],
+        "substantiveValidationPerformed": false
+      },
+      "settingsReceipt": {
+        "schemaVersion": 1,
+        "adapter": "exact-track-revisions-restoration-v1",
+        "status": "derived",
+        "originalSha256": "1bbe0274a5a754c9b89c7a1242c421f95d3aea8dde3b4bf900501103b12b8332",
+        "candidateSha256": "8eaeefdf04842e354e322f9d6b9c721e6bbe6afa50e08b87057a53bc84f44cf0",
+        "derivedCandidateSha256": "66fd018d47643483cc00de0343298b33f1946a716ec0327206c2f0c9ee872cde",
+        "settingsPartUri": "/word/settings.xml",
+        "originalSettingsSha256": "823d2a0d96c2313ed241976f4ff28b6b7bf2a1dd2e7e66d438c46acb9b1e8eb4",
+        "candidateSettingsSha256": "3775cbc2129a995e8313fc499c9c3cad48a1fefa729d7d3505080f2428728e9b",
+        "derivedSettingsSha256": "31c49a3e8a40bd9c62f44082cc9a099bb2e39f8fe48466aff85261157b7fdeca",
+        "sourceTrackingPresent": true,
+        "restoredSubtreeByteLength": 33,
+        "otherPartPayloadsChanged": false,
+        "substantiveValidationPerformed": false
+      },
+      "validation": {
+        "schemaVersion": 1,
+        "validator": "single-run-tracked-native-batch-v1",
+        "status": "passed",
+        "operation": "accept",
+        "inputSha256": "1bbe0274a5a754c9b89c7a1242c421f95d3aea8dde3b4bf900501103b12b8332",
+        "rawTrackedSha256": "2bd0c757f9b00041639fcbfe4e187aada97dc28576e28066345f206a217aeb21",
+        "trackedSha256": "b2dbbf3e28410ed76611ff7d6cd5b93f9db0ee53df623f6c99c25d314d14ced9",
+        "candidateSha256": "66fd018d47643483cc00de0343298b33f1946a716ec0327206c2f0c9ee872cde",
+        "inheritedCarrierCount": 2,
+        "newCarrierCount": 2,
+        "targetPartUri": "/word/document.xml",
+        "targetSourceAnchorId": "b1be8175-736d-500d-a268-1a28e659d9bc",
+        "targetNodeSha256": "a22761728fce4407d6f0e5aeb1e7908677db4b9e91aeaeedd2963fcce63ece0e",
+        "trackingStatePreserved": true,
+        "inheritedNativeCarriersPreserved": true,
+        "intraTargetFormattingVerified": true,
+        "dateAuthority": "observed engine execution clock; not trusted legal timestamp",
+        "wordCompatibilityVerified": false
+      },
+      "validationRequestSha256": "aad877f395b67cb02ebdd3446da93efbc2cccb1fcba8b8a9fb04c61a781c5664",
+      "rebound": {
+        "candidateSha256": "66fd018d47643483cc00de0343298b33f1946a716ec0327206c2f0c9ee872cde",
+        "candidateInputVersionId": "8af41c36-b76c-5283-b19e-35d999ce6acd",
+        "candidateProjectionSha256": "1920e509581e5da9ba251ba5b756ef073a3e06534f1e78fe8c4434616e59e3f7",
+        "reboundParagraphs": 3,
+        "sourceOutOfProfileCount": 0,
+        "sameSessionInfoCrosscheck": true,
+        "privateHandlesRetained": false
+      },
+      "resolutionInputScope": "exact raw tracked package; no approval of a derived artifact",
+      "candidatePublished": false
+    },
+    {
+      "fixture": "47-tracking-off",
+      "operation": "reject",
+      "originalSha256": "1bbe0274a5a754c9b89c7a1242c421f95d3aea8dde3b4bf900501103b12b8332",
+      "finalSha256": "c240b5c4b92c207b727c5b6602f1ffd63407e1b4368ae20d5fd1324b99582490",
+      "measurements": {
+        "decision": "reject",
+        "inputRawCandidateSha256": "2bd0c757f9b00041639fcbfe4e187aada97dc28576e28066345f206a217aeb21",
+        "outputRawCandidateSha256": "3983288e77d1388cbd92ea9f8d8126744033f382ca42bc304906f05898e1a2a5",
+        "resolvedNativeKeys": [
+          "[\"/word/document.xml\",\"del\",\"1001\"]",
+          "[\"/word/document.xml\",\"ins\",\"1002\"]"
+        ],
+        "inheritedRevisionCount": 2,
+        "inheritedRevisionsUnchanged": true,
+        "versionBefore": 0,
+        "versionAfter": 1,
+        "privateHandlesPublished": false,
+        "preservationVerified": false
+      },
+      "rawResolutionReceiptSha256": "24b80523b22c263e9b1c23afddf6c6ede119deff9674942c2d1b4052be1daf7b",
+      "declarationReceipt": {
+        "schemaVersion": 1,
+        "adapter": "utf8-declaration-label-restoration-v1",
+        "status": "derived",
+        "originalSha256": "1bbe0274a5a754c9b89c7a1242c421f95d3aea8dde3b4bf900501103b12b8332",
+        "rawCandidateSha256": "3983288e77d1388cbd92ea9f8d8126744033f382ca42bc304906f05898e1a2a5",
+        "derivedCandidateSha256": "09dbffa87e1152e928f03933fad5a529ba1442cf6bf374fae914062e5bbd709d",
+        "changedParts": [
+          {
+            "partUri": "/word/document.xml",
+            "rawPartSha256": "2f60ab8aca0df2124c1338c68cd944b83464e0421bc26c05c4277e7ca7b625b8",
+            "derivedPartSha256": "964d711df772b06d5f0d7db5d6aa8d80c9640da24da868b0c6d46bcb62d1b87a"
+          },
+          {
+            "partUri": "/word/settings.xml",
+            "rawPartSha256": "4257ec44c13e9f9c64bca5004cb4539d4683eeb826db4196dd03b2ceb798b423",
+            "derivedPartSha256": "3775cbc2129a995e8313fc499c9c3cad48a1fefa729d7d3505080f2428728e9b"
+          },
+          {
+            "partUri": "/word/styles.xml",
+            "rawPartSha256": "8a2a577dcf666d72e715a06af84fbca835a034b160ce45d308a0575af0be99ff",
+            "derivedPartSha256": "cae7caba2c4f5a1c3fa2acc32bf0bb1a5761c2a34af83250e2c077c045a101ec"
+          }
+        ],
+        "substantiveValidationPerformed": false
+      },
+      "settingsReceipt": {
+        "schemaVersion": 1,
+        "adapter": "exact-track-revisions-restoration-v1",
+        "status": "derived",
+        "originalSha256": "1bbe0274a5a754c9b89c7a1242c421f95d3aea8dde3b4bf900501103b12b8332",
+        "candidateSha256": "09dbffa87e1152e928f03933fad5a529ba1442cf6bf374fae914062e5bbd709d",
+        "derivedCandidateSha256": "c240b5c4b92c207b727c5b6602f1ffd63407e1b4368ae20d5fd1324b99582490",
+        "settingsPartUri": "/word/settings.xml",
+        "originalSettingsSha256": "823d2a0d96c2313ed241976f4ff28b6b7bf2a1dd2e7e66d438c46acb9b1e8eb4",
+        "candidateSettingsSha256": "3775cbc2129a995e8313fc499c9c3cad48a1fefa729d7d3505080f2428728e9b",
+        "derivedSettingsSha256": "31c49a3e8a40bd9c62f44082cc9a099bb2e39f8fe48466aff85261157b7fdeca",
+        "sourceTrackingPresent": true,
+        "restoredSubtreeByteLength": 33,
+        "otherPartPayloadsChanged": false,
+        "substantiveValidationPerformed": false
+      },
+      "validation": {
+        "schemaVersion": 1,
+        "validator": "single-run-tracked-native-batch-v1",
+        "status": "passed",
+        "operation": "reject",
+        "inputSha256": "1bbe0274a5a754c9b89c7a1242c421f95d3aea8dde3b4bf900501103b12b8332",
+        "rawTrackedSha256": "2bd0c757f9b00041639fcbfe4e187aada97dc28576e28066345f206a217aeb21",
+        "trackedSha256": "b2dbbf3e28410ed76611ff7d6cd5b93f9db0ee53df623f6c99c25d314d14ced9",
+        "candidateSha256": "c240b5c4b92c207b727c5b6602f1ffd63407e1b4368ae20d5fd1324b99582490",
+        "inheritedCarrierCount": 2,
+        "newCarrierCount": 2,
+        "targetPartUri": "/word/document.xml",
+        "targetSourceAnchorId": "b1be8175-736d-500d-a268-1a28e659d9bc",
+        "targetNodeSha256": "98f319bda1f481e5909f205a8dc4c30d136605c7ded81464c6af5ffdc734eb2c",
+        "trackingStatePreserved": true,
+        "inheritedNativeCarriersPreserved": true,
+        "intraTargetFormattingVerified": true,
+        "dateAuthority": "observed engine execution clock; not trusted legal timestamp",
+        "wordCompatibilityVerified": false
+      },
+      "validationRequestSha256": "ecb0ca15f01a6189acaa365f5051c204b9066e6957c05f827d9dac7c2fa0c665",
+      "rebound": {
+        "candidateSha256": "c240b5c4b92c207b727c5b6602f1ffd63407e1b4368ae20d5fd1324b99582490",
+        "candidateInputVersionId": "ea1c5008-0a76-5810-9cac-e3a9b8dc44e6",
+        "candidateProjectionSha256": "1920e509581e5da9ba251ba5b756ef073a3e06534f1e78fe8c4434616e59e3f7",
+        "reboundParagraphs": 3,
+        "sourceOutOfProfileCount": 0,
+        "sameSessionInfoCrosscheck": true,
+        "privateHandlesRetained": false
+      },
+      "resolutionInputScope": "exact raw tracked package; no approval of a derived artifact",
+      "candidatePublished": false
+    },
+    {
+      "fixture": "50-tracking-explicit-on",
+      "operation": "tracked",
+      "originalSha256": "a8c8869e353e650d86ae017b9fbdd479754ffe6f1a21dd3470cb3c03212c271e",
+      "finalSha256": "c2d59aeb513af792b602ed8ab61e5876faab1d71fb847a98617929e94fdc24d9",
+      "measurements": {
+        "inputSha256": "a8c8869e353e650d86ae017b9fbdd479754ffe6f1a21dd3470cb3c03212c271e",
+        "rawCandidateSha256": "648db73482e7abbc790cc1e5da7bbf65a25e4a8a01945783e91a06fde52c9d61",
+        "rawReceiptSha256": "58ae6e3e5f054244301ba34e89f48abc8b16396554649b32917100e27c8e5cda",
+        "beforeRevisionCount": 2,
+        "afterRevisionCount": 4,
+        "addedNativeRevisions": [
+          {
+            "partUri": "/word/document.xml",
+            "family": "content_delete",
+            "type": "delete",
+            "nativeIds": ["1001"],
+            "nativeKeys": [
+              "kind=Content:http://schemas.openxmlformats.org/wordprocessingml/2006/main:del:1001"
+            ],
+            "textSha256": "624b60c58c9d8bfb6ff1886c2fd605d2adeb6ea4da576068201b6c6958ce93f4",
+            "authorSha256": "52a07a5e0ab4057fd769c6aa3cd43e47f9bf7d6801c4589c7a68c469594ffd57",
+            "date": "2026-10-28T15:32:40Z",
+            "resolutionStatus": "supported"
+          },
+          {
+            "partUri": "/word/document.xml",
+            "family": "content_insert",
+            "type": "insert",
+            "nativeIds": ["1002"],
+            "nativeKeys": [
+              "kind=Content:http://schemas.openxmlformats.org/wordprocessingml/2006/main:ins:1002"
+            ],
+            "textSha256": "39fa9ec190eee7b6f4dff1100d6343e10918d044c75eac8f9e9a2596173f80c9",
+            "authorSha256": "52a07a5e0ab4057fd769c6aa3cd43e47f9bf7d6801c4589c7a68c469594ffd57",
+            "date": "2026-10-28T15:32:40Z",
+            "resolutionStatus": "supported"
+          }
+        ],
+        "inheritedNativeRevisionCount": 2,
+        "revisionChangesComplete": true,
+        "warnings": [
+          "Tracked-revision date attributes may use the execution clock; compare revision ids, authors, types, text, and anchors across separate executions."
+        ],
+        "packageHash": "2dcb47726d892035c24c0bc6b85bddd1b495fa9e7db7b43f9f311edc5e800d9d",
+        "atomicVersionBefore": 0,
+        "atomicVersionAfter": 1,
+        "originalUnchanged": true,
+        "trackedTargetPlainRebindSupported": false,
+        "privateHandlesPublished": false,
+        "preservationVerified": false
+      },
+      "declarationReceipt": {
+        "schemaVersion": 1,
+        "adapter": "utf8-declaration-label-restoration-v1",
+        "status": "derived",
+        "originalSha256": "a8c8869e353e650d86ae017b9fbdd479754ffe6f1a21dd3470cb3c03212c271e",
+        "rawCandidateSha256": "648db73482e7abbc790cc1e5da7bbf65a25e4a8a01945783e91a06fde52c9d61",
+        "derivedCandidateSha256": "d319a05d3322d0c6bad4dcdaab29ffdde4df8b9aa28b7bd116176096e251f489",
+        "changedParts": [
+          {
+            "partUri": "/word/document.xml",
+            "rawPartSha256": "b3fbdac86071146726c9aedf51a50e7e765d9cdb343c9bf4338936576f850582",
+            "derivedPartSha256": "175e85c19fea1f566e1ffa807dfc8f53f1d4150688a32985edc9ed12c81569a8"
+          },
+          {
+            "partUri": "/word/settings.xml",
+            "rawPartSha256": "4257ec44c13e9f9c64bca5004cb4539d4683eeb826db4196dd03b2ceb798b423",
+            "derivedPartSha256": "3775cbc2129a995e8313fc499c9c3cad48a1fefa729d7d3505080f2428728e9b"
+          },
+          {
+            "partUri": "/word/styles.xml",
+            "rawPartSha256": "8a2a577dcf666d72e715a06af84fbca835a034b160ce45d308a0575af0be99ff",
+            "derivedPartSha256": "cae7caba2c4f5a1c3fa2acc32bf0bb1a5761c2a34af83250e2c077c045a101ec"
+          }
+        ],
+        "substantiveValidationPerformed": false
+      },
+      "settingsReceipt": {
+        "schemaVersion": 1,
+        "adapter": "exact-track-revisions-restoration-v1",
+        "status": "derived",
+        "originalSha256": "a8c8869e353e650d86ae017b9fbdd479754ffe6f1a21dd3470cb3c03212c271e",
+        "candidateSha256": "d319a05d3322d0c6bad4dcdaab29ffdde4df8b9aa28b7bd116176096e251f489",
+        "derivedCandidateSha256": "c2d59aeb513af792b602ed8ab61e5876faab1d71fb847a98617929e94fdc24d9",
+        "settingsPartUri": "/word/settings.xml",
+        "originalSettingsSha256": "856fa45126dda059e6e47010ae920b018795a55ac39c7ef05cf6878b53ec913a",
+        "candidateSettingsSha256": "3775cbc2129a995e8313fc499c9c3cad48a1fefa729d7d3505080f2428728e9b",
+        "derivedSettingsSha256": "7590857a2263b27c166ff32c2430ad1abc10d6c49c3225deee071a0c254df031",
+        "sourceTrackingPresent": true,
+        "restoredSubtreeByteLength": 32,
+        "otherPartPayloadsChanged": false,
+        "substantiveValidationPerformed": false
+      },
+      "validation": {
+        "schemaVersion": 1,
+        "validator": "single-run-tracked-native-batch-v1",
+        "status": "passed",
+        "operation": "tracked",
+        "inputSha256": "a8c8869e353e650d86ae017b9fbdd479754ffe6f1a21dd3470cb3c03212c271e",
+        "rawTrackedSha256": "648db73482e7abbc790cc1e5da7bbf65a25e4a8a01945783e91a06fde52c9d61",
+        "trackedSha256": "c2d59aeb513af792b602ed8ab61e5876faab1d71fb847a98617929e94fdc24d9",
+        "candidateSha256": "c2d59aeb513af792b602ed8ab61e5876faab1d71fb847a98617929e94fdc24d9",
+        "inheritedCarrierCount": 2,
+        "newCarrierCount": 2,
+        "targetPartUri": "/word/document.xml",
+        "targetSourceAnchorId": "424c259a-e79b-513e-a8d1-e687b35313fd",
+        "targetNodeSha256": "fa63c0ad677865a3dd63256c092428684fe364c99901fd7c6660afe3f4373429",
+        "trackingStatePreserved": true,
+        "inheritedNativeCarriersPreserved": true,
+        "intraTargetFormattingVerified": true,
+        "dateAuthority": "observed engine execution clock; not trusted legal timestamp",
+        "wordCompatibilityVerified": false
+      },
+      "validationRequestSha256": "acb6d0e76464297d70b819c58fc3b4543a9f9dcd2c5859986098e4eb43758b37",
+      "plainTrackedTargetRebindSupported": false,
+      "candidatePublished": false
+    },
+    {
+      "fixture": "50-tracking-explicit-on",
+      "operation": "accept",
+      "originalSha256": "a8c8869e353e650d86ae017b9fbdd479754ffe6f1a21dd3470cb3c03212c271e",
+      "finalSha256": "7a8e8c925370ebac422154172a5c52cd898bfd75582df2a2ce4d3c1241f93d16",
+      "measurements": {
+        "decision": "accept",
+        "inputRawCandidateSha256": "648db73482e7abbc790cc1e5da7bbf65a25e4a8a01945783e91a06fde52c9d61",
+        "outputRawCandidateSha256": "d80d1119f5a9c12133b92a12303fe2f227b99bfb04a4fd00dfe81284f8a5bf94",
+        "resolvedNativeKeys": [
+          "[\"/word/document.xml\",\"del\",\"1001\"]",
+          "[\"/word/document.xml\",\"ins\",\"1002\"]"
+        ],
+        "inheritedRevisionCount": 2,
+        "inheritedRevisionsUnchanged": true,
+        "versionBefore": 0,
+        "versionAfter": 1,
+        "privateHandlesPublished": false,
+        "preservationVerified": false
+      },
+      "rawResolutionReceiptSha256": "9e596a16487cee56921d113e980996eed889fcae4efa85e7a94af41c8de3075d",
+      "declarationReceipt": {
+        "schemaVersion": 1,
+        "adapter": "utf8-declaration-label-restoration-v1",
+        "status": "derived",
+        "originalSha256": "a8c8869e353e650d86ae017b9fbdd479754ffe6f1a21dd3470cb3c03212c271e",
+        "rawCandidateSha256": "d80d1119f5a9c12133b92a12303fe2f227b99bfb04a4fd00dfe81284f8a5bf94",
+        "derivedCandidateSha256": "5ef1e47cef05e427bf8902826caf4caed344cfbca742049cd634653ae907ab96",
+        "changedParts": [
+          {
+            "partUri": "/word/document.xml",
+            "rawPartSha256": "d1137e3ed7d7c18f1c431b22e321e10b20b657b203f284bb59d0b58ba275b206",
+            "derivedPartSha256": "191f4a2eb6406a491254a9475b78d1af89069c90d57429dcef993322d95a48d6"
+          },
+          {
+            "partUri": "/word/settings.xml",
+            "rawPartSha256": "4257ec44c13e9f9c64bca5004cb4539d4683eeb826db4196dd03b2ceb798b423",
+            "derivedPartSha256": "3775cbc2129a995e8313fc499c9c3cad48a1fefa729d7d3505080f2428728e9b"
+          },
+          {
+            "partUri": "/word/styles.xml",
+            "rawPartSha256": "8a2a577dcf666d72e715a06af84fbca835a034b160ce45d308a0575af0be99ff",
+            "derivedPartSha256": "cae7caba2c4f5a1c3fa2acc32bf0bb1a5761c2a34af83250e2c077c045a101ec"
+          }
+        ],
+        "substantiveValidationPerformed": false
+      },
+      "settingsReceipt": {
+        "schemaVersion": 1,
+        "adapter": "exact-track-revisions-restoration-v1",
+        "status": "derived",
+        "originalSha256": "a8c8869e353e650d86ae017b9fbdd479754ffe6f1a21dd3470cb3c03212c271e",
+        "candidateSha256": "5ef1e47cef05e427bf8902826caf4caed344cfbca742049cd634653ae907ab96",
+        "derivedCandidateSha256": "7a8e8c925370ebac422154172a5c52cd898bfd75582df2a2ce4d3c1241f93d16",
+        "settingsPartUri": "/word/settings.xml",
+        "originalSettingsSha256": "856fa45126dda059e6e47010ae920b018795a55ac39c7ef05cf6878b53ec913a",
+        "candidateSettingsSha256": "3775cbc2129a995e8313fc499c9c3cad48a1fefa729d7d3505080f2428728e9b",
+        "derivedSettingsSha256": "7590857a2263b27c166ff32c2430ad1abc10d6c49c3225deee071a0c254df031",
+        "sourceTrackingPresent": true,
+        "restoredSubtreeByteLength": 32,
+        "otherPartPayloadsChanged": false,
+        "substantiveValidationPerformed": false
+      },
+      "validation": {
+        "schemaVersion": 1,
+        "validator": "single-run-tracked-native-batch-v1",
+        "status": "passed",
+        "operation": "accept",
+        "inputSha256": "a8c8869e353e650d86ae017b9fbdd479754ffe6f1a21dd3470cb3c03212c271e",
+        "rawTrackedSha256": "648db73482e7abbc790cc1e5da7bbf65a25e4a8a01945783e91a06fde52c9d61",
+        "trackedSha256": "c2d59aeb513af792b602ed8ab61e5876faab1d71fb847a98617929e94fdc24d9",
+        "candidateSha256": "7a8e8c925370ebac422154172a5c52cd898bfd75582df2a2ce4d3c1241f93d16",
+        "inheritedCarrierCount": 2,
+        "newCarrierCount": 2,
+        "targetPartUri": "/word/document.xml",
+        "targetSourceAnchorId": "424c259a-e79b-513e-a8d1-e687b35313fd",
+        "targetNodeSha256": "a22761728fce4407d6f0e5aeb1e7908677db4b9e91aeaeedd2963fcce63ece0e",
+        "trackingStatePreserved": true,
+        "inheritedNativeCarriersPreserved": true,
+        "intraTargetFormattingVerified": true,
+        "dateAuthority": "observed engine execution clock; not trusted legal timestamp",
+        "wordCompatibilityVerified": false
+      },
+      "validationRequestSha256": "ea648103c665767a8d4bd1a1304bde9f4cf9ab21b87602a470452bd3a58afa50",
+      "rebound": {
+        "candidateSha256": "7a8e8c925370ebac422154172a5c52cd898bfd75582df2a2ce4d3c1241f93d16",
+        "candidateInputVersionId": "8e5964a3-f194-57e2-933a-fcbe22632544",
+        "candidateProjectionSha256": "1920e509581e5da9ba251ba5b756ef073a3e06534f1e78fe8c4434616e59e3f7",
+        "reboundParagraphs": 3,
+        "sourceOutOfProfileCount": 0,
+        "sameSessionInfoCrosscheck": true,
+        "privateHandlesRetained": false
+      },
+      "resolutionInputScope": "exact raw tracked package; no approval of a derived artifact",
+      "candidatePublished": false
+    },
+    {
+      "fixture": "50-tracking-explicit-on",
+      "operation": "reject",
+      "originalSha256": "a8c8869e353e650d86ae017b9fbdd479754ffe6f1a21dd3470cb3c03212c271e",
+      "finalSha256": "17c567420f891358ce15ba8686e5ae1d3a652376f027d184394587ec989c85e9",
+      "measurements": {
+        "decision": "reject",
+        "inputRawCandidateSha256": "648db73482e7abbc790cc1e5da7bbf65a25e4a8a01945783e91a06fde52c9d61",
+        "outputRawCandidateSha256": "8d45de63a30442ebfe5fd1b7a3381d622eae13ca32faf6934ccc15db78c829cb",
+        "resolvedNativeKeys": [
+          "[\"/word/document.xml\",\"del\",\"1001\"]",
+          "[\"/word/document.xml\",\"ins\",\"1002\"]"
+        ],
+        "inheritedRevisionCount": 2,
+        "inheritedRevisionsUnchanged": true,
+        "versionBefore": 0,
+        "versionAfter": 1,
+        "privateHandlesPublished": false,
+        "preservationVerified": false
+      },
+      "rawResolutionReceiptSha256": "8c56ec4a4faef8a1f70b55cf422b0aba48d88d378ed7c316b66f7084e82a1655",
+      "declarationReceipt": {
+        "schemaVersion": 1,
+        "adapter": "utf8-declaration-label-restoration-v1",
+        "status": "derived",
+        "originalSha256": "a8c8869e353e650d86ae017b9fbdd479754ffe6f1a21dd3470cb3c03212c271e",
+        "rawCandidateSha256": "8d45de63a30442ebfe5fd1b7a3381d622eae13ca32faf6934ccc15db78c829cb",
+        "derivedCandidateSha256": "21073ef0a92b5d7f459fff05962909bb98662ecfc33b67c2dd8cc269242b0cda",
+        "changedParts": [
+          {
+            "partUri": "/word/document.xml",
+            "rawPartSha256": "a9dee1b27113a154fb57a239f365d3fa91977b681fd6470920c3199c5cc0e29d",
+            "derivedPartSha256": "fa635e6fa6d08050ec91b655a44218a40d43a4ab34130a65787c66b632c259da"
+          },
+          {
+            "partUri": "/word/settings.xml",
+            "rawPartSha256": "4257ec44c13e9f9c64bca5004cb4539d4683eeb826db4196dd03b2ceb798b423",
+            "derivedPartSha256": "3775cbc2129a995e8313fc499c9c3cad48a1fefa729d7d3505080f2428728e9b"
+          },
+          {
+            "partUri": "/word/styles.xml",
+            "rawPartSha256": "8a2a577dcf666d72e715a06af84fbca835a034b160ce45d308a0575af0be99ff",
+            "derivedPartSha256": "cae7caba2c4f5a1c3fa2acc32bf0bb1a5761c2a34af83250e2c077c045a101ec"
+          }
+        ],
+        "substantiveValidationPerformed": false
+      },
+      "settingsReceipt": {
+        "schemaVersion": 1,
+        "adapter": "exact-track-revisions-restoration-v1",
+        "status": "derived",
+        "originalSha256": "a8c8869e353e650d86ae017b9fbdd479754ffe6f1a21dd3470cb3c03212c271e",
+        "candidateSha256": "21073ef0a92b5d7f459fff05962909bb98662ecfc33b67c2dd8cc269242b0cda",
+        "derivedCandidateSha256": "17c567420f891358ce15ba8686e5ae1d3a652376f027d184394587ec989c85e9",
+        "settingsPartUri": "/word/settings.xml",
+        "originalSettingsSha256": "856fa45126dda059e6e47010ae920b018795a55ac39c7ef05cf6878b53ec913a",
+        "candidateSettingsSha256": "3775cbc2129a995e8313fc499c9c3cad48a1fefa729d7d3505080f2428728e9b",
+        "derivedSettingsSha256": "7590857a2263b27c166ff32c2430ad1abc10d6c49c3225deee071a0c254df031",
+        "sourceTrackingPresent": true,
+        "restoredSubtreeByteLength": 32,
+        "otherPartPayloadsChanged": false,
+        "substantiveValidationPerformed": false
+      },
+      "validation": {
+        "schemaVersion": 1,
+        "validator": "single-run-tracked-native-batch-v1",
+        "status": "passed",
+        "operation": "reject",
+        "inputSha256": "a8c8869e353e650d86ae017b9fbdd479754ffe6f1a21dd3470cb3c03212c271e",
+        "rawTrackedSha256": "648db73482e7abbc790cc1e5da7bbf65a25e4a8a01945783e91a06fde52c9d61",
+        "trackedSha256": "c2d59aeb513af792b602ed8ab61e5876faab1d71fb847a98617929e94fdc24d9",
+        "candidateSha256": "17c567420f891358ce15ba8686e5ae1d3a652376f027d184394587ec989c85e9",
+        "inheritedCarrierCount": 2,
+        "newCarrierCount": 2,
+        "targetPartUri": "/word/document.xml",
+        "targetSourceAnchorId": "424c259a-e79b-513e-a8d1-e687b35313fd",
+        "targetNodeSha256": "98f319bda1f481e5909f205a8dc4c30d136605c7ded81464c6af5ffdc734eb2c",
+        "trackingStatePreserved": true,
+        "inheritedNativeCarriersPreserved": true,
+        "intraTargetFormattingVerified": true,
+        "dateAuthority": "observed engine execution clock; not trusted legal timestamp",
+        "wordCompatibilityVerified": false
+      },
+      "validationRequestSha256": "f17242e494a66d7a449aaf3116ba13b061899ef5c6465ab36741736df74563aa",
+      "rebound": {
+        "candidateSha256": "17c567420f891358ce15ba8686e5ae1d3a652376f027d184394587ec989c85e9",
+        "candidateInputVersionId": "81052e3c-dc7c-5492-a4a0-707a9f30c404",
+        "candidateProjectionSha256": "1920e509581e5da9ba251ba5b756ef073a3e06534f1e78fe8c4434616e59e3f7",
+        "reboundParagraphs": 3,
+        "sourceOutOfProfileCount": 0,
+        "sameSessionInfoCrosscheck": true,
+        "privateHandlesRetained": false
+      },
+      "resolutionInputScope": "exact raw tracked package; no approval of a derived artifact",
+      "candidatePublished": false
+    }
+  ]
+}

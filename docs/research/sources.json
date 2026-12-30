@@ -1,0 +1,427 @@
+{
+  "schemaVersion": 1,
+  "reviewDate": "2026-10-26",
+  "scope": "Initial UK and Ireland open legal workbench research; references are evidence for decisions, not licensed corpus inputs.",
+  "sources": [
+    {
+      "id": "S01",
+      "title": "Harvey platform",
+      "url": "https://www.harvey.ai/platform",
+      "note": "Official product scope; vendor description, not independent capability validation."
+    },
+    {
+      "id": "S02",
+      "title": "Legora agentic operating system",
+      "url": "https://legora.com/product/aos",
+      "note": "Official product and shared-context direction; vendor description."
+    },
+    {
+      "id": "S03",
+      "title": "Harvey rebuilding playbook review as a multi agent system",
+      "url": "https://www.harvey.ai/blog/rebuilding-playbook-review-as-a-multi-agent-system",
+      "note": "Published engineering account of rule workers, document branches and reconciliation; internal evaluation."
+    },
+    {
+      "id": "S04",
+      "title": "Harvey rebuilding the review algorithm",
+      "url": "https://www.harvey.ai/blog/rebuilding-harveys-review-algorithm",
+      "note": "Published review-table evidence and evaluation design; vendor engineering evidence."
+    },
+    {
+      "id": "S05",
+      "title": "Harvey MCP policy engine",
+      "url": "https://www.harvey.ai/blog/building-harveys-mcp-policy-engine",
+      "note": "Runtime policy and governed tool-call design; does not establish solved prompt injection."
+    },
+    {
+      "id": "S06",
+      "title": "Harvey cloud agent infrastructure",
+      "url": "https://www.harvey.ai/blog/why-we-built-our-own-cloud-agent-infrastructure",
+      "note": "Model/runtime abstraction and infrastructure requirements; vendor-specific outcomes."
+    },
+    {
+      "id": "S07",
+      "title": "Harvey reliable Vault uploads",
+      "url": "https://www.harvey.ai/blog/faster-more-reliable-vault-uploads",
+      "note": "Direct upload and durable processing lifecycle design."
+    },
+    {
+      "id": "S08",
+      "title": "Vals HLAB methodology",
+      "url": "https://www.vals.ai/benchmarks/hlab",
+      "note": "External benchmark execution, document/grader fixes and version-comparability limitations."
+    },
+    {
+      "id": "S09",
+      "title": "Harvey LAB repository",
+      "url": "https://github.com/harveyai/harvey-labs",
+      "note": "MIT evaluation code and public matter tasks; pin code/data/grader versions."
+    },
+    {
+      "id": "S10",
+      "title": "RedlineBench repository",
+      "url": "https://github.com/crosbylegal/redline-bench",
+      "note": "Native Word negotiation benchmark; code MIT and dataset CC BY 4.0; limited scenarios."
+    },
+    {
+      "id": "S11",
+      "title": "LegalBench RAG repository",
+      "url": "https://github.com/zeroentropy-ai/legalbenchrag",
+      "note": "Exact supporting-span retrieval evaluation; underlying dataset terms apply separately."
+    },
+    {
+      "id": "S12",
+      "title": "LegalBench task documentation",
+      "url": "https://hazyresearch.stanford.edu/legalbench/tasks/",
+      "note": "Legal reasoning task catalog with task-specific scope and licensing."
+    },
+    {
+      "id": "S13",
+      "title": "Atticus open datasets",
+      "url": "https://www.atticusprojectai.org/datasets/",
+      "note": "Publisher information for CUAD, MAUD and related resources; fixed task and corpus limits."
+    },
+    {
+      "id": "S14",
+      "title": "MIT patent drafting field experiment",
+      "url": "https://shapingwork.mit.edu/research/does-ai-assistance-enhance-or-erode-expertise-evidence-from-a-three-month-field-experiment-in-patent-drafting/",
+      "note": "September 2026 working paper; practicing lawyers, blinded expert review and longitudinal outcomes."
+    },
+    {
+      "id": "S15",
+      "title": "Chien and Kim legal aid field study",
+      "url": "https://digitalcommons.lmu.edu/llr/vol57/iss4/2/",
+      "note": "Practitioner adoption and support evidence; productivity primarily self-reported."
+    },
+    {
+      "id": "S16",
+      "title": "Legal Research Bench paper",
+      "url": "https://arxiv.org/html/2610.00609v1",
+      "note": "Open-ended legal research design; only five public questions plus harness, with held-out full sets."
+    },
+    {
+      "id": "S17",
+      "title": "LaborBench and STARA statutory survey research",
+      "url": "https://arxiv.org/abs/2603.03300",
+      "note": "Retrieval, exception and reference-answer errors in a specific US statutory setting."
+    },
+    {
+      "id": "S18",
+      "title": "Docling repository",
+      "url": "https://github.com/docling-project/docling",
+      "note": "MIT document processing code; model and dependency licenses require separate checks."
+    },
+    {
+      "id": "S19",
+      "title": "Docling advanced processing options",
+      "url": "https://docling-project.github.io/docling/usage/advanced_options/",
+      "note": "Local model prefetch and remote-service configuration guidance."
+    },
+    {
+      "id": "S20",
+      "title": "Docxodus repository",
+      "url": "https://github.com/JSv4/Docxodus",
+      "note": "MIT DOCX engine candidate; independent difficult-document acceptance remains required."
+    },
+    {
+      "id": "S21",
+      "title": "SuperDoc product and licensing",
+      "url": "https://www.superdoc.dev/about",
+      "note": "Official editor/SDK scope and AGPL/commercial licensing; marketing compatibility claims need tests."
+    },
+    {
+      "id": "S22",
+      "title": "OpenContracts repository",
+      "url": "https://github.com/Open-Source-Legal/OpenContracts",
+      "note": "MIT corpus and document platform; evaluate complete topology and authorization before adoption."
+    },
+    {
+      "id": "S23",
+      "title": "doc haus repository",
+      "url": "https://github.com/sure-scale/doc-haus",
+      "note": "Legal document-agent application and documented local hosting boundary."
+    },
+    {
+      "id": "S24",
+      "title": "doc haus licensing",
+      "url": "https://github.com/sure-scale/doc-haus/blob/dochaus/LICENSING.md",
+      "note": "Whole-release GPL-3.0-only statement and inherited MIT material."
+    },
+    {
+      "id": "S25",
+      "title": "LQAI repository",
+      "url": "https://github.com/LegalQuants/lq-ai",
+      "note": "Broad legal workspace reference; root license does not cover every component uniformly."
+    },
+    {
+      "id": "S26",
+      "title": "LQAI frontend license",
+      "url": "https://github.com/LegalQuants/lq-ai/blob/main/web/LICENSE",
+      "note": "Inherited Open WebUI branding conditions; material to complete-stack licensing."
+    },
+    {
+      "id": "S27",
+      "title": "LQAI Honest State",
+      "url": "https://github.com/LegalQuants/lq-ai/blob/main/docs/HONEST-STATE.md",
+      "note": "Maintainer inventory of implemented features, gaps and acceptance limitations."
+    },
+    {
+      "id": "S28",
+      "title": "Suzie Law repository",
+      "url": "https://github.com/firelex/suzielaw",
+      "note": "MIT legal workspace with linked-repository and service setup requirements."
+    },
+    {
+      "id": "S29",
+      "title": "Microsoft Word Office Open XML guidance",
+      "url": "https://learn.microsoft.com/en-us/office/dev/add-ins/word/create-better-add-ins-for-word-with-office-open-xml",
+      "note": "Official guidance for Word APIs and richer OOXML integration."
+    },
+    {
+      "id": "S30",
+      "title": "Microsoft tracked changes APIs",
+      "url": "https://learn.microsoft.com/en-us/office/dev/add-ins/word/manage-tracked-changes",
+      "note": "Official API behavior and host-specific tracked-change limitations."
+    },
+    {
+      "id": "S31",
+      "title": "Microsoft CSPP application process",
+      "url": "https://learn.microsoft.com/en-us/microsoft-365/cloud-storage-partner-program/online/apply-for-cspp-program",
+      "note": "Eligibility, validation and domain-allowlisting requirements for embedded Office."
+    },
+    {
+      "id": "S32",
+      "title": "Microsoft Graph Selected permissions",
+      "url": "https://learn.microsoft.com/en-us/graph/permissions-selected-overview",
+      "note": "Consent, resource grants and delegated/application permission distinctions."
+    },
+    {
+      "id": "S33",
+      "title": "Microsoft Graph drive delta",
+      "url": "https://learn.microsoft.com/en-us/graph/api/driveitem-delta?view=graph-rest-1.0",
+      "note": "Change reconciliation, current-state semantics and synchronization cursors."
+    },
+    {
+      "id": "S34",
+      "title": "Microsoft Graph upload sessions",
+      "url": "https://learn.microsoft.com/graph/api/driveitem-createuploadsession",
+      "note": "Resumable uploads, version preconditions and conflict handling."
+    },
+    {
+      "id": "S35",
+      "title": "Exchange application RBAC",
+      "url": "https://learn.microsoft.com/en-us/exchange/permissions-exo/application-rbac",
+      "note": "Application mailbox scoping and interaction with broader grants."
+    },
+    {
+      "id": "S36",
+      "title": "iManage integration and partner guidance",
+      "url": "https://imanage.com/resources/resource-center/blog/they-asked-we-answered-imanage-reddit-ama/",
+      "note": "Official distinction between customer custom apps and commercial product integration access."
+    },
+    {
+      "id": "S37",
+      "title": "iManage application registration",
+      "url": "https://docs.imanage.com/cc-help/10.5.0/en-US/Adding_an_application_package.html",
+      "note": "Control Center application registration and availability controls."
+    },
+    {
+      "id": "S38",
+      "title": "NetDocuments 2025 service agreement",
+      "url": "https://www.netdocuments.com/service-agreement-2025/",
+      "note": "Published API entitlement and use restrictions; project-specific access review required."
+    },
+    {
+      "id": "S39",
+      "title": "NetDocuments ndConnect MCP",
+      "url": "https://support.netdocuments.com/s/article/MCP-via-ndConnect",
+      "note": "Preview eligibility, licensing, supported clients and operation limits."
+    },
+    {
+      "id": "S40",
+      "title": "Clio private application rules",
+      "url": "https://docs.developers.clio.com/handbook/getting-started/building-private-apps/",
+      "note": "Account eligibility and private versus public app distribution distinctions."
+    },
+    {
+      "id": "S41",
+      "title": "DocuSign developer plans",
+      "url": "https://ecom.docusign.com/plans-and-pricing/developer",
+      "note": "Developer sandbox versus production API entitlement."
+    },
+    {
+      "id": "S42",
+      "title": "HighQ product terms",
+      "url": "https://legal.thomsonreuters.com/content/dam/ewp-m/documents/thomsonreuters/en/pdf/other/highq-pst.pdf",
+      "note": "Published API and third-party access conditions."
+    },
+    {
+      "id": "S43",
+      "title": "Adobe document services technical FAQ",
+      "url": "https://developer.adobe.com/document-services/faq/tech-support/",
+      "note": "Hosted service processing and technical deployment characteristics."
+    },
+    {
+      "id": "S44",
+      "title": "Find Case Law Open Justice Licence version 2",
+      "url": "https://caselaw.nationalarchives.gov.uk/open-justice-licence/version/2",
+      "note": "Judgment reuse terms with computational-analysis exclusion and separate-permission requirement."
+    },
+    {
+      "id": "S45",
+      "title": "TNA Legislation API dataset",
+      "url": "https://ckan.publishing.service.gov.uk/dataset/legislation-api",
+      "note": "Official legislation data formats and OGL publishing information."
+    },
+    {
+      "id": "S46",
+      "title": "EUR Lex legal notice",
+      "url": "https://eur-lex.europa.eu/content/legal-notice/legal-notice.html?locale=en",
+      "note": "Differentiated legal-document, editorial and metadata reuse terms."
+    },
+    {
+      "id": "S47",
+      "title": "CourtListener REST API",
+      "url": "https://wiki.free.law/c/courtlistener/help/api/rest/v4/rest-api-v47",
+      "note": "US source/API reference with authentication, service and rate arrangements."
+    },
+    {
+      "id": "S48",
+      "title": "Lexis APIs",
+      "url": "https://www.lexisnexis.com/en-us/products/lexis-api.page",
+      "note": "Commercial content and AI API offering; regional entitlement must be confirmed."
+    },
+    {
+      "id": "S49",
+      "title": "MCP security best practices",
+      "url": "https://modelcontextprotocol.io/docs/2025-11-25/tutorials/security/security_best_practices",
+      "note": "Primary protocol security guidance, including confused-deputy and token-passthrough risks."
+    },
+    {
+      "id": "S50",
+      "title": "pgvector repository",
+      "url": "https://github.com/pgvector/pgvector",
+      "note": "Vector retrieval and filtering behavior; measure recall with actual authorization filters."
+    },
+    {
+      "id": "S51",
+      "title": "PostgreSQL row security policies",
+      "url": "https://www.postgresql.org/docs/current/ddl-rowsecurity.html",
+      "note": "Database defense-in-depth behavior, including owner and bypass roles."
+    },
+    {
+      "id": "S52",
+      "title": "Keycloak import and export",
+      "url": "https://www.keycloak.org/server/importExport",
+      "note": "Official warning that realm export is not a complete backup/restore mechanism."
+    },
+    {
+      "id": "S53",
+      "title": "Temporal production deployment",
+      "url": "https://docs.temporal.io/production-deployment",
+      "note": "Operating components and responsibilities for a durable workflow service."
+    },
+    {
+      "id": "S54",
+      "title": "Open Source Initiative FAQ",
+      "url": "https://opensource.org/faq",
+      "note": "Open-source use, commercial reuse and license principles."
+    },
+    {
+      "id": "S55",
+      "title": "Irish Statute Book open data",
+      "url": "https://www.irishstatutebook.ie/open-data.html",
+      "note": "Oireachtas open-data licence incorporating CC BY 4.0 and XML/ELI access."
+    },
+    {
+      "id": "S56",
+      "title": "Law Reform Commission Revised Acts introduction",
+      "url": "https://revisedacts.lawreform.ie/revacts/intro",
+      "note": "Administrative consolidation coverage, versions and currentness; confirm reuse rights separately."
+    },
+    {
+      "id": "S57",
+      "title": "Courts Service reuse of information",
+      "url": "https://www.courts.ie/organisation-information/re-use-of-information",
+      "note": "Official judgment attribution/reuse conditions and automated-agent restrictions."
+    },
+    {
+      "id": "S58",
+      "title": "DWF Microsoft 365 case study",
+      "url": "https://www.microsoft.com/en/customers/story/22427-dwf-microsoft-365-copilot",
+      "note": "Named firm workflow evidence for Microsoft 365; vendor-published case study, not regional market share."
+    },
+    {
+      "id": "S59",
+      "title": "William Fry knowledge and document deployment",
+      "url": "https://www.tigereyeconsulting.com/case-studies/william-fry-2/",
+      "note": "Named Irish firm iManage/Outlook/knowledge workflow; implementation-partner case study."
+    },
+    {
+      "id": "S60",
+      "title": "Schofield Sweeney NetDocuments deployment",
+      "url": "https://www.netdocuments.com/customer-stories/schofield-sweeney-modernising-legal-services/",
+      "note": "Named UK firm's document, version and email management; vendor case study."
+    },
+    {
+      "id": "S61",
+      "title": "Louise Corrigan Irish Clio customer case",
+      "url": "https://www.clio.com/uk/customers/global-clio-louise-corrigan-irish/",
+      "note": "Named Irish practice workflow; does not establish population-wide adoption."
+    },
+    {
+      "id": "S62",
+      "title": "Law Society of Ireland LEAP leadership interview",
+      "url": "https://www.lawsociety.ie/gazette/in-depth/2026/july/AI-will-improve-sme-competiveness/",
+      "note": "Attributed local vendor-footprint signal; API access still requires validation."
+    },
+    {
+      "id": "S63",
+      "title": "Ireland primary legislation dataset",
+      "url": "https://data.gov.ie/dataset/primary-legislation-acts-from-1922",
+      "note": "Official dataset formats and CC BY/Oireachtas licence scope."
+    },
+    {
+      "id": "S64",
+      "title": "BAILII frequently asked questions",
+      "url": "https://www.bailii.org/bailii/faq.html",
+      "note": "Primary indexed FAQ states no API and no bulk downloading; direct automated access is restricted."
+    },
+    {
+      "id": "S65",
+      "title": "Scottish Courts Crown copyright policy",
+      "url": "https://www.scotcourts.gov.uk/scts-crown-copyright-policy/",
+      "note": "OGL reuse conditions and exclusions; collection coverage is a separate check."
+    },
+    {
+      "id": "S66",
+      "title": "Judiciary Northern Ireland Crown copyright",
+      "url": "https://www.judiciaryni.uk/crown-copyright",
+      "note": "OGL source terms unless otherwise indicated; preserve document type and attribution."
+    },
+    {
+      "id": "S67",
+      "title": "Oireachtas API",
+      "url": "https://api.oireachtas.ie/",
+      "note": "Parliamentary and legislation metadata interface; linked licence has scope and exclusions."
+    },
+    {
+      "id": "S68",
+      "title": "Irish High Court responsible AI practice direction",
+      "url": "https://www.courts.ie/practice-directions/full-practice-direction?url=practice-direction-on-the-responsible-use-of-generative-artificial-intelligence-in-court-documents",
+      "note": "Court-specific primary practice guidance; current policy and other court directions need local review."
+    },
+    {
+      "id": "S69",
+      "title": "Irish Circuit Court responsible AI practice direction",
+      "url": "https://www.courts.ie/practice-directions/full-practice-direction?url=practice-direction-on-the-responsible-use-of-generative-artificial-intelligence-in-court-proceedings-and-documents",
+      "note": "Circuit Court CC34; court-specific submissions, evidence and acknowledgment provisions."
+    },
+    {
+      "id": "S70",
+      "title": "Microsoft Graph file search permissions",
+      "url": "https://learn.microsoft.com/en-us/graph/api/driveitem-search?view=graph-rest-1.0",
+      "note": "Endpoint-level permissions; driveItem.search does not support Sites.Selected application permission."
+    }
+  ]
+}

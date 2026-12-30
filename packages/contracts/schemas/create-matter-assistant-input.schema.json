@@ -1,0 +1,31 @@
+{
+  "$id": "urn:open-legal-workbench:create-matter-assistant-input:1",
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "additionalProperties": false,
+  "properties": {
+    "configurationSha256": { "pattern": "^[a-f0-9]{64}$", "type": "string" },
+    "operationId": { "format": "uuid", "type": "string" },
+    "profileId": {
+      "maxLength": 64,
+      "minLength": 1,
+      "pattern": "^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$",
+      "type": "string"
+    },
+    "question": {
+      "maxLength": 2000,
+      "minLength": 1,
+      "pattern": "^(?=[\\s\\S]*\\S)[^\\u0000\\uD800-\\uDFFF]*$",
+      "type": "string"
+    },
+    "runId": { "format": "uuid", "type": "string" },
+    "sources": {
+      "items": { "$ref": "urn:open-legal-workbench:review-input-document:1" },
+      "maxItems": 4,
+      "minItems": 1,
+      "type": "array",
+      "uniqueItems": true
+    }
+  },
+  "required": ["runId", "operationId", "profileId", "configurationSha256", "question", "sources"],
+  "type": "object"
+}

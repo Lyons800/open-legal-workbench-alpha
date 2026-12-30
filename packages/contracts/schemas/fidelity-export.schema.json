@@ -1,0 +1,47 @@
+{
+  "$id": "urn:open-legal-workbench:fidelity-export:1",
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "additionalProperties": false,
+  "properties": {
+    "binding": { "$ref": "urn:open-legal-workbench:fidelity-binding:1" },
+    "document": { "$ref": "urn:open-legal-workbench:document-detail:1" },
+    "exportedAt": { "format": "date-time", "type": "string" },
+    "exportedBy": { "format": "uuid", "type": "string" },
+    "historySha256": { "pattern": "^[a-f0-9]{64}$", "type": "string" },
+    "kind": { "const": "web-extraction-fidelity-export", "type": "string" },
+    "records": {
+      "items": { "$ref": "urn:open-legal-workbench:fidelity-review:1" },
+      "maxItems": 100,
+      "type": "array"
+    },
+    "schemaVersion": { "const": 1, "type": "number" },
+    "semantics": {
+      "additionalProperties": false,
+      "properties": {
+        "admission": { "const": "not-assessed", "type": "string" },
+        "authority": {
+          "const": "authenticated-source-read-at-export-not-offline-authority",
+          "type": "string"
+        },
+        "history": { "const": "complete-authorized-source-history-at-export", "type": "string" },
+        "integrity": { "const": "content-digest-not-signature", "type": "string" }
+      },
+      "required": ["history", "authority", "integrity", "admission"],
+      "type": "object"
+    },
+    "sha256": { "pattern": "^[a-f0-9]{64}$", "type": "string" }
+  },
+  "required": [
+    "schemaVersion",
+    "kind",
+    "exportedAt",
+    "exportedBy",
+    "document",
+    "binding",
+    "records",
+    "historySha256",
+    "semantics",
+    "sha256"
+  ],
+  "type": "object"
+}

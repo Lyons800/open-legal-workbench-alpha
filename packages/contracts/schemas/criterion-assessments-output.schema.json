@@ -1,0 +1,80 @@
+{
+  "$id": "urn:open-legal-workbench:criterion-assessments-output:1",
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "additionalProperties": false,
+  "properties": {
+    "assessments": {
+      "items": {
+        "additionalProperties": false,
+        "properties": {
+          "citations": {
+            "items": {
+              "additionalProperties": false,
+              "properties": {
+                "quote": { "maxLength": 12000, "minLength": 1, "pattern": "\\S", "type": "string" },
+                "segmentId": { "pattern": "^seg-[a-f0-9]{64}$", "type": "string" }
+              },
+              "required": ["segmentId", "quote"],
+              "type": "object"
+            },
+            "maxItems": 8,
+            "type": "array"
+          },
+          "criterionId": {
+            "maxLength": 64,
+            "minLength": 1,
+            "pattern": "^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$",
+            "type": "string"
+          },
+          "explanation": { "maxLength": 12000, "minLength": 1, "pattern": "\\S", "type": "string" },
+          "limitations": {
+            "items": { "maxLength": 2048, "minLength": 1, "pattern": "\\S", "type": "string" },
+            "maxItems": 8,
+            "type": "array"
+          },
+          "outcome": {
+            "anyOf": [
+              { "const": "evidenced-issue", "type": "string" },
+              { "const": "evidenced-nonissue", "type": "string" },
+              { "const": "unassessed", "type": "string" }
+            ]
+          },
+          "suggestion": {
+            "anyOf": [
+              {
+                "additionalProperties": false,
+                "properties": {
+                  "details": {
+                    "maxLength": 12000,
+                    "minLength": 1,
+                    "pattern": "\\S",
+                    "type": "string"
+                  },
+                  "title": { "maxLength": 180, "minLength": 1, "pattern": "\\S", "type": "string" }
+                },
+                "required": ["title", "details"],
+                "type": "object"
+              },
+              { "type": "null" }
+            ]
+          }
+        },
+        "required": [
+          "criterionId",
+          "outcome",
+          "explanation",
+          "limitations",
+          "citations",
+          "suggestion"
+        ],
+        "type": "object"
+      },
+      "maxItems": 10,
+      "minItems": 1,
+      "type": "array"
+    },
+    "schemaVersion": { "const": 1, "type": "number" }
+  },
+  "required": ["schemaVersion", "assessments"],
+  "type": "object"
+}

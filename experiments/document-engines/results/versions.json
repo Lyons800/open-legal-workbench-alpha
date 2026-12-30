@@ -1,0 +1,148 @@
+{
+  "fetchedAt": "2026-10-26T20:45:38.426808+00:00",
+  "records": {
+    "docxodus": {
+      "version": "14.2.0",
+      "license": "MIT",
+      "gitHead": "ceb5cde9dfc767a6ecc4726e06456f15b1249213",
+      "dist": {
+        "shasum": "503884070b5cf7e63f7db9c314cc41adb76de754",
+        "tarball": "https://registry.npmjs.org/docxodus/-/docxodus-14.2.0.tgz",
+        "fileCount": 243,
+        "integrity": "sha512-cfOsjQi6xDFTuhWXE9xUuMbGnMKYq8HuPs3BVGqB1WH/Xs36DF4xyhBPqz3hbqapa6/ZYuLkDaHNQDoFf+qxgg==",
+        "signatures": [
+          {
+            "sig": "MEQCIA+fp8gOSy/sKa+iwBQieM7kpge7moJQYp80ayMC0/iFAiA1FgMoWsixDdPjSwhc4YwuDVj8gNhzG10GYTIAMmbLTQ==",
+            "keyid": "SHA256:DhQ8wR5APBvFHLF/+Tc+AYvPOdTpcIDqOhxsBHRwC7U"
+          }
+        ],
+        "attestations": {
+          "url": "https://registry.npmjs.org/-/npm/v1/attestations/docxodus@14.2.0",
+          "provenance": {
+            "predicateType": "https://slsa.dev/provenance/v1"
+          }
+        },
+        "unpackedSize": 45654846
+      },
+      "repository": {
+        "url": "git+https://github.com/JSv4/Docxodus.git",
+        "type": "git"
+      },
+      "dependencies": null,
+      "engines": null
+    },
+    "superdoc": {
+      "version": "2.26.0",
+      "license": "AGPL-3.0",
+      "gitHead": null,
+      "dist": {
+        "shasum": "885e7c43b06c64d756a11f88daf55c692b19ec7d",
+        "tarball": "https://registry.npmjs.org/superdoc/-/superdoc-2.26.0.tgz",
+        "fileCount": 776,
+        "integrity": "sha512-KLQlVmukor7gEiUB5SBPqzV4xWl45DOHJi1qZyhmnscF2up4/tvdF4CiYhb/koeMpXz++kXHRW3fTao1FRBfuw==",
+        "signatures": [
+          {
+            "sig": "MEUCIDoqHg9lWtFQqyga8miPbypXnMwDuh80eB8jOr+4GvloAiEAuypnqWK+bfIvOooe5T91szPSEcaMTmTAY84fKtYjqRA=",
+            "keyid": "SHA256:DhQ8wR5APBvFHLF/+Tc+AYvPOdTpcIDqOhxsBHRwC7U"
+          },
+          {
+            "sig": "MEUCIQD+jyv+6DdZ9Td5X17IzUI63UoV6JGkrmtt7vYAKkmD1QIgAV7xxwt/Z2rK5OrvZeEws66Uw0OHhJnnmlfPHYS3I98=",
+            "keyid": "SHA256:DhQ8wR5APBvFHLF/+Tc+AYvPOdTpcIDqOhxsBHRwC7U"
+          }
+        ],
+        "unpackedSize": 13600359
+      },
+      "repository": {
+        "url": "git+https://github.com/superdoc/docx-editor.git",
+        "type": "git",
+        "directory": "packages/superdoc"
+      },
+      "dependencies": {
+        "vue": "^3.5.11",
+        "uuid": "^11.1.1",
+        "jsdom": "^27.3.0",
+        "konva": "^10.2.0",
+        "pinia": "^3.0.4",
+        "@types/ws": "^8.18.1",
+        "pdfjs-dist": "^5.4.296",
+        "y-websocket": "^3.0.0",
+        "@types/mdast": "^4.0.4",
+        "buffer-crc32": "^1.0.0",
+        "eventemitter3": "^5.0.1",
+        "@superdoc/docx-engine": "0.25.0"
+      },
+      "engines": null
+    },
+    "@superdoc/docx-engine": {
+      "version": "0.25.0",
+      "license": "SEE LICENSE IN DOCX-ENGINE-LICENSE.md",
+      "gitHead": null,
+      "dist": {
+        "shasum": "1db56c5bdf9a3282d51664ada505a083af559d2f",
+        "tarball": "https://registry.npmjs.org/@superdoc/docx-engine/-/docx-engine-0.25.0.tgz",
+        "fileCount": 212,
+        "integrity": "sha512-MUKpN275cov9ZKU07U+Yh40fRGvkwsWvuMBbCAnn7jfR6JT5vPgSxCFogRgGv4jxaCJftfqUIqiEKZsUxrH/+Q==",
+        "signatures": [
+          {
+            "sig": "MEQCICdKbtgU7wXlKdlqDXUSXr4ltcqjDQ5OEKamNZlk1me1AiBowv0CsmnNUeGrURHUZ3hsGR+Zzr4R3hcdjFSg86fMOA==",
+            "keyid": "SHA256:DhQ8wR5APBvFHLF/+Tc+AYvPOdTpcIDqOhxsBHRwC7U"
+          },
+          {
+            "sig": "MEUCIHKiWGHlJmdzjofruu7/5LJ0k35W5uXd00nc4aeoJZ1MAiEAgtwYDP/XFEEV+LRE+8599o17mvfEc/bdW4O2tpfa+m0=",
+            "keyid": "SHA256:DhQ8wR5APBvFHLF/+Tc+AYvPOdTpcIDqOhxsBHRwC7U"
+          }
+        ],
+        "unpackedSize": 145269258
+      },
+      "repository": null,
+      "dependencies": {
+        "xml-js": "1.6.11"
+      },
+      "engines": null
+    },
+    "@superdoc/sdk": {
+      "version": "2.23.0",
+      "license": "AGPL-3.0",
+      "gitHead": null,
+      "dist": {
+        "shasum": "61a36c2002c10700b8d6a3a28255ee125f3b5420",
+        "tarball": "https://registry.npmjs.org/@superdoc/sdk/-/sdk-2.23.0.tgz",
+        "fileCount": 166,
+        "integrity": "sha512-roqIyCVvrqY0zVvdhd9L9WXhhTU0C34dC86NLi7lKeNIYNQmC6AOZ4APDkuKXJg6n1GFwe9ZEj46wrs8LioFLA==",
+        "signatures": [
+          {
+            "sig": "MEYCIQDpcjmQweErNuwGw9zKuKF3NKhXb4Vvb/mOXJNko9hfmQIhAL8jtztBaM8L56HD3TUNI027Xuh02f1B/LABDyA5LgYs",
+            "keyid": "SHA256:DhQ8wR5APBvFHLF/+Tc+AYvPOdTpcIDqOhxsBHRwC7U"
+          },
+          {
+            "sig": "MEUCIFRB7ex0BI17379SYT7V1Tzt+Aj9ELYg9ZF8vdCj3SzkAiEAwgkblc9XfbVN+sJbab4BFag+/fr8Js5ZE/6H90dyjZM=",
+            "keyid": "SHA256:DhQ8wR5APBvFHLF/+Tc+AYvPOdTpcIDqOhxsBHRwC7U"
+          }
+        ],
+        "unpackedSize": 26687905
+      },
+      "repository": {
+        "url": "git+https://github.com/superdoc/docx-editor.git",
+        "type": "git",
+        "directory": "packages/sdk/langs/node"
+      },
+      "dependencies": null,
+      "engines": null
+    },
+    "JSv4/Docxodus": {
+      "commit": "ceb5cde9dfc767a6ecc4726e06456f15b1249213",
+      "committedAt": "2026-10-26T13:59:46Z",
+      "url": "https://github.com/JSv4/Docxodus/commit/ceb5cde9dfc767a6ecc4726e06456f15b1249213"
+    },
+    "superdoc/docx-editor": {
+      "commit": "928c507c50d942f7f734e6f38fe064a22b8dcfa7",
+      "committedAt": "2026-10-26T17:13:36Z",
+      "url": "https://github.com/superdoc/docx-editor/commit/928c507c50d942f7f734e6f38fe064a22b8dcfa7"
+    },
+    "Open-Source-Legal/OpenContracts": {
+      "commit": "dd471b03fd5e70abf433a446fff6fcc334ff7c3c",
+      "committedAt": "2026-10-25T22:10:07Z",
+      "url": "https://github.com/Open-Source-Legal/OpenContracts/commit/dd471b03fd5e70abf433a446fff6fcc334ff7c3c"
+    }
+  }
+}

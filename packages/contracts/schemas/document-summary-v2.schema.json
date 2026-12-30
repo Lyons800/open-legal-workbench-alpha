@@ -1,0 +1,238 @@
+{
+  "$id": "urn:open-legal-workbench:document-summary:2",
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "anyOf": [
+    {
+      "additionalProperties": false,
+      "properties": {
+        "filename": { "minLength": 1, "type": "string" },
+        "kind": { "const": "committed", "type": "string" },
+        "original": {
+          "additionalProperties": false,
+          "properties": {
+            "documentVersion": {
+              "additionalProperties": false,
+              "properties": {
+                "byteLength": { "maximum": 9007199254740991, "minimum": 0, "type": "integer" },
+                "contentSha256": { "pattern": "^[a-f0-9]{64}$", "type": "string" },
+                "createdAt": { "format": "date-time", "type": "string" },
+                "id": { "format": "uuid", "type": "string" },
+                "matterId": { "format": "uuid", "type": "string" },
+                "mediaType": {
+                  "anyOf": [
+                    { "const": "text/plain", "type": "string" },
+                    {
+                      "const": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "schemaVersion": { "const": 1, "type": "number" }
+              },
+              "required": [
+                "schemaVersion",
+                "id",
+                "matterId",
+                "contentSha256",
+                "mediaType",
+                "byteLength",
+                "createdAt"
+              ],
+              "type": "object"
+            },
+            "kind": { "const": "committed", "type": "string" }
+          },
+          "required": ["kind", "documentVersion"],
+          "type": "object"
+        },
+        "representation": {
+          "additionalProperties": false,
+          "properties": {
+            "extractionTextSha256": { "pattern": "^[a-f0-9]{64}$", "type": "string" },
+            "extractionVersionId": { "format": "uuid", "type": "string" },
+            "state": { "const": "canonical-text", "type": "string" },
+            "textState": {
+              "anyOf": [
+                { "const": "text-present", "type": "string" },
+                { "const": "no-extractable-text", "type": "string" }
+              ]
+            },
+            "warnings": { "items": { "type": "string" }, "type": "array" }
+          },
+          "required": [
+            "state",
+            "textState",
+            "extractionVersionId",
+            "extractionTextSha256",
+            "warnings"
+          ],
+          "type": "object"
+        },
+        "schemaVersion": { "const": 2, "type": "number" }
+      },
+      "required": ["schemaVersion", "filename", "kind", "original", "representation"],
+      "type": "object"
+    },
+    {
+      "additionalProperties": false,
+      "properties": {
+        "filename": { "minLength": 1, "type": "string" },
+        "kind": { "const": "committed", "type": "string" },
+        "original": {
+          "additionalProperties": false,
+          "properties": {
+            "documentVersion": {
+              "additionalProperties": false,
+              "properties": {
+                "byteLength": { "maximum": 9007199254740991, "minimum": 0, "type": "integer" },
+                "contentSha256": { "pattern": "^[a-f0-9]{64}$", "type": "string" },
+                "createdAt": { "format": "date-time", "type": "string" },
+                "id": { "format": "uuid", "type": "string" },
+                "matterId": { "format": "uuid", "type": "string" },
+                "mediaType": { "const": "application/pdf", "type": "string" },
+                "schemaVersion": { "const": 1, "type": "number" }
+              },
+              "required": [
+                "schemaVersion",
+                "id",
+                "matterId",
+                "contentSha256",
+                "mediaType",
+                "byteLength",
+                "createdAt"
+              ],
+              "type": "object"
+            },
+            "kind": { "const": "committed", "type": "string" }
+          },
+          "required": ["kind", "documentVersion"],
+          "type": "object"
+        },
+        "representation": {
+          "additionalProperties": false,
+          "properties": {
+            "configurationSha256": { "pattern": "^[a-f0-9]{64}$", "type": "string" },
+            "extractionTextSha256": { "pattern": "^[a-f0-9]{64}$", "type": "string" },
+            "extractionVersionId": { "format": "uuid", "type": "string" },
+            "pageCount": { "maximum": 128, "minimum": 1, "type": "integer" },
+            "pageMapId": { "format": "uuid", "type": "string" },
+            "pageMapSha256": { "pattern": "^[a-f0-9]{64}$", "type": "string" },
+            "representationProfile": { "const": "pdf-exact-page-text-lf-v1", "type": "string" },
+            "state": { "const": "pdf-page-text", "type": "string" },
+            "textState": {
+              "anyOf": [
+                { "const": "text-present", "type": "string" },
+                { "const": "no-extractable-text", "type": "string" }
+              ]
+            },
+            "warnings": { "items": { "type": "string" }, "type": "array" }
+          },
+          "required": [
+            "state",
+            "textState",
+            "extractionVersionId",
+            "extractionTextSha256",
+            "representationProfile",
+            "pageMapId",
+            "pageMapSha256",
+            "configurationSha256",
+            "pageCount",
+            "warnings"
+          ],
+          "type": "object"
+        },
+        "schemaVersion": { "const": 2, "type": "number" }
+      },
+      "required": ["schemaVersion", "filename", "kind", "original", "representation"],
+      "type": "object"
+    },
+    {
+      "additionalProperties": false,
+      "properties": {
+        "filename": { "minLength": 1, "type": "string" },
+        "kind": { "const": "committed", "type": "string" },
+        "original": {
+          "additionalProperties": false,
+          "properties": {
+            "documentVersion": { "$ref": "urn:open-legal-workbench:document-version:1" },
+            "kind": { "const": "committed", "type": "string" }
+          },
+          "required": ["kind", "documentVersion"],
+          "type": "object"
+        },
+        "representation": {
+          "additionalProperties": false,
+          "properties": {
+            "reason": {
+              "anyOf": [
+                { "const": "missing-extraction", "type": "string" },
+                { "const": "missing-page-map", "type": "string" },
+                { "const": "unsupported-profile", "type": "string" },
+                { "const": "invalid-representation", "type": "string" },
+                { "const": "input-limit", "type": "string" }
+              ]
+            },
+            "state": { "const": "unavailable", "type": "string" }
+          },
+          "required": ["state", "reason"],
+          "type": "object"
+        },
+        "schemaVersion": { "const": 2, "type": "number" }
+      },
+      "required": ["schemaVersion", "filename", "kind", "original", "representation"],
+      "type": "object"
+    },
+    {
+      "additionalProperties": false,
+      "properties": {
+        "filename": {
+          "maxLength": 255,
+          "minLength": 1,
+          "pattern": "^(?!\\s*$)[^\\x00-\\x1F\\x7F/\\\\]+$",
+          "type": "string"
+        },
+        "job": { "$ref": "urn:open-legal-workbench:retained-ingestion-job:2" },
+        "kind": { "const": "retained-intake", "type": "string" },
+        "original": {
+          "additionalProperties": false,
+          "properties": {
+            "byteLength": { "maximum": 5242880, "minimum": 1, "type": "integer" },
+            "contentSha256": { "pattern": "^[a-f0-9]{64}$", "type": "string" },
+            "intakeId": { "format": "uuid", "type": "string" },
+            "kind": { "const": "retained-intake", "type": "string" },
+            "matterId": { "format": "uuid", "type": "string" },
+            "mediaType": {
+              "anyOf": [
+                {
+                  "anyOf": [
+                    { "const": "text/plain", "type": "string" },
+                    {
+                      "const": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+                      "type": "string"
+                    }
+                  ]
+                },
+                { "const": "application/pdf", "type": "string" }
+              ]
+            },
+            "reservedDocumentVersionId": { "format": "uuid", "type": "string" }
+          },
+          "required": [
+            "kind",
+            "intakeId",
+            "matterId",
+            "reservedDocumentVersionId",
+            "contentSha256",
+            "mediaType",
+            "byteLength"
+          ],
+          "type": "object"
+        },
+        "representation": { "type": "null" },
+        "schemaVersion": { "const": 2, "type": "number" }
+      },
+      "required": ["schemaVersion", "filename", "kind", "original", "job", "representation"],
+      "type": "object"
+    }
+  ]
+}

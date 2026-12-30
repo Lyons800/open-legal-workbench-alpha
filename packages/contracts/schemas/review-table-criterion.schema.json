@@ -1,0 +1,78 @@
+{
+  "$id": "urn:open-legal-workbench:review-table-criterion:1",
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "anyOf": [
+    {
+      "additionalProperties": false,
+      "properties": {
+        "answerType": { "const": "text", "type": "string" },
+        "id": { "format": "uuid", "type": "string" },
+        "question": {
+          "maxLength": 2000,
+          "minLength": 1,
+          "pattern": "^(?=[\\s\\S]*\\S)[^\\u0000\\uD800-\\uDFFF]*$",
+          "type": "string"
+        }
+      },
+      "required": ["id", "question", "answerType"],
+      "type": "object"
+    },
+    {
+      "additionalProperties": false,
+      "properties": {
+        "answerType": { "const": "boolean", "type": "string" },
+        "id": { "format": "uuid", "type": "string" },
+        "question": {
+          "maxLength": 2000,
+          "minLength": 1,
+          "pattern": "^(?=[\\s\\S]*\\S)[^\\u0000\\uD800-\\uDFFF]*$",
+          "type": "string"
+        }
+      },
+      "required": ["id", "question", "answerType"],
+      "type": "object"
+    },
+    {
+      "additionalProperties": false,
+      "properties": {
+        "answerType": { "const": "date", "type": "string" },
+        "id": { "format": "uuid", "type": "string" },
+        "question": {
+          "maxLength": 2000,
+          "minLength": 1,
+          "pattern": "^(?=[\\s\\S]*\\S)[^\\u0000\\uD800-\\uDFFF]*$",
+          "type": "string"
+        }
+      },
+      "required": ["id", "question", "answerType"],
+      "type": "object"
+    },
+    {
+      "additionalProperties": false,
+      "properties": {
+        "answerType": { "const": "choice", "type": "string" },
+        "choices": {
+          "items": {
+            "maxLength": 120,
+            "minLength": 1,
+            "pattern": "^(?=[\\s\\S]*\\S)[^\\u0000\\uD800-\\uDFFF]*$",
+            "type": "string"
+          },
+          "maxItems": 20,
+          "minItems": 2,
+          "type": "array",
+          "uniqueItems": true
+        },
+        "id": { "format": "uuid", "type": "string" },
+        "question": {
+          "maxLength": 2000,
+          "minLength": 1,
+          "pattern": "^(?=[\\s\\S]*\\S)[^\\u0000\\uD800-\\uDFFF]*$",
+          "type": "string"
+        }
+      },
+      "required": ["id", "question", "answerType", "choices"],
+      "type": "object"
+    }
+  ]
+}

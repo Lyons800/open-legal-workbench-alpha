@@ -1,0 +1,80 @@
+{
+  "$id": "urn:open-legal-workbench:upload-document-input:2",
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "anyOf": [
+    {
+      "additionalProperties": false,
+      "properties": {
+        "contentBase64": {
+          "maxLength": 6990508,
+          "minLength": 4,
+          "pattern": "^[A-Za-z0-9+/]+={0,2}$",
+          "type": "string"
+        },
+        "filename": {
+          "maxLength": 255,
+          "minLength": 1,
+          "pattern": "^(?!\\s*$)[^\\x00-\\x1F\\x7F/\\\\]+$",
+          "type": "string"
+        },
+        "intakeProfile": { "const": "docx-txt-intake-v1", "type": "string" },
+        "mediaType": {
+          "anyOf": [
+            { "const": "text/plain", "type": "string" },
+            {
+              "const": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+              "type": "string"
+            }
+          ]
+        },
+        "operationId": { "format": "uuid", "type": "string" },
+        "profile": { "const": "mixed-docx-txt-pdf-v1", "type": "string" },
+        "schemaVersion": { "const": 2, "type": "number" }
+      },
+      "required": [
+        "schemaVersion",
+        "profile",
+        "operationId",
+        "filename",
+        "contentBase64",
+        "mediaType",
+        "intakeProfile"
+      ],
+      "type": "object"
+    },
+    {
+      "additionalProperties": false,
+      "properties": {
+        "configurationSha256": { "pattern": "^[a-f0-9]{64}$", "type": "string" },
+        "contentBase64": {
+          "maxLength": 6990508,
+          "minLength": 4,
+          "pattern": "^[A-Za-z0-9+/]+={0,2}$",
+          "type": "string"
+        },
+        "filename": {
+          "maxLength": 255,
+          "minLength": 1,
+          "pattern": "^(?!\\s*$)[^\\x00-\\x1F\\x7F/\\\\]+$",
+          "type": "string"
+        },
+        "intakeProfile": { "const": "native-pdf-intake-v1", "type": "string" },
+        "mediaType": { "const": "application/pdf", "type": "string" },
+        "operationId": { "format": "uuid", "type": "string" },
+        "profile": { "const": "mixed-docx-txt-pdf-v1", "type": "string" },
+        "schemaVersion": { "const": 2, "type": "number" }
+      },
+      "required": [
+        "schemaVersion",
+        "profile",
+        "operationId",
+        "filename",
+        "contentBase64",
+        "mediaType",
+        "intakeProfile",
+        "configurationSha256"
+      ],
+      "type": "object"
+    }
+  ]
+}

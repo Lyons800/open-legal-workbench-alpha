@@ -1,0 +1,62 @@
+{
+  "$id": "urn:open-legal-workbench:ingestion-job:1",
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "additionalProperties": false,
+  "properties": {
+    "attempt": { "maximum": 3, "minimum": 0, "type": "integer" },
+    "byteLength": { "maximum": 5242880, "minimum": 1, "type": "integer" },
+    "createdAt": { "format": "date-time", "type": "string" },
+    "documentId": { "format": "uuid", "type": "string" },
+    "errorCode": {
+      "anyOf": [
+        { "const": "INVALID_DOCUMENT", "type": "string" },
+        { "const": "EXTRACTION_UNAVAILABLE", "type": "string" },
+        { "const": "EXTRACTION_TIMEOUT", "type": "string" },
+        { "const": "ATTEMPTS_EXHAUSTED", "type": "string" },
+        { "const": "ACCESS_REVOKED", "type": "string" },
+        { "const": "INTERNAL_ERROR", "type": "string" }
+      ]
+    },
+    "filename": {
+      "maxLength": 255,
+      "minLength": 1,
+      "pattern": "^(?!\\s*$)[^\\x00-\\x1F\\x7F/\\\\]+$",
+      "type": "string"
+    },
+    "id": { "format": "uuid", "type": "string" },
+    "matterId": { "format": "uuid", "type": "string" },
+    "maxAttempts": { "const": 3, "type": "number" },
+    "mediaType": {
+      "anyOf": [
+        { "const": "text/plain", "type": "string" },
+        {
+          "const": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+          "type": "string"
+        }
+      ]
+    },
+    "status": {
+      "anyOf": [
+        { "const": "queued", "type": "string" },
+        { "const": "running", "type": "string" },
+        { "const": "succeeded", "type": "string" },
+        { "const": "failed", "type": "string" },
+        { "const": "cancelled", "type": "string" }
+      ]
+    },
+    "updatedAt": { "format": "date-time", "type": "string" }
+  },
+  "required": [
+    "id",
+    "matterId",
+    "filename",
+    "mediaType",
+    "byteLength",
+    "status",
+    "attempt",
+    "maxAttempts",
+    "createdAt",
+    "updatedAt"
+  ],
+  "type": "object"
+}

@@ -1,0 +1,16 @@
+{
+  "$id": "urn:open-legal-workbench:candidate-workspace:1",
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "additionalProperties": false,
+  "properties": {
+    "executionEnabled": { "type": "boolean" },
+    "reviewId": { "format": "uuid", "type": "string" },
+    "runs": {
+      "items": { "$ref": "urn:open-legal-workbench:candidate-status:1" },
+      "maxItems": 100,
+      "type": "array"
+    }
+  },
+  "required": ["reviewId", "executionEnabled", "runs"],
+  "type": "object"
+}

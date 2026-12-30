@@ -1,0 +1,626 @@
+diff --git a/Docxodus/DocxSession.StructuralParagraphs.cs b/Docxodus/DocxSession.StructuralParagraphs.cs
+new file mode 100644
+--- /dev/null
++++ b/Docxodus/DocxSession.StructuralParagraphs.cs
+@@ -0,0 +1,177 @@
++#nullable enable
++// Copyright (c) John Scrudato IV. All rights reserved.
++// Licensed under the MIT license. See LICENSE file in the project root for full license information.
++
++using System;
++using System.Collections.Generic;
++using System.Linq;
++using System.Security.Cryptography;
++using System.Text;
++using System.Xml.Linq;
++
++namespace Docxodus;
++
++/// <summary>A root-to-element expanded-QName step; the index is one-based among same-name siblings.</summary>
++public sealed record StructuralPathStep(string NamespaceUri, string LocalName, int SameNameIndex);
++/// <summary>An experimental private handle and its exact same-session structural location.</summary>
++public sealed record StructuralParagraph(string AnchorId, string PartUri, string NodeKind,
++    IReadOnlyList<StructuralPathStep> Path, string VisibleText, string TextSha256, string ContentHash);
++/// <summary>A paragraph anchor outside the explicitly supported structural profile.</summary>
++public sealed record StructuralParagraphRefusal(string AnchorId, string Reason);
++/// <summary>A bounded immutable read. Handles are private to this session/version, not durable identities.</summary>
++public sealed record StructuralParagraphSnapshot(int SchemaVersion, string Profile, long Version,
++    IReadOnlyList<StructuralParagraph> Paragraphs, IReadOnlyList<StructuralParagraphRefusal> Refusals);
++
++public sealed partial class DocxSession
++{
++    /// <summary>
++    /// Map prepared paragraph anchors to their actual nodes in this live session. Supports only
++    /// main-story plain run/text paragraphs, directly in the body or ordinary table cells. Does
++    /// not search text, infer IDs, save, prepare/refresh an index, change XML or record history.
++    /// Call Project explicitly first if the current index has not been prepared. This method
++    /// follows the session's single-threaded calling contract.
++    /// </summary>
++    public StructuralParagraphSnapshot GetStructuralParagraphs(long expectedVersion)
++    {
++        ThrowIfDisposed();
++        if (expectedVersion < 0 || expectedVersion > 9007199254740991L)
++            throw new ArgumentOutOfRangeException(nameof(expectedVersion));
++        if (expectedVersion != _version)
++            throw new InvalidOperationException("structural_version_mismatch");
++        // AnchorIndex() can assign bookkeeping attributes. A read must not invoke that lazy
++        // preparation. The constructor's initial projection belongs to this same live _doc.
++        var index = _cachedProjection?.AnchorIndex
++            ?? (!_anchorIndexStale ? _cachedAnchorIndex : null)
++            ?? (_version == 0 ? _initialProjection?.AnchorIndex : null)
++            ?? throw new InvalidOperationException("structural_index_not_ready");
++        var main = _doc!.MainDocumentPart
++            ?? throw new InvalidOperationException("structural_main_part_missing");
++        var root = main.GetXDocument().Root
++            ?? throw new InvalidOperationException("structural_main_part_missing");
++        if (root.Name != W.document)
++            throw new InvalidOperationException("structural_main_root_unsupported");
++
++        var mainElements = root.DescendantsAndSelf().Take(100001).ToArray();
++        if (mainElements.Length > 100000) throw new InvalidOperationException("structural_limit_exceeded");
++        var elementsByUnid = mainElements.Where(e => e.Attribute(PtOpenXml.Unid) is not null)
++            .GroupBy(e => (string)e.Attribute(PtOpenXml.Unid)!, StringComparer.Ordinal)
++            .ToDictionary(g => g.Key, g => g.ToArray(), StringComparer.Ordinal);
++        var paragraphs = new List<StructuralParagraph>();
++        var refusals = new List<StructuralParagraphRefusal>();
++        var handles = new Dictionary<string, (string PartUri, string Unid)>(StringComparer.Ordinal);
++        var nodes = new HashSet<XElement>();
++        long textBytes = 0;
++        foreach (var target in index.Values)
++        {
++            if (target.Anchor.Kind is not ("p" or "h" or "li")) continue;
++            if (handles.TryGetValue(target.Anchor.Id, out var previous))
++            {
++                // Abbreviated projection aliases legitimately reference the same canonical handle.
++                if (previous != (target.PartUri, target.Unid))
++                    throw new InvalidOperationException("structural_duplicate_handle");
++                continue;
++            }
++            handles.Add(target.Anchor.Id, (target.PartUri, target.Unid));
++            if (handles.Count > 10000) throw new InvalidOperationException("structural_limit_exceeded");
++            var element = target.Resolve(_doc!)
++                ?? throw new InvalidOperationException("structural_unresolved_anchor");
++            if (element.Name != W.p) throw new InvalidOperationException("structural_kind_mismatch");
++            if (target.PartUri != main.Uri.ToString())
++            {
++                refusals.Add(new(target.Anchor.Id, "unsupported_part"));
++                continue;
++            }
++            if (!ReferenceEquals(element.AncestorsAndSelf().Last(), root)
++                || !elementsByUnid.TryGetValue(target.Unid, out var matching) || matching.Length != 1
++                || !ReferenceEquals(matching[0], element)
++                || !nodes.Add(element))
++                throw new InvalidOperationException("structural_ambiguous_mapping");
++            var reason = StructuralParagraphUnsupportedReason(element, target);
++            if (reason is not null)
++            {
++                refusals.Add(new(target.Anchor.Id, reason));
++                continue;
++            }
++            var path = element.AncestorsAndSelf().Reverse().Select(e => new StructuralPathStep(
++                e.Name.NamespaceName, e.Name.LocalName,
++                e.Parent is null ? 1 : e.ElementsBeforeSelf(e.Name).Count() + 1)).ToArray();
++            if (path.Length > 64) throw new InvalidOperationException("structural_limit_exceeded");
++            var text = VisibleText(element);
++            var bytes = Encoding.UTF8.GetBytes(text);
++            textBytes += bytes.Length;
++            if (textBytes > 1048576) throw new InvalidOperationException("structural_limit_exceeded");
++            paragraphs.Add(new(target.Anchor.Id, target.PartUri, "paragraph", path, text,
++                Convert.ToHexString(SHA256.HashData(bytes)).ToLowerInvariant(), UnidHelper.ContentHash(element)));
++        }
++        // Index construction may collapse duplicate stored IDs. Do not silently omit an eligible
++        // live node merely because the index failed to represent it uniquely.
++        foreach (var paragraph in root.Descendants(W.p))
++        {
++            if (StructuralParagraphUnsupportedReason(paragraph, null) is null && !nodes.Contains(paragraph))
++                throw new InvalidOperationException("structural_incomplete_mapping");
++        }
++        return new(1, "main-plain-paragraph-v1", _version, paragraphs.AsReadOnly(), refusals.AsReadOnly());
++    }
++
++    // Deliberately small leaf-formatting vocabulary. Unknown properties fail closed rather than
++    // broadening the profile to fields, generated text, revision carriers or arbitrary XML.
++    private static readonly HashSet<XName> StructuralParagraphProperties = new()
++    {
++        W.pStyle, W.keepNext, W.keepLines, W.widowControl, W.spacing, W.ind, W.jc,
++    };
++    private static readonly HashSet<XName> StructuralRunProperties = new()
++    {
++        W.b, W.bCs, W.i, W.iCs, W.u, W.color, W.sz, W.szCs, W.rFonts, W.lang,
++    };
++
++    private static bool HasStructuralMixedText(XElement element) =>
++        element.Nodes().OfType<XText>().Any(text => !string.IsNullOrWhiteSpace(text.Value));
++
++    private static string? StructuralParagraphUnsupportedReason(XElement paragraph, AnchorTarget? target)
++    {
++        var parent = paragraph.Parent;
++        if (parent?.Name == W.tc)
++        {
++            // One ordinary table level only; nested tables and wrapped rows/cells need separate proof.
++            if (parent.Parent?.Name != W.tr || parent.Parent.Parent?.Name != W.tbl
++                || parent.Parent.Parent.Parent?.Name != W.body
++                || parent.Parent.Parent.Parent.Parent?.Name != W.document)
++                return "unsupported_ancestry";
++            // Cell/row/table property changes and merged topology are not proved by this profile.
++            // Only empty property containers are accepted for this first ordinary-cell scope.
++            if (parent.Elements(W.tcPr).Any(p => p.HasElements || HasStructuralMixedText(p))
++                || parent.Parent.Elements(W.trPr).Any(p => p.HasElements || HasStructuralMixedText(p))
++                || parent.Parent.Parent.Elements(W.tblPr).Any(p => p.HasElements || HasStructuralMixedText(p)))
++                return "unsupported_ancestry";
++        }
++        else if (parent?.Name != W.body || parent.Parent?.Name != W.document)
++            return "unsupported_ancestry";
++        // Reject controls, revisions, fields, annotations, drawings, breaks and generated numbering.
++        // Formatting properties are allowed, but a property-change/revision or numbering is not.
++        if (target is not null && (target.Anchor.Kind != "p" || !string.IsNullOrEmpty(target.AutoNumberPrefix)))
++            return "unsupported_content";
++        if (HasStructuralMixedText(paragraph)) return "unsupported_content";
++        foreach (var child in paragraph.Elements())
++        {
++            if (child.Name == W.pPr)
++            {
++                if (HasStructuralMixedText(child) || child.Elements().Any(e => !StructuralParagraphProperties.Contains(e.Name)
++                    || e.HasElements || HasStructuralMixedText(e))) return "unsupported_content";
++                continue;
++            }
++            if (child.Name != W.r || HasStructuralMixedText(child)) return "unsupported_content";
++            foreach (var runChild in child.Elements())
++            {
++                if (runChild.Name == W.t)
++                {
++                    if (runChild.HasElements) return "unsupported_content";
++                    continue;
++                }
++                if (runChild.Name != W.rPr || HasStructuralMixedText(runChild)
++                    || runChild.Elements().Any(e => !StructuralRunProperties.Contains(e.Name)
++                    || e.HasElements || HasStructuralMixedText(e))) return "unsupported_content";
++            }
++        }
++        return null;
++    }
++}
+diff --git a/Docxodus/Internal/DocxSessionOps.cs b/Docxodus/Internal/DocxSessionOps.cs
+--- a/Docxodus/Internal/DocxSessionOps.cs
++++ b/Docxodus/Internal/DocxSessionOps.cs
+@@ -685,6 +685,9 @@
+     public static bool Exists(int handle, string anchorId) =>
+         SessionRegistry.Get(handle).Exists(anchorId);
+ 
++    public static string GetStructuralParagraphs(int handle, long expectedVersion) =>
++        DocxSessionJson.SerializeStructuralParagraphSnapshot(SessionRegistry.Get(handle).GetStructuralParagraphs(expectedVersion));
++
+     public static string GetAnchorInfo(int handle, string anchorId) =>
+         DocxSessionJson.SerializeAnchorInfoOrNull(SessionRegistry.Get(handle).GetAnchorInfo(anchorId));
+ 
+diff --git a/Docxodus/Internal/DocxSessionJson.cs b/Docxodus/Internal/DocxSessionJson.cs
+--- a/Docxodus/Internal/DocxSessionJson.cs
++++ b/Docxodus/Internal/DocxSessionJson.cs
+@@ -2879,6 +2879,45 @@
+         return sb.ToString();
+     }
+ 
++    public static string SerializeStructuralParagraphSnapshot(StructuralParagraphSnapshot snapshot)
++    {
++        var sb = new StringBuilder();
++        sb.Append("{\"schemaVersion\":1,\"profile\":").Append(JsonString(snapshot.Profile))
++          .Append(",\"version\":").Append(snapshot.Version).Append(",\"paragraphs\":[");
++        bool first = true;
++        foreach (var item in snapshot.Paragraphs)
++        {
++            if (!first) sb.Append(',');
++            first = false;
++            sb.Append("{\"anchorId\":").Append(JsonString(item.AnchorId))
++              .Append(",\"partUri\":").Append(JsonString(item.PartUri))
++              .Append(",\"nodeKind\":").Append(JsonString(item.NodeKind))
++              .Append(",\"visibleText\":").Append(JsonString(item.VisibleText))
++              .Append(",\"textSha256\":").Append(JsonString(item.TextSha256))
++              .Append(",\"contentHash\":").Append(JsonString(item.ContentHash)).Append(",\"path\":[");
++            bool firstStep = true;
++            foreach (var step in item.Path)
++            {
++                if (!firstStep) sb.Append(',');
++                firstStep = false;
++                sb.Append("{\"namespaceUri\":").Append(JsonString(step.NamespaceUri))
++                  .Append(",\"localName\":").Append(JsonString(step.LocalName))
++                  .Append(",\"sameNameIndex\":").Append(step.SameNameIndex).Append('}');
++            }
++            sb.Append("]}");
++        }
++        sb.Append("],\"refusals\":[");
++        first = true;
++        foreach (var refusal in snapshot.Refusals)
++        {
++            if (!first) sb.Append(',');
++            first = false;
++            sb.Append("{\"anchorId\":").Append(JsonString(refusal.AnchorId))
++              .Append(",\"reason\":").Append(JsonString(refusal.Reason)).Append('}');
++        }
++        return sb.Append("]}").ToString();
++    }
++
+     public static string SerializeAnchorInfoOrNull(AnchorInfo? info)
+     {
+         if (info is null) return "null";
+diff --git a/wasm/DocxodusWasm/DocxSessionBridge.cs b/wasm/DocxodusWasm/DocxSessionBridge.cs
+--- a/wasm/DocxodusWasm/DocxSessionBridge.cs
++++ b/wasm/DocxodusWasm/DocxSessionBridge.cs
+@@ -1337,11 +1337,17 @@
+     [JSExport]
+     public static bool Exists(int h, string anchorId) => DocxSessionOps.Exists(h, anchorId);
+ 
+-    /// <summary>
+-    /// Bridge for <see cref="DocxSession.GetAnchorInfo"/>. Returns a JSON object
+-    /// <c>{id, kind, scope, textPreview}</c> or the literal <c>null</c> if the
+-    /// anchor is not found.
+-    /// </summary>
++    /// <summary>Read-only same-session structural paragraph mapping with an exact version guard.</summary>
++    [JSExport]
++    public static string GetStructuralParagraphs(int h, double expectedVersion)
++    {
++        if (!double.IsFinite(expectedVersion) || expectedVersion < 0 || expectedVersion > 9007199254740991d
++            || expectedVersion != System.Math.Truncate(expectedVersion))
++            throw new System.ArgumentOutOfRangeException(nameof(expectedVersion));
++        return DocxSessionOps.GetStructuralParagraphs(h, (long)expectedVersion);
++    }
++
++    /// <summary>Return an anchor's exact current information, or null when unknown.</summary>
+     [JSExport]
+     public static string GetAnchorInfo(int h, string anchorId) => DocxSessionOps.GetAnchorInfo(h, anchorId);
+ 
+diff --git a/npm/src/session.ts b/npm/src/session.ts
+--- a/npm/src/session.ts
++++ b/npm/src/session.ts
+@@ -4,6 +4,7 @@
+ import type {
+   DeletedTextSide,
+   AnchorInfo,
++  StructuralParagraphSnapshot,
+   AnchorRef,
+   AnchorTargetRef,
+   AnnotationUpdate,
+@@ -2194,14 +2195,17 @@
+     return JSON.parse(json) as AnchorTargetRef[];
+   }
+ 
+-  /**
+-   * Look up a single anchor's preview info — `{ id, kind, scope, textPreview }`.
+-   * Returns null when the anchor id is unknown.
+-   *
+-   * For iterating many anchors at once, prefer reading `textPreview` directly
+-   * off the {@link MarkdownProjection.anchorIndex} entries (cheaper — no extra
+-   * WASM round trip), or use {@link getAnchorInfos} for batched lookups.
+-   */
++  /** Read prepared plain main-story paragraph mappings without changing the session.
++   * Throws on stale version, unavailable current index, ambiguity or bounded-output limits.
++   * Explicitly call project() first when the current index is not prepared. */
++  getStructuralParagraphs(expectedVersion: number): StructuralParagraphSnapshot {
++    if (!Number.isSafeInteger(expectedVersion) || expectedVersion < 0) {
++      throw new RangeError("expectedVersion must be a nonnegative safe integer");
++    }
++    return JSON.parse(this.wasm.GetStructuralParagraphs(this.handle, expectedVersion)) as StructuralParagraphSnapshot;
++  }
++
++  /** Look up an anchor's preview, exact text and live subtree guard; unknown IDs return null. */
+   getAnchorInfo(anchorId: string): AnchorInfo | null {
+     const raw = this.wasm.GetAnchorInfo(this.handle, anchorId);
+     return JSON.parse(raw) as AnchorInfo | null;
+@@ -2398,5 +2402,5 @@
+     throw new Error('Account-based revision ownership requires a renderer that supports it.');
+ }
+ 
+-export type { RevisionIdentity, RevisionAuthorNameStatus, RevisionAuthorNameInfo, AnchorInfo, AnchorRef, AnchorTargetRef, BlockSlice, CharSpan, CommentListEntry, CrossBlockMatch, CrossReferenceOptions, DocumentAnnotation, DocxSessionProjection, DocxSessionSettings, EditError, EditErrorCode, EditResult, FindOptions, FormatOp, FormattingInspection, GrepOptions, InlineSpan, MarkdownPatch, MarkdownPatchBlock, MutationBatchChangeSet, MutationBatchFailure, MutationBatchMode, MutationBatchPreviewOptions, MutationBatchPreviewStep, MutationBatchResult, MutationBatchStep, MutationBatchStepResult, MutationPreconditions, PageCitation, PageCitationRequest, PageMapRegistrationResult, PageMapStatus, ParagraphFormatting, PlaceholderKind, PreconditionFailure, PreconditionTarget, ReplaceOptions, RunFormatting, RunFormattingInfo, RunFragment, StyleInfo, TableStyleFormatting, TemplatePlaceholder, TextMatch, TextRangePrecondition } from "./types.js";
++export type { StructuralParagraphSnapshot, RevisionIdentity, RevisionAuthorNameStatus, RevisionAuthorNameInfo, AnchorInfo, AnchorRef, AnchorTargetRef, BlockSlice, CharSpan, CommentListEntry, CrossBlockMatch, CrossReferenceOptions, DocumentAnnotation, DocxSessionProjection, DocxSessionSettings, EditError, EditErrorCode, EditResult, FindOptions, FormatOp, FormattingInspection, GrepOptions, InlineSpan, MarkdownPatch, MarkdownPatchBlock, MutationBatchChangeSet, MutationBatchFailure, MutationBatchMode, MutationBatchPreviewOptions, MutationBatchPreviewStep, MutationBatchResult, MutationBatchStep, MutationBatchStepResult, MutationPreconditions, PageCitation, PageCitationRequest, PageMapRegistrationResult, PageMapStatus, ParagraphFormatting, PlaceholderKind, PreconditionFailure, PreconditionTarget, ReplaceOptions, RunFormatting, RunFormattingInfo, RunFragment, StyleInfo, TableStyleFormatting, TemplatePlaceholder, TextMatch, TextRangePrecondition } from "./types.js";
+ export { ContextBoundary, PlaceholderKinds } from "./types.js";
+diff --git a/npm/src/types.ts b/npm/src/types.ts
+--- a/npm/src/types.ts
++++ b/npm/src/types.ts
+@@ -2034,6 +2034,7 @@
+     FindByRegex: (handle: number, pattern: string, regexOptions: number | null, optionsJson: string) => string;
+     FindByKind: (handle: number, kind: string, scope: string) => string;
+     FindByKindWithCitations: (handle: number, kind: string, scope: string, requestJson: string) => string;
++    GetStructuralParagraphs: (handle: number, expectedVersion: number) => string;
+     GetAnchorInfo: (handle: number, anchorId: string) => string;
+     GetAnchorInfos: (handle: number, anchorIdsJson: string) => string;
+     GetBlockMetadata: (handle: number, anchorId: string) => string;
+@@ -3636,11 +3637,30 @@
+   citation?: PageCitation;
+ }
+ 
+-/**
+- * The shape returned by {@link DocxSession.getAnchorInfo}.
+- * Use {@link MarkdownAnchorTarget} when iterating a full projection — it
+- * includes the same fields plus `unid` and `partUri`.
+- */
++/** Experimental same-live-session structural read; no source-binary identity is inferred. */
++export interface StructuralParagraphSnapshot {
++  schemaVersion: 1;
++  profile: "main-plain-paragraph-v1";
++  version: number;
++  paragraphs: Array<{
++    /** Private handle valid only in its owning session/version. */
++    anchorId: string;
++    partUri: string;
++    nodeKind: "paragraph";
++    path: Array<{ namespaceUri: string; localName: string; sameNameIndex: number }>;
++    visibleText: string;
++    /** SHA-256 of the exact UTF-8 visibleText bytes. */
++    textSha256: string;
++    /** Engine's own live-subtree guard; not an external XML canonicalization hash. */
++    contentHash: string;
++  }>;
++  refusals: Array<{
++    anchorId: string;
++    reason: "unsupported_part" | "unsupported_ancestry" | "unsupported_content";
++  }>;
++}
++
++/** Current anchor information; use MarkdownAnchorTarget for projection entries with part and Unid. */
+ export interface AnchorInfo {
+   id: string;
+   kind: string;
+diff --git a/Docxodus.Tests/DocxSessionStructuralParagraphTests.cs b/Docxodus.Tests/DocxSessionStructuralParagraphTests.cs
+new file mode 100644
+--- /dev/null
++++ b/Docxodus.Tests/DocxSessionStructuralParagraphTests.cs
+@@ -0,0 +1,260 @@
++#nullable enable
++// Copyright (c) John Scrudato IV. All rights reserved.
++// Licensed under the MIT license. See LICENSE file in the project root for full license information.
++
++using System;
++using System.IO;
++using System.Linq;
++using System.Security.Cryptography;
++using System.Text;
++using System.Text.Json;
++using System.Xml.Linq;
++using Docxodus.Internal;
++using DocumentFormat.OpenXml;
++using DocumentFormat.OpenXml.Packaging;
++using DocumentFormat.OpenXml.Wordprocessing;
++using Xunit;
++
++namespace Docxodus.Tests;
++
++public class DocxSessionStructuralParagraphTests
++{
++    private static byte[] Fixture()
++    {
++        using var stream = new MemoryStream();
++        using (var document = WordprocessingDocument.Create(stream, WordprocessingDocumentType.Document))
++        {
++            var main = document.AddMainDocumentPart();
++            main.Document = new Document(new Body(
++                new Paragraph(new Run(new Text("Identical clause."))),
++                new Paragraph(new Run(new Text("Identical clause."))),
++                new Table(new TableRow(
++                    new TableCell(new Paragraph(new Run(new Text("Identical clause.")))),
++                    new TableCell(new Paragraph(new Run(new Text("Identical clause.")))))),
++                new Paragraph(new Run(new Text("Éire e\u0301 — € 🧑🏽‍⚖️ 𐐷")))));
++            main.AddNewPart<StyleDefinitionsPart>().Styles = new Styles();
++            main.AddNewPart<DocumentSettingsPart>().Settings = new Settings();
++            main.AddNewPart<HeaderPart>().Header = new Header(new Paragraph(new Run(new Text("Identical clause."))));
++            main.Document.Save();
++        }
++        return stream.ToArray();
++    }
++
++    [Fact]
++    public void StructuralRead_MapsRepeatedSiblingsAndCellsByActualQNamePath()
++    {
++        using var session = new DocxSession(Fixture());
++        session.Project();
++        var snapshot = session.GetStructuralParagraphs(0);
++        Assert.Equal("main-plain-paragraph-v1", snapshot.Profile);
++        Assert.Equal(5, snapshot.Paragraphs.Count);
++        Assert.Single(snapshot.Refusals);
++        Assert.Equal("unsupported_part", snapshot.Refusals[0].Reason);
++        Assert.Equal(5, snapshot.Paragraphs.Select(p => p.AnchorId).Distinct().Count());
++        Assert.All(snapshot.Paragraphs, p => Assert.Equal("/word/document.xml", p.PartUri));
++        var repeated = snapshot.Paragraphs.Where(p => p.VisibleText == "Identical clause.").ToArray();
++        Assert.Equal(4, repeated.Length);
++        var paths = repeated.Select(p => string.Join("/", p.Path.Select(s => $"{s.LocalName}[{s.SameNameIndex}]"))).ToArray();
++        Assert.Contains("document[1]/body[1]/p[1]", paths);
++        Assert.Contains("document[1]/body[1]/p[2]", paths);
++        Assert.Contains("document[1]/body[1]/tbl[1]/tr[1]/tc[1]/p[1]", paths);
++        Assert.Contains("document[1]/body[1]/tbl[1]/tr[1]/tc[2]/p[1]", paths);
++        Assert.All(snapshot.Paragraphs.SelectMany(p => p.Path), step =>
++            Assert.Equal("http://schemas.openxmlformats.org/wordprocessingml/2006/main", step.NamespaceUri));
++        foreach (var paragraph in snapshot.Paragraphs)
++        {
++            var anchor = session.GetAnchorInfo(paragraph.AnchorId)!;
++            Assert.Equal(anchor.VisibleText, paragraph.VisibleText);
++            Assert.Equal(anchor.ContentHash, paragraph.ContentHash);
++        }
++    }
++
++    [Fact]
++    public void StructuralRead_PreservesExactUnicodeAndComputesUtf8Hash()
++    {
++        using var session = new DocxSession(Fixture());
++        var paragraph = session.GetStructuralParagraphs(0).Paragraphs.Single(p => p.VisibleText.StartsWith("Éire"));
++        Assert.Equal("Éire e\u0301 — € 🧑🏽‍⚖️ 𐐷", paragraph.VisibleText);
++        Assert.Equal(Convert.ToHexString(SHA256.HashData(Encoding.UTF8.GetBytes(paragraph.VisibleText))).ToLowerInvariant(), paragraph.TextSha256);
++        var json = DocxSessionJson.SerializeStructuralParagraphSnapshot(session.GetStructuralParagraphs(0));
++        using var parsed = JsonDocument.Parse(json);
++        Assert.Equal(paragraph.VisibleText, parsed.RootElement.GetProperty("paragraphs")[4].GetProperty("visibleText").GetString());
++        Assert.Equal(1, parsed.RootElement.GetProperty("schemaVersion").GetInt32());
++    }
++
++    [Fact]
++    public void StructuralRead_DoesNotChangePackageVersionUndoRedoOrLiveXml()
++    {
++        using var session = new DocxSession(Fixture());
++        session.Project();
++        var before = session.SerializePackageCheckpoint();
++        var xml = session.LiveDocument.MainDocumentPart!.GetXDocument().ToString(SaveOptions.DisableFormatting);
++        var version = session.Version;
++        var undo = session.UndoCount;
++        var redo = session.RedoCount;
++        var first = DocxSessionJson.SerializeStructuralParagraphSnapshot(session.GetStructuralParagraphs(version));
++        var second = DocxSessionJson.SerializeStructuralParagraphSnapshot(session.GetStructuralParagraphs(version));
++        Assert.Equal(first, second);
++        Assert.Equal(before, session.SerializePackageCheckpoint());
++        Assert.Equal(xml, session.LiveDocument.MainDocumentPart.GetXDocument().ToString(SaveOptions.DisableFormatting));
++        Assert.Equal(version, session.Version);
++        Assert.Equal(undo, session.UndoCount);
++        Assert.Equal(redo, session.RedoCount);
++    }
++
++    [Fact]
++    public void StructuralRead_RefusesUnpreparedStaleAndDisposedSessions()
++    {
++        using var session = new DocxSession(Fixture(), new DocxSessionSettings { CaptureInitialProjection = false });
++        var before = session.SerializePackageCheckpoint();
++        Assert.Equal("structural_index_not_ready", Assert.Throws<InvalidOperationException>(() => session.GetStructuralParagraphs(0)).Message);
++        Assert.Equal(before, session.SerializePackageCheckpoint());
++        session.Project();
++        var first = session.GetStructuralParagraphs(0).Paragraphs[0];
++        Assert.True(session.ReplaceText(first.AnchorId, "Changed clause.").Success);
++        var version = session.Version;
++        Assert.Equal("structural_version_mismatch", Assert.Throws<InvalidOperationException>(() => session.GetStructuralParagraphs(0)).Message);
++        // An edit may prepare its own new index for a returned patch. Explicitly prepare before
++        // reading rather than relying on that implementation detail.
++        session.Project();
++        Assert.Equal(version, session.GetStructuralParagraphs(version).Version);
++        var checkpoint = session.SerializePackageCheckpoint();
++        var undo = session.UndoCount;
++        session.GetStructuralParagraphs(version);
++        Assert.Equal(checkpoint, session.SerializePackageCheckpoint());
++        Assert.Equal(undo, session.UndoCount);
++        session.Dispose();
++        Assert.Throws<ObjectDisposedException>(() => session.GetStructuralParagraphs(version));
++    }
++
++    [Fact]
++    public void StructuralRead_RefusesRevisionsControlsAndUnsupportedRunContent()
++    {
++        using var session = new DocxSession(Fixture());
++        var root = session.LiveDocument.MainDocumentPart!.GetXDocument().Root!;
++        var body = root.Element(W.body)!;
++        body.Add(new XElement(W.p, new XElement(W.ins, new XAttribute(W.id, "4"), new XElement(W.r, new XElement(W.t, "Inserted")))));
++        body.Add(new XElement(W.sdt, new XElement(W.sdtContent, new XElement(W.p, new XElement(W.r, new XElement(W.t, "Controlled"))))));
++        body.Add(new XElement(W.p, new XElement(W.r, new XElement(W.t, "Tabs"), new XElement(W.tab))));
++        // Raw XML below is fixture construction, not the API under test. Prepare a new same-session
++        // index through the owned raw operation rather than relying on stale cached projection.
++        var bytes = session.Save(false);
++        using var prepared = new DocxSession(bytes);
++        prepared.Project();
++        var snapshot = prepared.GetStructuralParagraphs(0);
++        Assert.Equal(5, snapshot.Paragraphs.Count);
++        Assert.Contains(snapshot.Refusals, r => r.Reason == "unsupported_content");
++        Assert.Contains(snapshot.Refusals, r => r.Reason == "unsupported_ancestry");
++        Assert.DoesNotContain(snapshot.Paragraphs, p => p.VisibleText is "Inserted" or "Controlled" or "Tabs");
++    }
++
++    [Fact]
++    public void StructuralRead_RefusesUnknownPropertiesAndAncestorRevisionCarriers()
++    {
++        using var fixture = new DocxSession(Fixture());
++        var body = fixture.LiveDocument.MainDocumentPart!.GetXDocument().Root!.Element(W.body)!;
++        body.Elements(W.p).First().AddFirst(new XElement(W.pPr,
++            new XElement(W.pStyle, new XElement(W.t, "Illegal property text"))));
++        body.Elements(W.tbl).Single().Elements(W.tr).Single().AddFirst(new XElement(W.trPr,
++            new XElement(W.ins, new XAttribute(W.id, "17"))));
++        using var session = new DocxSession(fixture.Save(false));
++        session.Project();
++        var snapshot = session.GetStructuralParagraphs(0);
++        Assert.Equal(2, snapshot.Paragraphs.Count);
++        Assert.Equal(2, snapshot.Refusals.Count(r => r.Reason == "unsupported_ancestry"));
++        Assert.Single(snapshot.Refusals, r => r.Reason == "unsupported_content");
++        Assert.DoesNotContain(snapshot.Paragraphs, p => p.VisibleText.Contains("Illegal property text"));
++        foreach (var propertyName in new[] { W.tcPr, W.trPr, W.tblPr })
++        {
++            using var malformedFixture = new DocxSession(Fixture());
++            var table = malformedFixture.LiveDocument.MainDocumentPart!.GetXDocument().Root!.Element(W.body)!.Element(W.tbl)!;
++            var owner = propertyName == W.tcPr ? table.Element(W.tr)!.Element(W.tc)!
++                : propertyName == W.trPr ? table.Element(W.tr)! : table;
++            owner.AddFirst(new XElement(propertyName, new XText("Malformed mixed table property text")));
++            using var malformed = new DocxSession(malformedFixture.Save(false));
++            malformed.Project();
++            var actual = malformed.GetStructuralParagraphs(0);
++            var refusedCells = propertyName == W.tcPr ? 1 : 2;
++            Assert.Equal(5 - refusedCells, actual.Paragraphs.Count);
++            Assert.Equal(refusedCells, actual.Refusals.Count(r => r.Reason == "unsupported_ancestry"));
++        }
++    }
++
++    [Fact]
++    public void StructuralRead_RefusesNestedTextElementsAndMixedContainerText()
++    {
++        using var fixture = new DocxSession(Fixture());
++        var body = fixture.LiveDocument.MainDocumentPart!.GetXDocument().Root!.Element(W.body)!;
++        var ordinary = body.Elements(W.p).ToArray();
++        ordinary[0].Descendants(W.t).Single().Add(new XElement(W.t, "Nested text"));
++        ordinary[1].Add(new XText("Mixed paragraph text"));
++        var cells = body.Elements(W.tbl).Single().Descendants(W.tc).ToArray();
++        cells[0].Element(W.p)!.AddFirst(new XElement(W.pPr, new XText("Mixed property text")));
++        cells[1].Element(W.p)!.Element(W.r)!.AddFirst(new XElement(W.rPr,
++            new XElement(W.b, new XText("Mixed leaf property text"))));
++        using var session = new DocxSession(fixture.Save(false));
++        session.Project();
++        var snapshot = session.GetStructuralParagraphs(0);
++        Assert.Single(snapshot.Paragraphs);
++        Assert.StartsWith("Éire", snapshot.Paragraphs[0].VisibleText);
++        Assert.Equal(4, snapshot.Refusals.Count(r => r.Reason == "unsupported_content"));
++    }
++
++    [Fact]
++    public void StructuralRead_EnforcesAggregateUtf8TextBoundWithoutChangingSession()
++    {
++        using var fixture = new DocxSession(Fixture());
++        var paragraph = fixture.LiveDocument.MainDocumentPart!.GetXDocument().Root!.Element(W.body)!.Elements(W.p).First();
++        paragraph.Elements().Remove();
++        paragraph.Add(new XElement(W.r, new XElement(W.t, new string('€', 400000))));
++        using var session = new DocxSession(fixture.Save(false));
++        session.Project();
++        var before = session.SerializePackageCheckpoint();
++        Assert.Equal("structural_limit_exceeded", Assert.Throws<InvalidOperationException>(() => session.GetStructuralParagraphs(0)).Message);
++        Assert.Equal(before, session.SerializePackageCheckpoint());
++        Assert.Equal(0, session.Version);
++        Assert.Equal(0, session.UndoCount);
++    }
++
++    [Fact]
++    public void StructuralRead_CanonicalizesVerifiedProjectionAliases()
++    {
++        using var session = new DocxSession(Fixture(), new DocxSessionSettings
++        {
++            ProjectionSettings = new WmlToMarkdownConverterSettings { AnchorIdRendering = AnchorIdRendering.Abbreviated }
++        });
++        session.Project();
++        Assert.Equal(5, session.GetStructuralParagraphs(0).Paragraphs.Count);
++    }
++
++    [Fact]
++    public void StructuralRead_LeavesRedoHistoryIntactAndRejectsInvalidVersions()
++    {
++        using var session = new DocxSession(Fixture());
++        var anchor = session.GetStructuralParagraphs(0).Paragraphs[0].AnchorId;
++        Assert.True(session.ReplaceText(anchor, "Changed clause.").Success);
++        Assert.True(session.Undo());
++        session.Project();
++        var version = session.Version;
++        var before = session.SerializePackageCheckpoint();
++        Assert.Equal(1, session.RedoCount);
++        session.GetStructuralParagraphs(version);
++        Assert.Equal(0, session.UndoCount);
++        Assert.Equal(1, session.RedoCount);
++        Assert.Equal(before, session.SerializePackageCheckpoint());
++        Assert.Throws<ArgumentOutOfRangeException>(() => session.GetStructuralParagraphs(-1));
++        Assert.Throws<ArgumentOutOfRangeException>(() => session.GetStructuralParagraphs(9007199254740992));
++        Assert.True(session.Redo());
++    }
++
++    [Fact]
++    public void StructuralRead_RejectsDuplicateStoredIdsInsteadOfFirstMatch()
++    {
++        using var session = new DocxSession(Fixture());
++        session.Project();
++        var root = session.LiveDocument.MainDocumentPart!.GetXDocument().Root!;
++        var paragraphs = root.Element(W.body)!.Elements(W.p).ToArray();
++        paragraphs[1].SetAttributeValue(PtOpenXml.Unid, (string?)paragraphs[0].Attribute(PtOpenXml.Unid));
++        Assert.Equal("structural_ambiguous_mapping", Assert.Throws<InvalidOperationException>(() => session.GetStructuralParagraphs(0)).Message);
++    }
++}

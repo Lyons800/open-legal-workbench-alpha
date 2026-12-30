@@ -1,0 +1,58 @@
+{
+  "$id": "urn:open-legal-workbench:matter-conversation:1",
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "additionalProperties": false,
+  "properties": {
+    "continuation": {
+      "additionalProperties": false,
+      "properties": {
+        "allowed": { "type": "boolean" },
+        "reason": {
+          "anyOf": [
+            { "const": "ready", "type": "string" },
+            { "const": "pending", "type": "string" },
+            { "const": "unknown", "type": "string" },
+            { "const": "attempt-limit", "type": "string" }
+          ]
+        }
+      },
+      "required": ["allowed", "reason"],
+      "type": "object"
+    },
+    "createdAt": { "format": "date-time", "type": "string" },
+    "createdBy": { "format": "uuid", "type": "string" },
+    "dependencies": {
+      "items": { "$ref": "urn:open-legal-workbench:review-input-document:1" },
+      "maxItems": 500,
+      "minItems": 0,
+      "type": "array",
+      "uniqueItems": true
+    },
+    "headTurnId": { "anyOf": [{ "format": "uuid", "type": "string" }, { "type": "null" }] },
+    "id": { "format": "uuid", "type": "string" },
+    "matterId": { "format": "uuid", "type": "string" },
+    "revision": { "maximum": 8, "minimum": 0, "type": "integer" },
+    "schemaVersion": { "const": 1, "type": "number" },
+    "title": {
+      "maxLength": 200,
+      "minLength": 1,
+      "pattern": "^(?=[\\s\\S]*\\S)[^\\u0000\\uD800-\\uDFFF]*$",
+      "type": "string"
+    },
+    "updatedAt": { "format": "date-time", "type": "string" }
+  },
+  "required": [
+    "schemaVersion",
+    "id",
+    "matterId",
+    "title",
+    "createdBy",
+    "createdAt",
+    "updatedAt",
+    "revision",
+    "headTurnId",
+    "dependencies",
+    "continuation"
+  ],
+  "type": "object"
+}

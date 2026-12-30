@@ -1,0 +1,14 @@
+{
+  "$id": "urn:open-legal-workbench:pdf-page-evidence-response:2",
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "additionalProperties": false,
+  "properties": {
+    "page": { "maximum": 128, "minimum": 1, "type": "integer" },
+    "pageMapSha256": { "pattern": "^[a-f0-9]{64}$", "type": "string" },
+    "profile": { "const": "mixed-docx-txt-pdf-v1", "type": "string" },
+    "schemaVersion": { "const": 2, "type": "number" },
+    "span": { "$ref": "urn:open-legal-workbench:source-span:1" }
+  },
+  "required": ["schemaVersion", "profile", "pageMapSha256", "page", "span"],
+  "type": "object"
+}

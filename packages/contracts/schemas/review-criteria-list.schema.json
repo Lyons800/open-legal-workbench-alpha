@@ -1,0 +1,18 @@
+{
+  "$id": "urn:open-legal-workbench:review-criteria-list:1",
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "additionalProperties": false,
+  "properties": {
+    "hasMore": { "type": "boolean" },
+    "limit": { "const": 100, "type": "number" },
+    "observedAt": { "format": "date-time", "type": "string" },
+    "scope": { "const": "current-principal-authorized", "type": "string" },
+    "sets": {
+      "items": { "$ref": "urn:open-legal-workbench:review-criteria-set:1" },
+      "maxItems": 100,
+      "type": "array"
+    }
+  },
+  "required": ["sets", "scope", "limit", "hasMore", "observedAt"],
+  "type": "object"
+}

@@ -1,0 +1,15 @@
+{
+  "$id": "urn:open-legal-workbench:auth-config:1",
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "additionalProperties": false,
+  "properties": {
+    "mode": {
+      "anyOf": [
+        { "const": "oidc", "type": "string" },
+        { "const": "local-development", "type": "string" }
+      ]
+    }
+  },
+  "required": ["mode"],
+  "type": "object"
+}

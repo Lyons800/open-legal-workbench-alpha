@@ -1,0 +1,42 @@
+{
+  "$id": "urn:open-legal-workbench:firm-criteria-list:1",
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "additionalProperties": false,
+  "properties": {
+    "canPublish": { "type": "boolean" },
+    "hasMore": { "type": "boolean" },
+    "items": {
+      "items": {
+        "additionalProperties": false,
+        "properties": {
+          "itemId": { "format": "uuid", "type": "string" },
+          "revision": { "maximum": 100, "minimum": 1, "type": "integer" },
+          "sha256": { "pattern": "^[a-f0-9]{64}$", "type": "string" },
+          "status": {
+            "anyOf": [
+              { "const": "published", "type": "string" },
+              { "const": "withdrawn", "type": "string" }
+            ]
+          },
+          "title": {
+            "maxLength": 200,
+            "minLength": 1,
+            "pattern": "^(?=[\\s\\S]*\\S)[^\\u0000\\uD800-\\uDFFF]*$",
+            "type": "string"
+          },
+          "updatedAt": { "format": "date-time", "type": "string" },
+          "version": { "maximum": 30, "minimum": 1, "type": "integer" }
+        },
+        "required": ["itemId", "title", "version", "sha256", "status", "revision", "updatedAt"],
+        "type": "object"
+      },
+      "maxItems": 100,
+      "type": "array"
+    },
+    "limit": { "const": 100, "type": "number" },
+    "observedAt": { "format": "date-time", "type": "string" },
+    "scope": { "const": "current-principal-authorized", "type": "string" }
+  },
+  "required": ["items", "canPublish", "scope", "limit", "hasMore", "observedAt"],
+  "type": "object"
+}

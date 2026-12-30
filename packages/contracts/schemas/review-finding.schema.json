@@ -1,0 +1,36 @@
+{
+  "$id": "urn:open-legal-workbench:review-finding:1",
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "additionalProperties": false,
+  "properties": {
+    "contentVersion": { "const": 1, "type": "number" },
+    "createdAt": { "format": "date-time", "type": "string" },
+    "createdBy": { "format": "uuid", "type": "string" },
+    "details": { "maxLength": 12000, "minLength": 1, "pattern": "\\S", "type": "string" },
+    "id": { "format": "uuid", "type": "string" },
+    "inputSetSha256": { "pattern": "^[a-f0-9]{64}$", "type": "string" },
+    "reviewId": { "format": "uuid", "type": "string" },
+    "schemaVersion": { "const": 1, "type": "number" },
+    "spanIds": {
+      "items": { "format": "uuid", "type": "string" },
+      "maxItems": 8,
+      "minItems": 1,
+      "type": "array",
+      "uniqueItems": true
+    },
+    "title": { "maxLength": 180, "minLength": 1, "pattern": "\\S", "type": "string" }
+  },
+  "required": [
+    "schemaVersion",
+    "id",
+    "reviewId",
+    "contentVersion",
+    "inputSetSha256",
+    "title",
+    "details",
+    "spanIds",
+    "createdBy",
+    "createdAt"
+  ],
+  "type": "object"
+}

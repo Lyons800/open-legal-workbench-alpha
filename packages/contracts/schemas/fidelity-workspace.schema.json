@@ -1,0 +1,16 @@
+{
+  "$id": "urn:open-legal-workbench:fidelity-workspace:1",
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "additionalProperties": false,
+  "properties": {
+    "binding": { "$ref": "urn:open-legal-workbench:fidelity-binding:1" },
+    "document": { "$ref": "urn:open-legal-workbench:document-detail:1" },
+    "records": {
+      "items": { "$ref": "urn:open-legal-workbench:fidelity-review:1" },
+      "maxItems": 100,
+      "type": "array"
+    }
+  },
+  "required": ["document", "binding", "records"],
+  "type": "object"
+}

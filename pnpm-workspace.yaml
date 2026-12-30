@@ -1,0 +1,18 @@
+packages:
+  - apps/*
+  - packages/*
+
+autoInstallPeers: false
+
+minimumReleaseAge: 1440
+
+onlyBuiltDependencies: []
+
+patchedDependencies:
+  openid-client@6.8.8: patches/openid-client@6.8.8.patch
+
+strictPeerDependencies: true
+
+overrides:
+  'eslint>cross-spawn': 7.1.1
+  '@typescript-eslint/typescript-estree>semver': 7.8.6

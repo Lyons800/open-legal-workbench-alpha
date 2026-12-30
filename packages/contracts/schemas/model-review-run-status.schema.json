@@ -1,0 +1,53 @@
+{
+  "$id": "urn:open-legal-workbench:model-review-run-status:1",
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "additionalProperties": false,
+  "properties": {
+    "attempt": { "maximum": 9007199254740991, "minimum": 0, "type": "integer" },
+    "createdAt": { "format": "date-time", "type": "string" },
+    "errorCode": {
+      "anyOf": [
+        { "const": "PROCESSING_DENIED", "type": "string" },
+        { "const": "PROCESSOR_UNAVAILABLE", "type": "string" },
+        { "const": "BUDGET_UNAVAILABLE", "type": "string" },
+        { "const": "DISPATCH_OUTCOME_UNKNOWN", "type": "string" },
+        { "const": "RESPONSE_INVALID", "type": "string" },
+        { "const": "RESPONSE_LIMIT", "type": "string" },
+        { "const": "ATTEMPTS_EXHAUSTED", "type": "string" },
+        { "const": "ACCESS_REVOKED", "type": "string" },
+        { "const": "INTERNAL_ERROR", "type": "string" }
+      ]
+    },
+    "id": { "format": "uuid", "type": "string" },
+    "matterId": { "format": "uuid", "type": "string" },
+    "phase": {
+      "anyOf": [
+        { "const": "not-dispatched", "type": "string" },
+        { "const": "dispatching", "type": "string" },
+        { "const": "response-recorded", "type": "string" },
+        { "const": "unknown", "type": "string" }
+      ]
+    },
+    "reviewId": { "format": "uuid", "type": "string" },
+    "status": {
+      "anyOf": [
+        { "const": "queued", "type": "string" },
+        { "const": "running", "type": "string" },
+        { "const": "failed", "type": "string" },
+        { "const": "cancelled", "type": "string" }
+      ]
+    },
+    "updatedAt": { "format": "date-time", "type": "string" }
+  },
+  "required": [
+    "id",
+    "matterId",
+    "reviewId",
+    "status",
+    "phase",
+    "attempt",
+    "createdAt",
+    "updatedAt"
+  ],
+  "type": "object"
+}

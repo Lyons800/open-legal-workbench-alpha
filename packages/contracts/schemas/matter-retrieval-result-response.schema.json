@@ -1,0 +1,12 @@
+{
+  "$id": "urn:open-legal-workbench:matter-retrieval-result-response:1",
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "additionalProperties": false,
+  "properties": {
+    "plan": { "$ref": "urn:open-legal-workbench:matter-retrieval-plan:1" },
+    "result": { "$ref": "urn:open-legal-workbench:matter-assistant-result:1" },
+    "run": { "$ref": "urn:open-legal-workbench:matter-assistant-run-status:1" }
+  },
+  "required": ["run", "plan", "result"],
+  "type": "object"
+}

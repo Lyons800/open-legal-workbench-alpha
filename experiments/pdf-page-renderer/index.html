@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Isolated PDF renderer adoption proof</title>
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <main>
+      <h1>Original-page renderer proof</h1>
+      <p id="status">Loading isolated candidate proof…</p>
+      <p>
+        Static appearances only. No signature/redaction validation, form interaction, active links,
+        scripts or canonical-text proof.
+      </p>
+      <button id="render" type="button">Render owned control</button>
+      <button id="clear" type="button">Clear owner</button>
+      <section id="page" aria-label="Original page"></section>
+    </main>
+    <script type="module" src="./main.mjs"></script>
+  </body>
+</html>

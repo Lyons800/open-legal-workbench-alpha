@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "upstream": {
+    "repository": "https://github.com/moby/profiles",
+    "commit": "4b8214fc4971e06172938a1f1554ccff6647ee80",
+    "path": "seccomp/default.json",
+    "sha256": "6416b47770785a41ac59073cdc77d9fe98517df2799dc83ef207e622de3053f6"
+  },
+  "profile": {
+    "file": "seccomp.json",
+    "sha256": "f103009d2dd70b9894c5f310f54bd3c1d3fb149c512ca8e2895326e163c7a767"
+  },
+  "architecture": "linux/amd64",
+  "parserProfile": "linux-container-bubblewrap-v1",
+  "delta": [
+    "Restrict architecture to x86-64; retain upstream capability-gated rules but runtime drops all capabilities.",
+    "Allow only exact clone namespace flags 0x7e020011 for fixed Bubblewrap setup.",
+    "Allow only fixed mount flags, restricted bind remount flag mask, pivot_root, sethostname, and detached umount2.",
+    "Allow only unshare(CLONE_NEWUSER) for devpts UID remapping; do not allow setns, arbitrary namespace clone or clone3. Inner parser filter independently denies all namespace calls.",
+    "The proc-less container parser creates only an empty /proc directory; no fresh procfs mount allowance is added."
+  ],
+  "apparmor": {
+    "file": "apparmor.profile",
+    "sha256": "f80a05f918199d0aacbab5d87b89b2890dd356c472ee2848715cc50179b6dbc1",
+    "name": "legal-workbench-container-v1"
+  }
+}

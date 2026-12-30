@@ -1,0 +1,30 @@
+{
+  "$id": "urn:open-legal-workbench:edit-proposal:1",
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "additionalProperties": false,
+  "properties": {
+    "createdAt": { "format": "date-time", "type": "string" },
+    "createdBy": { "format": "uuid", "type": "string" },
+    "findingContentVersion": { "const": 1, "type": "number" },
+    "findingId": { "format": "uuid", "type": "string" },
+    "id": { "format": "uuid", "type": "string" },
+    "inputSetSha256": { "pattern": "^[a-f0-9]{64}$", "type": "string" },
+    "reviewId": { "format": "uuid", "type": "string" },
+    "reviewRevision": { "maximum": 9007199254740991, "minimum": 1, "type": "integer" },
+    "schemaVersion": { "const": 1, "type": "number" },
+    "target": { "$ref": "urn:open-legal-workbench:source-span:1" }
+  },
+  "required": [
+    "schemaVersion",
+    "id",
+    "reviewId",
+    "findingId",
+    "findingContentVersion",
+    "inputSetSha256",
+    "target",
+    "createdBy",
+    "createdAt",
+    "reviewRevision"
+  ],
+  "type": "object"
+}

@@ -1,0 +1,21 @@
+{
+  "$id": "urn:open-legal-workbench:firm-criteria-publication:1",
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "additionalProperties": false,
+  "properties": {
+    "createdAt": { "format": "date-time", "type": "string" },
+    "createdBy": { "format": "uuid", "type": "string" },
+    "note": { "maxLength": 2000, "pattern": "^[^\\u0000\\uD800-\\uDFFF]*$", "type": "string" },
+    "revision": { "maximum": 100, "minimum": 1, "type": "integer" },
+    "sha256": { "pattern": "^[a-f0-9]{64}$", "type": "string" },
+    "status": {
+      "anyOf": [
+        { "const": "published", "type": "string" },
+        { "const": "withdrawn", "type": "string" }
+      ]
+    },
+    "version": { "maximum": 30, "minimum": 1, "type": "integer" }
+  },
+  "required": ["version", "sha256", "status", "revision", "note", "createdBy", "createdAt"],
+  "type": "object"
+}

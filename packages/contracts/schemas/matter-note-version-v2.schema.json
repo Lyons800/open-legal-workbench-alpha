@@ -1,0 +1,8 @@
+{
+  "$id": "urn:open-legal-workbench:matter-note-version-v2:1",
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "anyOf": [
+    { "$ref": "urn:open-legal-workbench:matter-note-version:1" },
+    { "$ref": "urn:open-legal-workbench:matter-evidence-note-version:1" }
+  ]
+}

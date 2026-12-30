@@ -1,0 +1,11 @@
+{
+  "$id": "urn:open-legal-workbench:create-evidence-input:1",
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "additionalProperties": false,
+  "properties": {
+    "endByte": { "maximum": 9007199254740991, "minimum": 1, "type": "integer" },
+    "startByte": { "maximum": 9007199254740991, "minimum": 0, "type": "integer" }
+  },
+  "required": ["startByte", "endByte"],
+  "type": "object"
+}

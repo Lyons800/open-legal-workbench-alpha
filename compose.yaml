@@ -1,0 +1,109 @@
+# Single-user developer preview. Keep the port on loopback.
+x-runtime: &runtime
+  build:
+    context: .
+    dockerfile: ops/preview/Dockerfile
+  init: true
+  read_only: true
+  cap_drop: [ALL]
+  security_opt: [no-new-privileges:true]
+  tmpfs: ['/tmp:size=64m,mode=1777']
+  volumes:
+    - pg-socket:/var/run/postgresql:ro
+
+x-local: &local
+  LEGAL_DATABASE_URL: postgresql://legal_workbench_app@localhost/postgres?host=/var/run/postgresql
+  LEGAL_DEVELOPMENT_MODE: '1'
+  LEGAL_PARSER_PROFILE: development-subprocess-v1
+
+services:
+  db:
+    build:
+      context: .
+      dockerfile: ops/preview/Dockerfile
+      target: database
+    user: '999:999'
+    network_mode: none
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    tmpfs:
+      - /tmp:size=16m,mode=1777
+    volumes:
+      - data:/var/lib/postgresql/data
+      - pg-socket:/var/run/postgresql
+    entrypoint: [sh, -ec]
+    command:
+      - |
+        if [ ! -s "$$PGDATA/PG_VERSION" ]; then
+          initdb --no-locale --encoding=UTF8 --auth-local=peer --auth-host=reject
+        fi
+        printf '%s\n' 'local postgres legal_workbench_app trust' 'local all all peer' > /tmp/pg_hba.conf
+        exec postgres -c listen_addresses= -c hba_file=/tmp/pg_hba.conf -c log_statement=none -c log_min_error_statement=panic
+    healthcheck:
+      test: [CMD, pg_isready, -U, postgres]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+
+  setup:
+    <<: *runtime
+    user: '999:999'
+    network_mode: none
+    command: [node, apps/server/preview-setup.mjs]
+    depends_on:
+      db:
+        condition: service_healthy
+
+  ingestion:
+    <<: *runtime
+    network_mode: none
+    environment: *local
+    command: [node, apps/server/dist/worker.js]
+    depends_on:
+      setup:
+        condition: service_completed_successfully
+
+  pdf-text:
+    build:
+      context: .
+      dockerfile: ops/preview/pdf.Dockerfile
+    network_mode: none
+    read_only: true
+    init: true
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    mem_limit: 384m
+    pids_limit: 12
+    cpus: 1
+    volumes:
+      - pdf-socket:/run/pdf-text
+
+  app:
+    <<: *runtime
+    ports:
+      - '127.0.0.1:${WORKBENCH_PORT:-4311}:4310'
+    environment:
+      <<: *local
+      LEGAL_PREVIEW_CONTAINER: '1'
+      LEGAL_PREVIEW_PDF_TEXT_SOCKET: /run/pdf-text/convert.sock
+    volumes:
+      - pg-socket:/var/run/postgresql:ro
+      - pdf-socket:/run/pdf-text:ro
+    depends_on:
+      setup:
+        condition: service_completed_successfully
+      pdf-text:
+        condition: service_healthy
+      ingestion:
+        condition: service_started
+    healthcheck:
+      test: [CMD, node, -e, "fetch('http://127.0.0.1:4310/readyz').then(r=>process.exit(r.ok?0:1))"]
+      interval: 5s
+      timeout: 3s
+      retries: 12
+
+volumes:
+  data:
+  pg-socket:
+  pdf-socket:

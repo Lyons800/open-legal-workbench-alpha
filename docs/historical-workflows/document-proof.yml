@@ -1,0 +1,187 @@
+name: DOCX structural gate evidence
+
+on:
+  pull_request:
+    paths:
+      - experiments/document-engines/**
+      - services/document-candidates/**
+      - services/documents/extract.py
+      - services/documents/inspect_binding.py
+      - apps/server/src/application/candidate*
+      - apps/server/src/infrastructure/documents/candidate-adapter.ts
+      - apps/server/src/infrastructure/postgres/candidate*
+      - apps/server/src/infrastructure/postgres/migrations/0010-candidates.ts
+      - apps/server/src/infrastructure/postgres/application-role.ts
+      - apps/server/src/infrastructure/postgres/migrate.ts
+      - apps/server/src/test-support/candidates.ts
+      - packages/contracts/src/document-candidates*
+      - apps/server/src/modules/document-candidates/**
+      - apps/server/src/candidate-*.ts
+      - docs/research/docx-structural-targeting-2026-10.md
+      - docs/decisions/0029-structural-docx-proof.md
+      - .github/workflows/document-proof.yml
+      - .node-version
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: document-proof-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  proof:
+    name: Reproduce evidence (engine capability remains blocked)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - name: Check out source
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Set up pinned Node
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version-file: .node-version
+      - name: Verify owned corpus and native-review evidence controls
+        run: |
+          node --test experiments/document-engines/confined-runtime-proof/diagnostics.test.mjs experiments/document-engines/diagnostics-proof/*.test.mjs
+          python3 -B -m unittest discover -s experiments/document-engines/confined-runtime-proof -p test_diagnostics.py
+          node --test experiments/document-engines/acceptance-proof/*.test.mjs experiments/document-engines/acceptance-proof/word/*.test.mjs
+          python3 -m unittest discover -s experiments/document-engines/acceptance-proof/corpus -p 'test_*.py'
+          python3 -m unittest discover -s experiments/document-engines/acceptance-proof -p 'test_*.py'
+          python3 -m unittest discover -s experiments/document-engines/acceptance-proof/word -p 'test_*.py'
+      - name: Install only the isolated pinned experiment runtime
+        run:
+          npm ci --prefix experiments/document-engines/runtime --ignore-scripts --no-audit --no-fund
+      - name: Run independent validator controls and actual engine probes
+        run: node experiments/document-engines/structural-proof/run.mjs
+      - name: Retain synthetic gate evidence
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: docx-structural-gate-${{ github.run_attempt }}
+          path: .artifacts/docx-structural-proof/bridge-proof.json
+          retention-days: 7
+          include-hidden-files: true
+          if-no-files-found: warn
+
+  live-session-proof:
+    name: Compile engine and verify confined candidate pipeline
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - name: Check out source
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - name: Set up pinned Node
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version-file: .node-version
+      - name: Acquire pinned local toolchain and build reviewed experimental source
+        run: >-
+          node experiments/document-engines/live-session-proof/build-engine.mjs --acquire
+          --install-workload --native-tests --build
+      - name: Verify compiled payloads and exercise source-bound live mappings
+        run: node experiments/document-engines/live-session-proof/run.mjs
+      - name: Save, independently validate and reopen bounded literal candidates
+        run: node experiments/document-engines/saved-candidate-proof/run.mjs
+      - name: Prove scoped native revision receipts and preserve inherited history
+        run: node experiments/document-engines/tracked-batch-proof/run.mjs
+      - name: Prepare the ephemeral Linux confinement host
+        run: |
+          sudo apt-get update
+          sudo apt-get install --yes bubblewrap dbus-user-session gcc libc6-dev postgresql
+          # This change is confined to the disposable hosted CI machine, never an install recipe.
+          sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
+          docx_proof_uid="$(id -u)"
+          test "$docx_proof_uid" -ne 0
+          sudo systemctl start "user@${docx_proof_uid}.service"
+          env XDG_RUNTIME_DIR="/run/user/${docx_proof_uid}" \
+            DBUS_SESSION_BUS_ADDRESS="unix:path=/run/user/${docx_proof_uid}/bus" \
+            systemctl --user show -p Version
+      - name: Prove confined read-only compiled projections and hostile resource controls
+        run: node experiments/document-engines/confined-runtime-proof/run.mjs
+      - name: Mutate and save in confinement, independently validate final DOCX bytes and reopen
+        run: node experiments/document-engines/confined-candidate-proof/run.mjs
+      - name: Install pinned application dependencies for the durable adapter boundary
+        run: |
+          npm install --global pnpm@10.20.0 --ignore-scripts
+          pnpm install --frozen-lockfile --ignore-scripts
+          pnpm build:server
+      - name: Prove real confined preparation through the restricted durable repository
+        run: >-
+          env LEGAL_CANDIDATE_REAL_PROOF=1 node scripts/isolated-postgres.mjs -- node --test
+          apps/server/dist/infrastructure/postgres/candidate-runtime.integration.test.js
+      - name: Stage the immutable historical acceptance profile with fixture/toolchain inputs only
+        run: |
+          git worktree add --detach .artifacts/docx-historical-profile 703bceaf12c10305cd859faedbad2134df88f376
+          mkdir -p .artifacts/docx-historical-profile/.artifacts/docx-engine-source/npm
+          mkdir -p .artifacts/docx-historical-profile/.artifacts/docx-live-session-proof
+          cp -a --reflink=auto .artifacts/docx-engine-source/npm/dist .artifacts/docx-historical-profile/.artifacts/docx-engine-source/npm/
+          cp .artifacts/docx-live-session-proof/build-receipt.json .artifacts/docx-historical-profile/.artifacts/docx-live-session-proof/build-receipt.json
+      - name: Reproduce the historical 65-case profile and unchanged original integrity comparator
+        working-directory: .artifacts/docx-historical-profile
+        run: |
+          node experiments/document-engines/acceptance-proof/run.mjs
+          node experiments/document-engines/acceptance-proof/compare.mjs
+      - name: Preserve the bounded historical report and remove the owned temporary checkout
+        if: always()
+        run: |
+          python3 -I -B - <<'PY'
+          import hashlib, json, pathlib, subprocess
+          root = pathlib.Path('.artifacts/docx-historical-profile').resolve()
+          if root.exists() and (root / '.git').is_file():
+              head = subprocess.check_output(['git', '-C', str(root), 'rev-parse', 'HEAD'], text=True).strip()
+              if head != '703bceaf12c10305cd859faedbad2134df88f376':
+                  raise RuntimeError('Historical checkout identity changed')
+              try:
+                  latest = root / '.artifacts/docx-acceptance-proof/latest.json'
+                  if latest.is_file():
+                      pointer = json.loads(latest.read_text())
+                      report = pathlib.Path(pointer['directory']).resolve() / 'report.json'
+                      report.relative_to(root / '.artifacts/docx-acceptance-proof')
+                      if report.stat().st_size > 2097152:
+                          raise RuntimeError('Historical report limit')
+                      content = report.read_bytes()
+                      if hashlib.sha256(content).hexdigest() != pointer['reportSha256']:
+                          raise RuntimeError('Historical report identity changed')
+                      output = pathlib.Path('.artifacts/docx-historical-acceptance.json')
+                      output.write_bytes(content)
+                      output.chmod(0o600)
+              finally:
+                  subprocess.run(['git', 'worktree', 'remove', '--force', str(root)], check=True, timeout=30)
+          PY
+      - name: Bind closed failure checkpoints and preserve all 65 historical case outcomes
+        run: |
+          node experiments/document-engines/diagnostics-proof/run.mjs --all
+      - name: Retain synthetic proof and native test results
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: docx-live-session-proof-${{ github.run_attempt }}
+          path: |
+            .artifacts/docx-live-session-proof/live-session-proof.json
+            .artifacts/docx-live-session-proof/build-receipt.json
+            .artifacts/docx-live-session-proof/native-test-results/*.trx
+            .artifacts/docx-saved-candidate-proof/saved-candidate-proof.json
+            .artifacts/docx-saved-candidate-proof/run-*/*.docx
+            .artifacts/docx-saved-candidate-proof/run-*/*.request.json
+            .artifacts/docx-saved-candidate-proof/run-*/*.projection.json
+            .artifacts/docx-tracked-batch-proof/tracked-batch-proof.json
+            .artifacts/docx-tracked-batch-proof/run-*/*.docx
+            .artifacts/docx-tracked-batch-proof/run-*/*.request.json
+            .artifacts/docx-tracked-batch-proof/run-*/*.receipt.json
+            .artifacts/docx-tracked-batch-proof/run-*/*.inventory.json
+            .artifacts/docx-tracked-batch-proof/run-*/*.projection.json
+            .artifacts/docx-confined-runtime-proof/confined-runtime-proof.json
+            .artifacts/docx-confined-candidate-proof/confined-candidate-proof.json
+            .artifacts/docx-acceptance-proof/run-*/report.json
+            .artifacts/docx-diagnostics-proof/run-*/report.json
+            .artifacts/docx-historical-acceptance.json
+          retention-days: 7
+          include-hidden-files: true
+          if-no-files-found: warn

@@ -1,0 +1,324 @@
+{
+  "fetchedAt": "2026-10-26T20:36:49.714791+00:00",
+  "packages": {
+    "docxodus": {
+      "version": "14.2.0",
+      "publishedAt": "2026-10-26T14:19:24.168Z",
+      "license": "MIT",
+      "dist": {
+        "shasum": "503884070b5cf7e63f7db9c314cc41adb76de754",
+        "tarball": "https://registry.npmjs.org/docxodus/-/docxodus-14.2.0.tgz",
+        "integrity": "sha512-cfOsjQi6xDFTuhWXE9xUuMbGnMKYq8HuPs3BVGqB1WH/Xs36DF4xyhBPqz3hbqapa6/ZYuLkDaHNQDoFf+qxgg==",
+        "fileCount": 243,
+        "unpackedSize": 45654846,
+        "attestations": {
+          "url": "https://registry.npmjs.org/-/npm/v1/attestations/docxodus@14.2.0",
+          "provenance": {
+            "predicateType": "https://slsa.dev/provenance/v1"
+          }
+        },
+        "signatures": [
+          {
+            "keyid": "SHA256:DhQ8wR5APBvFHLF/+Tc+AYvPOdTpcIDqOhxsBHRwC7U",
+            "sig": "MEQCIA+fp8gOSy/sKa+iwBQieM7kpge7moJQYp80ayMC0/iFAiA1FgMoWsixDdPjSwhc4YwuDVj8gNhzG10GYTIAMmbLTQ=="
+          }
+        ]
+      },
+      "repository": {
+        "url": "git+https://github.com/JSv4/Docxodus.git",
+        "type": "git"
+      },
+      "engines": null,
+      "exports": {
+        ".": {
+          "types": "./dist/index.d.ts",
+          "import": "./dist/index.js"
+        },
+        "./core": {
+          "types": "./dist/core.d.ts",
+          "import": "./dist/core.js"
+        },
+        "./embed": {
+          "types": "./dist/embed.d.ts",
+          "import": "./dist/embed.js"
+        },
+        "./react": {
+          "types": "./dist/react.d.ts",
+          "import": "./dist/react.js"
+        },
+        "./worker": {
+          "types": "./dist/worker-proxy.d.ts",
+          "import": "./dist/worker-proxy.js"
+        },
+        "./export-browser": {
+          "types": "./dist/export-browser.d.ts",
+          "import": "./dist/export-browser.bundle.js"
+        },
+        "./export-assets.json": "./dist/export-assets.json",
+        "./render-report.schema.json": "./dist/render-report-v2.schema.json"
+      },
+      "dependencies": null,
+      "optionalDependencies": null,
+      "scripts": {
+        "demo": "npm run build && npm run demo:serve",
+        "test": "node scripts/playwright-lanes.mjs",
+        "build": "npm run build:wasm && npm run build:js",
+        "pretest": "npm run test:demo-logic && npm run typecheck && node scripts/stage-web.mjs --tests && node scripts/fetch-doom-iwad.mjs && npm run test:package-boundary && npm run test:bundle-size",
+        "test:ui": "playwright test --ui",
+        "build:js": "npm run build:ts && npm run build:pagination-bundle && npm run build:session-bundle && npm run build:editor-bundle && npm run build:embed-bundle && npm run build:worker-bundle && npm run build:export-browser && npm run build:export-assets && npm run build:web",
+        "build:ts": "tsc && node scripts/bundle-editor-deps.mjs",
+        "build:web": "node scripts/stage-web.mjs",
+        "typecheck": "tsc -p tsconfig.json --noEmit && tsc -p tsconfig.tests.json",
+        "build:wasm": "../scripts/build-wasm.sh",
+        "demo:serve": "python3 -m http.server 8088 --directory dist/wasm",
+        "test:lanes": "node --test scripts/playwright-lanes.test.mjs",
+        "prepublishOnly": "npm run build && npm run test:package-boundary",
+        "test:demo-logic": "node ../docs/demo/tools/ascii-arcade.test.mjs && node ../docs/demo/tools/doom-ascii.test.mjs && node ../docs/demo/tools/docx-golf.test.mjs && node ../docs/demo/tools/canvas-font.test.mjs && node ../docs/demo/tools/engine-pin.test.mjs",
+        "test:bundle-size": "node scripts/check-bundle-sizes.mjs",
+        "build:embed-bundle": "esbuild src/embed.ts --bundle --format=esm --outfile=dist/embed.bundle.js --minify --sourcemap && esbuild src/embed.ts --bundle --format=iife --global-name=Docxodus --outfile=dist/embed.iife.js --minify --sourcemap",
+        "capture:doom-ascii": "node scripts/capture-doom-ascii.mjs",
+        "test:visual-parity": "npm run pretest && DOCXODUS_VISUAL_PARITY=1 playwright test visual-parity.spec.ts visual-parity-reductions.spec.ts --project=chromium --reporter=line",
+        "build:editor-bundle": "esbuild src/ribbon.ts --bundle --format=iife --global-name=DocxodusEditor --outfile=dist/editor.bundle.js --minify --sourcemap",
+        "build:export-assets": "node scripts/generate-export-assets.mjs",
+        "build:worker-bundle": "esbuild src/docxodus.worker.ts --bundle --format=esm --metafile=dist/docxodus.worker.meta.json --outfile=dist/docxodus.worker.js --minify --sourcemap && esbuild src/worker-proxy.ts --bundle --format=esm --outfile=dist/worker-proxy.bundle.js --minify --sourcemap",
+        "benchmark:doom-ascii": "node scripts/benchmark-doom-ascii.mjs",
+        "build:export-browser": "esbuild src/export-browser.ts --bundle --format=esm --metafile=dist/export-browser.meta.json --outfile=dist/export-browser.bundle.js",
+        "build:session-bundle": "esbuild src/session.ts --bundle --format=iife --global-name=DocxodusSession --outfile=dist/session.bundle.js --minify --sourcemap",
+        "test:package-boundary": "node scripts/check-package-boundary.mjs",
+        "capture:word-reference": "mkdir -p dist/wasm && playwright test word-reference-capture.spec.ts --project=chromium --reporter=line",
+        "build:pagination-bundle": "esbuild src/pagination.ts --bundle --format=iife --global-name=DocxodusPagination --outfile=dist/pagination.bundle.js --minify --sourcemap",
+        "test:generated-pdf-parity": "npm run build && npm --prefix ../npm-export run build && npm run test:generated-pdf-parity:prebuilt",
+        "test:generated-pdf-parity:prebuilt": "npm run pretest && DOCXODUS_VISUAL_PARITY=1 DOCXODUS_GENERATED_PDF_PARITY=1 playwright test generated-pdf-parity.spec.ts --project=chromium --reporter=line"
+      }
+    },
+    "superdoc": {
+      "version": "2.26.0",
+      "publishedAt": "2026-10-23T15:46:57.451Z",
+      "license": "AGPL-3.0",
+      "dist": {
+        "shasum": "885e7c43b06c64d756a11f88daf55c692b19ec7d",
+        "tarball": "https://registry.npmjs.org/superdoc/-/superdoc-2.26.0.tgz",
+        "fileCount": 776,
+        "integrity": "sha512-KLQlVmukor7gEiUB5SBPqzV4xWl45DOHJi1qZyhmnscF2up4/tvdF4CiYhb/koeMpXz++kXHRW3fTao1FRBfuw==",
+        "signatures": [
+          {
+            "sig": "MEUCIDoqHg9lWtFQqyga8miPbypXnMwDuh80eB8jOr+4GvloAiEAuypnqWK+bfIvOooe5T91szPSEcaMTmTAY84fKtYjqRA=",
+            "keyid": "SHA256:DhQ8wR5APBvFHLF/+Tc+AYvPOdTpcIDqOhxsBHRwC7U"
+          },
+          {
+            "sig": "MEUCIQD+jyv+6DdZ9Td5X17IzUI63UoV6JGkrmtt7vYAKkmD1QIgAV7xxwt/Z2rK5OrvZeEws66Uw0OHhJnnmlfPHYS3I98=",
+            "keyid": "SHA256:DhQ8wR5APBvFHLF/+Tc+AYvPOdTpcIDqOhxsBHRwC7U"
+          }
+        ],
+        "unpackedSize": 13600359
+      },
+      "repository": {
+        "url": "git+https://github.com/superdoc/docx-editor.git",
+        "type": "git",
+        "directory": "packages/superdoc"
+      },
+      "engines": null,
+      "exports": {
+        ".": {
+          "types": {
+            "import": "./dist/superdoc/src/public/index.d.ts",
+            "require": "./dist/superdoc/src/public/index.d.cts"
+          },
+          "import": "./dist/superdoc.es.js",
+          "require": "./dist/superdoc.cjs"
+        },
+        "./ui": {
+          "types": {
+            "import": "./dist/superdoc/src/public/ui.d.ts",
+            "require": "./dist/superdoc/src/public/ui.d.cts"
+          },
+          "import": "./dist/public/ui.es.js",
+          "require": "./dist/public/ui.cjs"
+        },
+        "./ui/vue": {
+          "types": {
+            "import": "./dist/superdoc/src/public/ui-vue.d.ts",
+            "require": "./dist/superdoc/src/public/ui-vue.d.cts"
+          },
+          "import": "./dist/public/ui-vue.es.js",
+          "require": "./dist/public/ui-vue.cjs"
+        },
+        "./ui/react": {
+          "types": {
+            "import": "./dist/superdoc/src/public/ui-react.d.ts",
+            "require": "./dist/superdoc/src/public/ui-react.d.cts"
+          },
+          "import": "./dist/public/ui-react.es.js",
+          "require": "./dist/public/ui-react.cjs"
+        },
+        "./style.css": "./dist/style.css",
+        "./style.layered.css": "./dist/style.layered.css",
+        "./collaboration-worker": {
+          "types": {
+            "import": "./dist/superdoc/src/public/collaboration-worker.d.ts",
+            "require": "./dist/superdoc/src/public/collaboration-worker.d.cts"
+          },
+          "import": "./dist/public/collaboration-worker.es.js",
+          "require": "./dist/public/collaboration-worker.cjs"
+        },
+        "./collaboration-upgrade-engine": {
+          "node": {
+            "import": "./dist/collaboration-upgrade-engine.es.js",
+            "require": "./dist/collaboration-upgrade-engine.cjs"
+          },
+          "types": {
+            "import": "./dist/superdoc/src/public/collaboration-upgrade-engine.d.ts",
+            "require": "./dist/superdoc/src/public/collaboration-upgrade-engine.d.cts"
+          }
+        }
+      },
+      "dependencies": {
+        "vue": "^3.5.11",
+        "uuid": "^11.1.1",
+        "jsdom": "^27.3.0",
+        "konva": "^10.2.0",
+        "pinia": "^3.0.4",
+        "@types/ws": "^8.18.1",
+        "pdfjs-dist": "^5.4.296",
+        "y-websocket": "^3.0.0",
+        "@types/mdast": "^4.0.4",
+        "buffer-crc32": "^1.0.0",
+        "eventemitter3": "^5.0.1",
+        "@superdoc/docx-engine": "0.25.0"
+      },
+      "optionalDependencies": null,
+      "scripts": {
+        "dev": "vp dev",
+        "test": "vp test",
+        "build": "node ./scripts/build-public-superdoc.mjs",
+        "clean": "rm -rf dist dist-cdn",
+        "pack:es": "node ../../scripts/pack-superdoc.mjs",
+        "build:es": "pnpm run build",
+        "watch:es": "vp build --watch",
+        "build:cdn": "node ./scripts/build-public-superdoc.mjs --surface cdn",
+        "build:dev": "SUPERDOC_SKIP_DTS=1 vp build",
+        "build:npm": "node ./scripts/build-public-superdoc.mjs --surface npm",
+        "dev:orbit": "SUPERDOC_V2_RUNTIME_MODE=source vp dev",
+        "pack:dist": "pnpm run pack:es",
+        "watch:cdn": "vp build --watch --config vite.config.cdn.js",
+        "pack:local": "pnpm run pack:es",
+        "verify:cdn": "node ./scripts/audit-public-cdn-output.cjs && node ./scripts/audit-cdn-separation.cjs",
+        "verify:npm": "node ./scripts/verify-public-npm.mjs",
+        "check:jsdoc": "node ./scripts/check-jsdoc.cjs",
+        "pack:sealed": "node ./scripts/pack-sealed.mjs",
+        "watch:orbit": "SUPERDOC_V2_RUNTIME_MODE=source vp build --watch",
+        "devapp:build": "SUPERDOC_V2_RUNTIME_MODE=source vp build --config vite.config.devapp.js",
+        "audit:publish": "node ./scripts/audit-public-output.cjs",
+        "check:v2-only": "node ./scripts/check-private-core.cjs",
+        "devapp:preview": "vp preview --config vite.config.devapp.js --port 9096 --strictPort",
+        "smoke:v2-resolver": "node ./scripts/smoke-v2-runtime-mode.mjs",
+        "audit:declarations": "node ./scripts/audit-declarations.cjs",
+        "audit:declarations:informational": "node ./scripts/audit-declarations.cjs --informational",
+        "build:collaboration-upgrade-engine": "vp build --config vite.config.collaboration-upgrade-engine.js"
+      }
+    },
+    "@superdoc-dev/sdk": {
+      "version": "1.21.3",
+      "publishedAt": "2026-08-02T23:31:29.184Z",
+      "license": null,
+      "dist": {
+        "shasum": "939459447af2560cd49706c6af95cbb882588fa8",
+        "tarball": "https://registry.npmjs.org/@superdoc-dev/sdk/-/sdk-1.21.3.tgz",
+        "fileCount": 149,
+        "integrity": "sha512-/5QYoLI/UZUsVkGU9/7kLcizFuQqm4I1R7M/5ze7lXNgopSQw6pZl0B05Q1u/JkUKHpZ2TpC8sc4r7uTRQHCiw==",
+        "signatures": [
+          {
+            "sig": "MEQCIDdMmDJt/SQpKHE4qyoKCFvf5hfZQzu1qhzhqVVUwjl6AiAYrqENA506o0VmrzuJY9o+PdhXb2+3CpQNKeUwl+J6fg==",
+            "keyid": "SHA256:DhQ8wR5APBvFHLF/+Tc+AYvPOdTpcIDqOhxsBHRwC7U"
+          }
+        ],
+        "unpackedSize": 36902780
+      },
+      "repository": null,
+      "engines": null,
+      "exports": {
+        ".": {
+          "bun": "./dist/index.js",
+          "types": "./dist/index.d.ts",
+          "import": "./dist/index.js",
+          "require": "./dist/index.cjs"
+        }
+      },
+      "dependencies": null,
+      "optionalDependencies": {
+        "@superdoc-dev/sdk-linux-x64": "1.21.3",
+        "@superdoc-dev/sdk-darwin-x64": "1.21.3",
+        "@superdoc-dev/sdk-linux-arm64": "1.21.3",
+        "@superdoc-dev/sdk-windows-x64": "1.21.3",
+        "@superdoc-dev/sdk-darwin-arm64": "1.21.3"
+      },
+      "scripts": {
+        "build": "node scripts/embed-prompts.mjs && tsc && rollup -c rollup.cjs.config.mjs && rm -rf dist/prompts && mkdir -p dist/prompts && cp src/prompts/*.md dist/prompts/",
+        "typecheck": "tsc --noEmit",
+        "smoke:product-action": "node scripts/product-action-smoke.mjs"
+      }
+    },
+    "@superdoc-dev/cli": {
+      "version": "0.22.2",
+      "publishedAt": "2026-08-02T23:23:12.316Z",
+      "license": null,
+      "dist": {
+        "shasum": "4356460d2c7ddaaf2213424ad519689624a8fa8f",
+        "tarball": "https://registry.npmjs.org/@superdoc-dev/cli/-/cli-0.22.2.tgz",
+        "fileCount": 8,
+        "integrity": "sha512-RzbCmBCeRp/VvhFbktAu/HGVWfEfvVUHxAcWDjAmeg/c1oequuOyhSIsito3yMMQwXlgzO5po8hWNRaETkFNJQ==",
+        "signatures": [
+          {
+            "sig": "MEUCIQC4l9kR8wQzXS1/NaWdsyH4mI7XllgXd9LxpKRdDw+d1wIgEKCRCiPxTfOGQsbN3nU6z3f+pxqXknlLWomWUTeTM8M=",
+            "keyid": "SHA256:DhQ8wR5APBvFHLF/+Tc+AYvPOdTpcIDqOhxsBHRwC7U"
+          }
+        ],
+        "unpackedSize": 25666885
+      },
+      "repository": null,
+      "engines": null,
+      "exports": null,
+      "dependencies": {
+        "ws": "^8.18.0",
+        "yjs": "^13.6.19",
+        "fast-glob": "^3.3.3",
+        "happy-dom": "^20.3.4",
+        "y-websocket": "^3.0.0",
+        "@liveblocks/yjs": "^3.15.5",
+        "@liveblocks/client": "^3.15.5",
+        "@hocuspocus/provider": "^2.13.6"
+      },
+      "optionalDependencies": {
+        "@superdoc-dev/cli-linux-x64": "0.22.2",
+        "@superdoc-dev/cli-darwin-x64": "0.22.2",
+        "@superdoc-dev/cli-linux-arm64": "0.22.2",
+        "@superdoc-dev/cli-windows-x64": "0.22.2",
+        "@superdoc-dev/cli-darwin-arm64": "0.22.2"
+      },
+      "scripts": {
+        "dev": "bun run src/index.ts",
+        "lint": "eslint .",
+        "test": "NODE_ENV=test bun test",
+        "build": "bun build src/index.ts --outdir dist --target node --format esm && node scripts/copy-runtime-assets.js && rm -rf dist/prompts && mkdir -p dist/prompts && cp ../../packages/sdk/langs/node/src/prompts/*.md dist/prompts/",
+        "format": "prettier --write .",
+        "predev": "node scripts/ensure-superdoc-build.js",
+        "pretest": "node scripts/ensure-superdoc-build.js",
+        "release": "pnpx semantic-release",
+        "lint:fix": "eslint --fix .",
+        "prebuild": "node scripts/ensure-superdoc-build.js",
+        "typecheck": "tsc --noEmit -p tsconfig.check.json",
+        "build:stage": "node scripts/stage-artifacts.js",
+        "build:native": "bun build src/index.ts --compile --outfile dist/superdoc && node scripts/copy-runtime-assets.js",
+        "pretypecheck": "node scripts/ensure-superdoc-build.js --types",
+        "prebuild:native": "node scripts/ensure-superdoc-build.js",
+        "release:dry-run": "pnpx semantic-release --dry-run",
+        "build:native:all": "node scripts/build-native-cli.js --all",
+        "build:prepublish": "node scripts/build-and-stage.js",
+        "build:native:host": "node scripts/build-native-cli.js",
+        "publish:platforms": "node scripts/publish.js --tag latest",
+        "build:sync-version": "node scripts/sync-version.js",
+        "publish:platforms:dry": "node scripts/publish.js --tag latest --dry-run"
+      }
+    }
+  }
+}

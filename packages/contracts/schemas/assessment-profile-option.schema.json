@@ -1,0 +1,46 @@
+{
+  "$id": "urn:open-legal-workbench:assessment-profile-option:1",
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "additionalProperties": false,
+  "properties": {
+    "available": { "type": "boolean" },
+    "configurationSha256": { "pattern": "^[a-f0-9]{64}$", "type": "string" },
+    "dataPolicyReference": { "maxLength": 180, "minLength": 1, "pattern": "\\S", "type": "string" },
+    "declaredProcessingLocation": {
+      "maxLength": 128,
+      "minLength": 1,
+      "pattern": "\\S",
+      "type": "string"
+    },
+    "id": {
+      "maxLength": 64,
+      "minLength": 1,
+      "pattern": "^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$",
+      "type": "string"
+    },
+    "model": { "maxLength": 256, "minLength": 1, "pattern": "\\S", "type": "string" },
+    "processingAllowed": { "type": "boolean" },
+    "processingMode": { "const": "customer-controlled-cloud", "type": "string" },
+    "processingReason": {
+      "anyOf": [
+        { "const": "allowed", "type": "string" },
+        { "const": "approval-required", "type": "string" },
+        { "const": "unavailable", "type": "string" }
+      ]
+    },
+    "storeResponses": { "const": false, "type": "boolean" }
+  },
+  "required": [
+    "id",
+    "configurationSha256",
+    "model",
+    "processingMode",
+    "declaredProcessingLocation",
+    "dataPolicyReference",
+    "storeResponses",
+    "available",
+    "processingAllowed",
+    "processingReason"
+  ],
+  "type": "object"
+}

@@ -1,0 +1,14 @@
+{
+  "$id": "urn:open-legal-workbench:table-assistance-batch-list:1",
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "additionalProperties": false,
+  "properties": {
+    "batches": {
+      "items": { "$ref": "urn:open-legal-workbench:table-assistance-batch-summary:1" },
+      "maxItems": 100,
+      "type": "array"
+    }
+  },
+  "required": ["batches"],
+  "type": "object"
+}

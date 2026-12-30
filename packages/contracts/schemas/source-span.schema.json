@@ -1,0 +1,34 @@
+{
+  "$id": "urn:open-legal-workbench:source-span:1",
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "additionalProperties": false,
+  "properties": {
+    "createdAt": { "format": "date-time", "type": "string" },
+    "documentContentSha256": { "pattern": "^[a-f0-9]{64}$", "type": "string" },
+    "documentVersionId": { "format": "uuid", "type": "string" },
+    "endByte": { "maximum": 9007199254740991, "minimum": 1, "type": "integer" },
+    "extractionTextSha256": { "pattern": "^[a-f0-9]{64}$", "type": "string" },
+    "extractionVersionId": { "format": "uuid", "type": "string" },
+    "id": { "format": "uuid", "type": "string" },
+    "offsetUnit": { "const": "utf8-byte", "type": "string" },
+    "quote": { "minLength": 1, "type": "string" },
+    "quoteSha256": { "pattern": "^[a-f0-9]{64}$", "type": "string" },
+    "schemaVersion": { "const": 1, "type": "number" },
+    "startByte": { "maximum": 9007199254740991, "minimum": 0, "type": "integer" }
+  },
+  "required": [
+    "schemaVersion",
+    "id",
+    "documentVersionId",
+    "documentContentSha256",
+    "extractionVersionId",
+    "extractionTextSha256",
+    "offsetUnit",
+    "startByte",
+    "endByte",
+    "quote",
+    "quoteSha256",
+    "createdAt"
+  ],
+  "type": "object"
+}

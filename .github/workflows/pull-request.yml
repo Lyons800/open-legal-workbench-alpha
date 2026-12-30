@@ -1,0 +1,72 @@
+name: Pull request
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, ready_for_review]
+    paths-ignore:
+      - 'docs/**/*.md'
+      - 'README.md'
+      - 'CONTRIBUTING.md'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pull-request-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    if: github.event.pull_request.draft == false
+    name: ${{ matrix.task }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    strategy:
+      matrix:
+        task: [build, unit, integration]
+    steps:
+      - name: Check out source
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Set up Node
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version-file: .node-version
+      - name: Install pinned package manager
+        run: npm install --global pnpm@10.20.0 --ignore-scripts
+      - name: Install locked dependencies without lifecycle scripts
+        run: pnpm install --frozen-lockfile --ignore-scripts
+      - name: Check formatting, types, module boundaries and contracts
+        if: matrix.task == 'build'
+        run: |
+          pnpm format:check
+          pnpm build
+          pnpm lint
+          pnpm typecheck:browser
+          pnpm boundaries
+          pnpm contracts:check
+      - name: Run unit tests
+        if: matrix.task == 'unit'
+        run: pnpm test:source
+      - name: Install PostgreSQL and parser-isolation test binaries
+        if: matrix.task != 'unit'
+        run: |
+          sudo apt-get update
+          sudo apt-get install --yes postgresql bubblewrap apparmor-profiles
+          if [ -f /sys/module/apparmor/parameters/enabled ] && [ "$(cat /sys/module/apparmor/parameters/enabled)" = Y ]; then
+            sudo install -m 0644 /usr/share/apparmor/extra-profiles/bwrap-userns-restrict /etc/apparmor.d/bwrap-userns-restrict
+            sudo apparmor_parser -r /etc/apparmor.d/bwrap-userns-restrict
+          fi
+      - name: Test database, HTTP and extraction boundaries
+        if: matrix.task == 'integration'
+        run: pnpm test:integration:source
+      - name: Check sample intake, citations and cloud consent in the built app
+        if: matrix.task == 'build'
+        run: |
+          pnpm exec playwright install --with-deps --only-shell chromium
+          pnpm test:browser:manual -- --project=built-chromium \
+            tests/browser/sample-matter.spec.ts \
+            tests/browser/preview-provider.spec.ts
+          pnpm test:browser:assessments -- --project=retrieval-built-chromium \
+            tests/browser/assistant-retrieval.spec.ts --grep 'retains exact citations after reload'

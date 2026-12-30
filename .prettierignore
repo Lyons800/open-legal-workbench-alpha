@@ -1,0 +1,26 @@
+node_modules/
+**/node_modules/
+**/dist/
+**/coverage/
+test-results/
+playwright-report/
+**/*.tsbuildinfo
+**/.venv/
+**/__pycache__/
+pnpm-lock.yaml
+LICENSE
+NOTICE
+.data/
+.local/
+.artifacts/
+# Preserve the reviewed upstream security baseline byte-for-byte; its digest is tested.
+ops/self-host/container/security/seccomp-baseline.json
+**/.impeccable/review/
+**/.impeccable/questions/
+**/.taste-skill/*-inspect/
+
+# Exact frozen PDF acceptance provenance; hash-verified against the owned capsule.
+experiments/pdf-acceptance-fixtures/README.md
+experiments/pdf-acceptance-fixtures/manifest.json
+experiments/pdf-acceptance-fixtures/verification.json
+experiments/pdf-acceptance-fixtures/visual-observations.json

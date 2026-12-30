@@ -1,0 +1,17 @@
+{
+  "$id": "urn:open-legal-workbench:review-table-detail:1",
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "additionalProperties": false,
+  "properties": {
+    "cells": {
+      "items": { "$ref": "urn:open-legal-workbench:review-table-cell:1" },
+      "maxItems": 80,
+      "minItems": 1,
+      "type": "array"
+    },
+    "criteriaVersion": { "$ref": "urn:open-legal-workbench:review-criteria-version:1" },
+    "table": { "$ref": "urn:open-legal-workbench:review-table:1" }
+  },
+  "required": ["table", "criteriaVersion", "cells"],
+  "type": "object"
+}

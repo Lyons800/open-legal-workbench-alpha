@@ -1,0 +1,22 @@
+{
+  "$id": "urn:open-legal-workbench:review-criteria-mutation:1",
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "additionalProperties": false,
+  "properties": {
+    "criteria": { "$ref": "urn:open-legal-workbench:review-criteria-detail:1" },
+    "receipt": {
+      "additionalProperties": false,
+      "properties": {
+        "appliedRevision": { "maximum": 30, "minimum": 1, "type": "integer" },
+        "kind": { "const": "criteria", "type": "string" },
+        "operationId": { "format": "uuid", "type": "string" },
+        "resourceId": { "format": "uuid", "type": "string" }
+      },
+      "required": ["kind", "operationId", "resourceId", "appliedRevision"],
+      "type": "object"
+    },
+    "replay": { "type": "boolean" }
+  },
+  "required": ["criteria", "receipt", "replay"],
+  "type": "object"
+}

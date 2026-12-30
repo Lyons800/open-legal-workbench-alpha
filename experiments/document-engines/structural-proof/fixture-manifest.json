@@ -1,0 +1,44 @@
+{
+  "schemaVersion": 1,
+  "license": "Apache-2.0",
+  "provenance": "Original synthetic structural fixtures derived from owned legacy 01-plain package; no third-party or client content.",
+  "generation": "Sorted ZIP entries with fixed 1980 timestamps; legacy 40 fixtures untouched.",
+  "fixtures": [
+    {
+      "id": "41-repeated-body",
+      "file": "41-repeated-body.docx",
+      "inputVersionId": "3ad76214-5b2c-567f-b169-70060825e04f",
+      "sha256": "544d1b0611792a790c8f2660390f736e494c4eca5ff5172cce602f1644be8602",
+      "byteLength": 2534,
+      "anchorCount": 4,
+      "projectionFile": "41-repeated-body.docx.projection.json"
+    },
+    {
+      "id": "42-repeated-cells",
+      "file": "42-repeated-cells.docx",
+      "inputVersionId": "58ad2f9e-6aee-5339-af2b-b690234226f7",
+      "sha256": "695358b171b7a4a0a100dd3bc958d579867b1bb8031297857154c60fad7a13c2",
+      "byteLength": 2586,
+      "anchorCount": 4,
+      "projectionFile": "42-repeated-cells.docx.projection.json"
+    },
+    {
+      "id": "43-repeated-stories",
+      "file": "43-repeated-stories.docx",
+      "inputVersionId": "a8348932-1c59-5f20-b3cd-b68680c65929",
+      "sha256": "1758c2016eedcfaf9a6dba7ba3843558d869143dbdc8e3901e14c0e9af13da31",
+      "byteLength": 2881,
+      "anchorCount": 4,
+      "projectionFile": "43-repeated-stories.docx.projection.json"
+    },
+    {
+      "id": "44-unicode-split-runs",
+      "file": "44-unicode-split-runs.docx",
+      "inputVersionId": "689eef05-5356-5cf0-a3a4-319ff4fe5e97",
+      "sha256": "fa522cfd5cb9c3758c4fe5a68a7d9d091ab3773d14571bdd6233280cfe34b306",
+      "byteLength": 2567,
+      "anchorCount": 3,
+      "projectionFile": "44-unicode-split-runs.docx.projection.json"
+    }
+  ]
+}

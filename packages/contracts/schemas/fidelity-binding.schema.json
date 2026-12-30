@@ -1,0 +1,28 @@
+{
+  "$id": "urn:open-legal-workbench:fidelity-binding:1",
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "additionalProperties": false,
+  "properties": {
+    "configurationSha256": { "pattern": "^[a-f0-9]{64}$", "type": "string" },
+    "documentContentSha256": { "pattern": "^[a-f0-9]{64}$", "type": "string" },
+    "documentVersionId": { "format": "uuid", "type": "string" },
+    "extractionTextSha256": { "pattern": "^[a-f0-9]{64}$", "type": "string" },
+    "extractionVersionId": { "format": "uuid", "type": "string" },
+    "extractorId": { "maxLength": 256, "minLength": 1, "pattern": "\\S", "type": "string" },
+    "extractorVersion": { "maxLength": 256, "minLength": 1, "pattern": "\\S", "type": "string" },
+    "originalByteLength": { "maximum": 5242880, "minimum": 1, "type": "integer" },
+    "warningsSha256": { "pattern": "^[a-f0-9]{64}$", "type": "string" }
+  },
+  "required": [
+    "documentVersionId",
+    "documentContentSha256",
+    "originalByteLength",
+    "extractionVersionId",
+    "extractionTextSha256",
+    "extractorId",
+    "extractorVersion",
+    "configurationSha256",
+    "warningsSha256"
+  ],
+  "type": "object"
+}

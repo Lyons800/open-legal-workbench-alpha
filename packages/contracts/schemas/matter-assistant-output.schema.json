@@ -1,0 +1,115 @@
+{
+  "$id": "urn:open-legal-workbench:matter-assistant-output:1",
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "anyOf": [
+    {
+      "additionalProperties": false,
+      "properties": {
+        "answer": {
+          "maxLength": 12000,
+          "minLength": 1,
+          "pattern": "^(?=[\\s\\S]*\\S)[^\\u0000\\uD800-\\uDFFF]*$",
+          "type": "string"
+        },
+        "citations": {
+          "items": {
+            "additionalProperties": false,
+            "properties": {
+              "quote": {
+                "maxLength": 12000,
+                "minLength": 1,
+                "pattern": "^(?=[\\s\\S]*\\S)[^\\u0000\\uD800-\\uDFFF]*$",
+                "type": "string"
+              },
+              "segmentId": { "pattern": "^seg-[a-f0-9]{64}$", "type": "string" }
+            },
+            "required": ["segmentId", "quote"],
+            "type": "object"
+          },
+          "maxItems": 16,
+          "minItems": 1,
+          "type": "array",
+          "uniqueItems": true
+        },
+        "explanation": {
+          "maxLength": 4000,
+          "minLength": 1,
+          "pattern": "^(?=[\\s\\S]*\\S)[^\\u0000\\uD800-\\uDFFF]*$",
+          "type": "string"
+        },
+        "limitations": {
+          "items": {
+            "maxLength": 2048,
+            "minLength": 1,
+            "pattern": "^(?=[\\s\\S]*\\S)[^\\u0000\\uD800-\\uDFFF]*$",
+            "type": "string"
+          },
+          "maxItems": 8,
+          "type": "array"
+        },
+        "outcome": { "const": "answered", "type": "string" },
+        "schemaVersion": { "const": 1, "type": "number" }
+      },
+      "required": ["schemaVersion", "outcome", "answer", "explanation", "limitations", "citations"],
+      "type": "object"
+    },
+    {
+      "additionalProperties": false,
+      "properties": {
+        "answer": { "type": "null" },
+        "citations": {
+          "items": {
+            "additionalProperties": false,
+            "properties": {
+              "quote": {
+                "maxLength": 12000,
+                "minLength": 1,
+                "pattern": "^(?=[\\s\\S]*\\S)[^\\u0000\\uD800-\\uDFFF]*$",
+                "type": "string"
+              },
+              "segmentId": { "pattern": "^seg-[a-f0-9]{64}$", "type": "string" }
+            },
+            "required": ["segmentId", "quote"],
+            "type": "object"
+          },
+          "maxItems": 0,
+          "type": "array"
+        },
+        "explanation": {
+          "maxLength": 4000,
+          "minLength": 1,
+          "pattern": "^(?=[\\s\\S]*\\S)[^\\u0000\\uD800-\\uDFFF]*$",
+          "type": "string"
+        },
+        "limitations": {
+          "items": {
+            "maxLength": 2048,
+            "minLength": 1,
+            "pattern": "^(?=[\\s\\S]*\\S)[^\\u0000\\uD800-\\uDFFF]*$",
+            "type": "string"
+          },
+          "maxItems": 8,
+          "type": "array"
+        },
+        "outcome": { "const": "unassessed", "type": "string" },
+        "reason": {
+          "anyOf": [
+            { "const": "insufficient-evidence", "type": "string" },
+            { "const": "not-found", "type": "string" }
+          ]
+        },
+        "schemaVersion": { "const": 1, "type": "number" }
+      },
+      "required": [
+        "schemaVersion",
+        "outcome",
+        "reason",
+        "answer",
+        "explanation",
+        "limitations",
+        "citations"
+      ],
+      "type": "object"
+    }
+  ]
+}

@@ -1,0 +1,126 @@
+{
+  "schemaVersion": 1,
+  "status": "structure-v2-source-awaiting-independent-review-and-execution",
+  "profile": "pypdf-7.4.2-strict-plain-structure-v2",
+  "base": "c9138469b1d52d43ffc809cbc8fb37baf09ef7c1",
+  "extractor": {
+    "id": "open-legal-workbench-pypdf-native-text",
+    "version": "7.4.2",
+    "strict": true,
+    "mode": "plain",
+    "passwordAccepted": false,
+    "canonicalPolicy": "pdf-exact-page-text-lf-v1",
+    "unicode": "Reject malformed Unicode/NUL/unsupportedC0+C1; preserve TAB/LF/CR/formfeed/BOM; exact LF page join. Explicit JS-trim-equivalent classification only; never normalize text.",
+    "privateEncryptionHook": {
+      "name": "PdfReader._handle_encryption",
+      "readerSourceSha256": "5eeba7171284b86a805132d86ce7e6605670b86301830052c51ae9d1bdbdede2",
+      "constructor": "Exact7.4.2 calls this only after is_encrypted. Override refuses declaration before Encryption.read/password verification. Real constructor controls trap verify and require zero calls."
+    },
+    "structuralAdmission": {
+      "refuse": [
+        "catalog AcroForm/XFA or page Widget",
+        "unapplied Redact annotation",
+        "JavaScript in catalog Names/OpenAction/AA, pageAA, annotationA/AA and chainedNext actions"
+      ],
+      "disclosePerPageAndGlobally": [
+        "ANNOTATION_CONTENT_NOT_IN_TEXT",
+        "STATIC_ANNOTATION_APPEARANCE_NOT_IN_TEXT",
+        "EXTERNAL_LINK_NOT_FOLLOWED"
+      ],
+      "scope": "Known locations only; no active code or URL is executed. Not a proof all possible hidden/unsupported PDF semantics are represented."
+    }
+  },
+  "caps": {
+    "inputBytes": 5242880,
+    "pages": 128,
+    "textUtf8Bytes": 2097152,
+    "cpuSeconds": 3,
+    "addressSpaceBytes": 268435456,
+    "wallSeconds": 5,
+    "fileOutputBytes": 0,
+    "openFiles": 32,
+    "stdoutBytes": 5242880,
+    "stderrBytes": 4096
+  },
+  "isolation": {
+    "native": "Existing linux-bubblewrap-v1 namespace policy plus candidate-only mount/fixed proof bootstrap",
+    "container": "Existing linux-container-bubblewrap-v1 proc-less policy plus candidate-only mount/fixed close_range bootstrap",
+    "seccompSource": "apps/server/src/infrastructure/documents/parser-sandbox.ts",
+    "seccompSourceSha256": "7433fc3dcf687739496b3fb129d38e38237d713a4c61d1a345a9d60ae8a024b4",
+    "seccompChanges": false,
+    "baseMounts": [
+      "resolved /usr/bin/python3.12 or3.13",
+      "matching /usr/lib/python3.X",
+      "/lib/x86_64-linux-gnu/libc.so.6",
+      "/lib/x86_64-linux-gnu/libm.so.6",
+      "/lib/x86_64-linux-gnu/libz.so.1",
+      "/lib/x86_64-linux-gnu/libexpat.so.1",
+      "/lib64/ld-linux-x86-64.so.2"
+    ],
+    "candidate": "Complete verified pypdf package+dist-info at /candidate only; no venv/site-packages or broad /lib mounts",
+    "startup": "Fixed -I -S -B worker with explicit stdlib/lib-dynload+/candidate path. Prior v1 native Python3.13 proof observed; v2 and Python3.12 remain unexecuted.",
+    "libraries": "No speculative additions: inspect concrete ELF/import failures; review explicit needed-library/rights additions before retry."
+  },
+  "runtimeAssertions": {
+    "python": ["3.12", "3.13"],
+    "pypdf": "7.4.2",
+    "cryptProvider": ["local_crypt_fallback", "0.0.0"],
+    "absent": [
+      "pip",
+      "setuptools",
+      "cryptography",
+      "Crypto",
+      "PIL",
+      "fontTools",
+      "arabic_reshaper",
+      "bidi",
+      "brotli"
+    ],
+    "helpersAbsent": ["jbig2dec", "pdftotext", "tesseract"],
+    "origins": "Only fixed stdlib/lib-dynload, owned worker and /candidate/pypdf. Repeat after extraction."
+  },
+  "outcomes": [
+    "extracted with exact page/body text plus fixed structural disclosures",
+    "encrypted: positively identified by exact pinned constructor hook before password verification",
+    "crypto-or-optional-feature-unavailable: distinct unknown optional-feature failure, never relabelled encrypted",
+    "unsupported-form-or-xfa",
+    "unsupported-unapplied-redaction",
+    "unsupported-javascript",
+    "unsupported-structure",
+    "constructor-policy-violation",
+    "invalid-pdf",
+    "input/page/text-limit",
+    "unsupported-unicode/control",
+    "OS/resource/wall/output refusal"
+  ],
+  "fixtures": {
+    "original": "Exact frozen15 #56 originals plus unchanged manifest/notices in experiments/pdf-parser-adoption/fixtures",
+    "shared": "Exact frozen13 root-owned acceptance controls in experiments/pdf-acceptance-fixtures; capsule SHA53a8f7dd640696d7d61b74855cbb141d7fca13c37ba3ff27c33871770e118296",
+    "policy": "Verify closed archive membership and every original byte before artifact assembly/execution; no PDF regeneration/edit or authoring-tool runtime dependency."
+  },
+  "plannedPaths": [
+    "experiments/pdf-parser-adoption/prepare.py",
+    "experiments/pdf-parser-adoption/worker.py",
+    "experiments/pdf-parser-adoption/native-bootstrap.py",
+    "experiments/pdf-parser-adoption/container-bootstrap.c",
+    "experiments/pdf-parser-adoption/run.py",
+    "experiments/pdf-parser-adoption/Dockerfile",
+    "experiments/pdf-parser-adoption/test-proof.py",
+    ".github/workflows/pdf-parser-adoption-proof.yml",
+    "experiments/pdf-parser-adoption/build-bootstrap.py",
+    "experiments/pdf-parser-adoption/image-inventory.py",
+    "experiments/pdf-parser-adoption/fixtures/inventory.json",
+    "experiments/pdf-parser-adoption/fixtures/owned-pdf-fixtures.tar.gz",
+    "experiments/pdf-parser-adoption/fixtures/DejaVu-Bitstream-Vera.txt",
+    "experiments/pdf-parser-adoption/fixtures/ReportLab-BSD.txt",
+    "experiments/pdf-acceptance-fixtures/"
+  ],
+  "boundaries": [
+    "Own inventoried proof bundle, not mutation of product native bundle",
+    "Native/container consume exact package+notice+worker/filter manifest; no source/dependency mounts",
+    "Container runner is authorized GitHub Actions, not local VPS engine install",
+    "No product MIME/routes/migrations, provider calls, preview, renderer or broad fidelity claim",
+    "Python3.12 acceptance remains pending unless an actual matching runner executes"
+  ],
+  "state": "Structure-v2 source revision unexecuted pending independent actual-diff follow-up; source622bb v1 native observations remain separately retained."
+}

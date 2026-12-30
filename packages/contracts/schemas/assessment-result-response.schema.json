@@ -1,0 +1,8 @@
+{
+  "$id": "urn:open-legal-workbench:assessment-result-response:1",
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "additionalProperties": false,
+  "properties": { "result": { "$ref": "urn:open-legal-workbench:assessment-result:1" } },
+  "required": ["result"],
+  "type": "object"
+}

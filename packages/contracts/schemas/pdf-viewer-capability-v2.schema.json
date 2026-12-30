@@ -1,0 +1,17 @@
+{
+  "$id": "urn:open-legal-workbench:pdf-viewer-capability:2",
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "additionalProperties": false,
+  "properties": {
+    "origin": {
+      "anyOf": [
+        { "type": "null" },
+        { "maxLength": 253, "minLength": 1, "pattern": "^https?://[^/?#]+$", "type": "string" }
+      ]
+    },
+    "profile": { "const": "mixed-docx-txt-pdf-v1", "type": "string" },
+    "schemaVersion": { "const": 2, "type": "number" }
+  },
+  "required": ["schemaVersion", "profile", "origin"],
+  "type": "object"
+}
