@@ -2,10 +2,13 @@
 
 ## Prerequisites
 
-The initial executable profile targets Linux. Install Node 24, pnpm 10.20.0, Python 3.11+ and
-PostgreSQL server binaries version 16 or 17 for the current verification matrix. The verified local
-environment uses PostgreSQL 17 and Python 3.13. The app is browser-based; this Linux backend profile
-does not require lawyers to run Linux on their computers.
+For the [Docker preview](../ops/preview/README.md), use a Linux arm64 or amd64 Docker host. Docker
+Desktop on Apple Silicon works without installing developer tools on macOS.
+
+For the source verification commands below, use **Linux x86-64** with Node 24, pnpm 10.20.0, Python
+3.12 or 3.13 at `/usr/bin/python3`, PostgreSQL 16 or 17 and Bubblewrap. The native parser tests
+check x86-64 library paths and syscall rules. On arm64 those tests stop with “The parser sandbox
+platform is unavailable.” Use the Linux x86-64 environment to verify this boundary.
 
 Container packaging tests also compile the owned parser launcher and check its ELF library and
 hardening contract. Install GCC at `/usr/bin/gcc` and GNU `readelf` for source verification. These
