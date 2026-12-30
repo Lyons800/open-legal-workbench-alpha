@@ -989,6 +989,7 @@
       }
     },
     {
+      "comment": "Open Legal Workbench contributors modified the Moby default profile for x86-64 and added the following Bubblewrap rules. See NOTICE and policy.json.",
       "names": ["clone"],
       "action": "SCMP_ACT_ALLOW",
       "args": [

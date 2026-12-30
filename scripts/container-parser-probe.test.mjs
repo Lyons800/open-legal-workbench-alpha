@@ -36,6 +36,7 @@ test('the container syscall policy preserves its immutable upstream identity and
   assert.equal(derived.defaultAction, 'SCMP_ACT_ERRNO');
   assert.deepEqual(derived.archMap, [{ architecture: 'SCMP_ARCH_X86_64', subArchitectures: [] }]);
   const additions = derived.syscalls.slice(original.syscalls.length);
+  assert.match(additions[0].comment, /Open Legal Workbench contributors modified the Moby/);
   assert.ok(additions.every((entry) => entry.action === 'SCMP_ACT_ALLOW'));
   assert.deepEqual([...new Set(additions.flatMap((entry) => entry.names))].sort(), [
     'clone',

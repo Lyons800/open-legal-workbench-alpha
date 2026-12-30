@@ -1,79 +1,99 @@
 # Open Legal Workbench
 
-Review an agreement alongside its amendments. Search across a matter, open the exact passage behind
-a citation and save evidence for review. The workspace runs on your own machine and works without an
-AI account.
+A self-hosted workspace for reviewing legal documents. Search across a matter, compare amendments
+and open a citation beside the exact words it quotes. You can work without a model or connect an
+assistant when you want to ask questions.
 
-**Developer alpha · Use fictional data only.** One local installation hosts one firm. Each person
-signs in separately. The Docker preview is for a trusted computer and stays on loopback.
+**Source-only developer alpha.** Use fictional documents on one trusted computer. Keep the app on
+localhost. This preview is unsuitable for client work or legal advice.
 
-![The assistant shows both notice periods. The selected amendment opens beside the answer with the 14-day term highlighted.](docs/preview/assistant.png)
+[Quick start](#quick-start) · [Watch the walkthrough](docs/preview/walkthrough.mp4) ·
+[Release notes](docs/releases/alpha-1.md) · [Contribute](CONTRIBUTING.md)
 
-[Watch both citations open](docs/preview/walkthrough.mp4) · [Installation](ops/preview/README.md) ·
-[Backup and restore](ops/preview/recovery.md) · [Contributing](CONTRIBUTING.md)
+![An answer cites both notice periods. The amendment opens alongside it with the 14-day term highlighted.](docs/preview/assistant.png)
 
-## Run with Docker
+## Quick start
 
-Clone this repository or extract the source archive. Open a terminal in its root directory. Use
-Docker Desktop with Linux containers or Docker Engine 28+ with Compose v2.24 or newer. This alpha
-builds the containers locally.
+Use Docker Desktop with Linux containers or Docker Engine 28+ with Compose v2.24 or newer. Choose
+the native architecture for your machine. On Apple Silicon, use ARM64. The first build downloads
+dependencies.
+
+**Upgrading from shared sign-in?** [Back up first](ops/preview/recovery.md). The first administrator
+inherits the previous local workspace.
+
+Clone the repository or extract the [source release](docs/releases/alpha-1.md). Start the app from
+the project root.
 
 ```sh
 docker compose up --build --wait
 ```
 
-For the first sign-in, run `docker compose run --rm setup code` and open
-[localhost:4311](http://localhost:4311). Enter the code within 15 minutes to create your firm and
-its administrator. Existing local matters belong to this first account. On subsequent visits, sign
-in with your email and password.
+Open [localhost:4311](http://localhost:4311). If the firm is already set up, sign in with your
+account.
 
-Use **Manage team** to [invite a member](ops/preview/README.md#invite-a-member). Members can use the
-configured assistant but do not inherit other people's matters. Run `docker compose down` to stop.
-PostgreSQL keeps accounts, matters and saved work in a named volume.
+**First administrator only** — run this command in the same directory and keep the code private.
 
-### Try the sample
+```sh
+docker compose run --rm setup code
+```
 
-1. Choose **Add sample matter** in an empty workspace. This creates a fictional services agreement
-   and an amendment.
-2. In **Files**, search for `notice`. Check the 30-day clause against the amendment that changes the
-   period to 14 days from 1 June.
-3. With an assistant enabled, ask “What notice period applies, and how did the amendment change it?”
-   Select a citation to inspect the passage. Reload to reopen the saved conversation.
+Enter the code in the browser within 15 minutes to register your firm and create its administrator
+account.
 
-The screenshot includes an additional fictional payment schedule converted from PDF.
+## Try a matter
+
+1. With an empty matter list, choose **Add sample matter** to load a fictional services agreement
+   and amendment.
+2. Open **Files** and search for `notice`. The agreement requires 30 days. The amendment changes the
+   period to 14 days from 1 June. Open each result to check the surrounding clause.
+3. With an [assistant enabled](ops/preview/README.md#enable-an-assistant), ask “What notice period
+   applies, and how did the amendment change it?” Select either citation to inspect the passage.
+   Reload the page to reopen the saved conversation.
+
+The screenshot also includes a fictional payment schedule converted from PDF. For your own fictional
+matter, import DOCX and TXT together. For readable PDFs, the preview asks before saving and citing a
+text copy. Keep the original and check the reading order. Scans, OCR and secure redaction are
+outside this preview.
+
+## Accounts and storage
+
+One installation hosts one firm. In **Manage team**, create a one-time invitation and share the code
+privately. The recipient chooses **Use an invitation** in a separate browser profile on the same
+computer. Each account has its own matter list. Joining the firm does not grant access to existing
+matters. [Manage invitations and recover accounts](ops/preview/README.md#invite-a-member).
+
+Stop the default setup with `docker compose down`. Keep the same folder and named volume to preserve
+your work. Avoid `down -v`, which removes the volume. See
+[backup and restore](ops/preview/recovery.md).
 
 ## Choose where questions go
 
-| Mode                                                               | Setup                                               | What leaves the workspace                                                                                                                                                                                                               |
-| ------------------------------------------------------------------ | --------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Manual                                                             | Default                                             | No model requests. Search, inspect sources and save evidence.                                                                                                                                                                           |
-| [Local Qwen](ops/preview/README.md#local-ollama-on-docker-desktop) | Ollama on the Docker Desktop host                   | The local worker passes selected text to the host model.                                                                                                                                                                                |
-| [OpenAI](ops/preview/README.md#openai-with-your-own-key)           | Your own API key, mounted only in the answer worker | On each confirmed send, OpenAI can receive your question, the previous question, file labels, page references and up to 32 passages. API charges and retention rules apply. Live OpenAI requests have not been verified for this alpha. |
+| Mode                                                               | What happens                                                                               |
+| ------------------------------------------------------------------ | ------------------------------------------------------------------------------------------ |
+| Manual (default)                                                   | Search files and save evidence without model requests.                                     |
+| [Local Qwen](ops/preview/README.md#local-ollama-on-docker-desktop) | An answer worker sends selected text to Ollama on the Docker Desktop host.                 |
+| [OpenAI](ops/preview/README.md#openai-with-your-own-key)           | Mount your own key in the answer worker. Confirm each send before text leaves the machine. |
 
-The model selects passages. The server retrieves the quoted text and checks access to the sources.
-Retrieval can miss relevant terms or select a passage that does not answer your question. Inspect
-the surrounding text before drawing a conclusion.
+Assistant settings apply to the whole firm. Anyone with access can incur charges on the configured
+key. A confirmed OpenAI request can include the question, the previous question, file labels, page
+references and up to 32 passages. Provider retention rules apply. Live OpenAI usage and billing
+remain unverified.
 
-## Document support
+The model selects passages. The server checks access and retrieves the quoted text. A citation can
+still miss an exception, a later amendment or a contrary source. Check the original documents.
 
-The Docker preview accepts DOCX and TXT. For a readable PDF, it asks before creating a labelled text
-copy in a separate container. Only that copy is saved and cited. Check layout and reading order
-against the original. Scans, OCR and secure redaction are outside this preview.
+## Help improve the alpha
 
-The separate [native PDF workflow](docs/original-pdf-viewer.md) supports original pages on its
-verified Linux configuration. See the [project guide](docs/project-guide.md) for deployment limits,
-editing, document review and evaluation.
+If an import fails or a citation opens the wrong passage, a small fictional example helps us
+reproduce it. Include the steps, the expected text and what appeared. Keep private documents,
+credentials and raw logs out of issues. Follow [SECURITY.md](SECURITY.md) for vulnerabilities.
 
-## Development
+- [Development setup](docs/development.md) · [Source checks](docs/source-release.md) ·
+  [Architecture](docs/architecture/overview.md)
+- [Project guide](docs/project-guide.md) ·
+  [Separate Linux PDF workflow](docs/original-pdf-viewer.md) · [Governance](GOVERNANCE.md)
+- [Apache 2.0](LICENSE) for original code · [NOTICE](NOTICE) ·
+  [Third-party materials](docs/third-party.md)
 
-Start with the [Linux development guide](docs/development.md),
-[architecture](docs/architecture/overview.md) and
-[verification commands](docs/project-guide.md#development). For a source snapshot without Git
-history, follow the [source-only checks](docs/source-release.md). Use the
-[security policy](SECURITY.md) for private vulnerability reports.
-
-Read the [alpha release notes](docs/releases/alpha-1.md) for scope and known limitations.
-
-Original code is licensed under [Apache 2.0](LICENSE). See [NOTICE](NOTICE) and the component
-notices for third-party terms. The package does not include model weights or a licensed case-law
+This source release includes no prebuilt Docker images, model weights, API keys or case-law
 database.

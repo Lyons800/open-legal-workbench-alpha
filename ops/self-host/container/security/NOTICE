@@ -2,8 +2,11 @@ Moby container security profiles
 Copyright The Moby Authors
 SPDX-License-Identifier: Apache-2.0
 
-seccomp-baseline.json preserves the exact upstream file identified by policy.json.
-seccomp.json is a modified profile. The AppArmor policy adapts the upstream
-container policy to the explicitly bounded nested Bubblewrap setup.
+Open Legal Workbench contributors modified seccomp.json for x86-64 and
+added rules for the Bubblewrap parser. See policy.json for the exact changes.
+seccomp-baseline.json preserves the upstream seccomp/default.json unchanged.
+The same contributors adapted apparmor/template.go into apparmor.profile
+for the nested parser. Both upstream files come from the revision below.
+
 Source: https://github.com/moby/profiles/tree/4b8214fc4971e06172938a1f1554ccff6647ee80
 See LICENSE for the Apache License, Version 2.0.
