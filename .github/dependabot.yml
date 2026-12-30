@@ -8,14 +8,22 @@ updates:
     cooldown:
       default-days: 1
     open-pull-requests-limit: 3
+    ignore:
+      # Update the version-bound pnpm patch with its package. See CONTRIBUTING.md.
+      - dependency-name: openid-client
+        update-types:
+          - version-update:semver-patch
+          - version-update:semver-minor
+          - version-update:semver-major
+      # Keep the declarations on the runtime major in .node-version.
+      - dependency-name: '@types/node'
+        update-types: [version-update:semver-major]
     groups:
       development:
         dependency-type: development
         update-types: [minor, patch]
       runtime:
         dependency-type: production
-        # The local patch must be reviewed against each new version.
-        exclude-patterns: [openid-client]
         update-types: [minor, patch]
   - package-ecosystem: github-actions
     directory: /
