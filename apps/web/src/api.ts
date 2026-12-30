@@ -1100,6 +1100,16 @@ export const api = {
         body: JSON.stringify(parseContract('record-review-decision-input', input)),
       },
     ),
+  authenticate: (
+    action: 'setup' | 'login' | 'join' | 'reset',
+    fields: Record<string, FormDataEntryValue>,
+  ) => request('auth-login', '/auth/' + action, { method: 'POST', body: JSON.stringify(fields) }),
+  team: (signal?: AbortSignal) => request('firm-team', '/team', signal ? { signal } : {}),
+  invite: (email: string, revoke = false) =>
+    request('firm-invitation', revoke ? '/team/revoke' : '/team/invite', {
+      method: 'POST',
+      body: JSON.stringify({ email }),
+    }),
   authConfig: (signal?: AbortSignal) =>
     request('auth-config', '/auth/config', signal ? { signal } : {}),
   login: () => request('auth-login', '/auth/login', { method: 'POST', body: '{}' }),

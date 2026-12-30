@@ -18,6 +18,7 @@ export const jurisdictionNames: Record<Matter['jurisdiction'], string> = {
 const date = new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
 
 type SampleControls = {
+  reference: string;
   busy: boolean;
   block: (active: boolean) => void;
   isCurrent: () => boolean;
@@ -41,7 +42,7 @@ function SampleMatter({
       // The reference is unique per firm. Never append files to an existing matter on conflict.
       const { matter } = await api.createMatter({
         title: 'Harbour Studio (sample)',
-        reference: 'OLW-SAMPLE-001',
+        reference: controls.reference,
         jurisdiction: 'ireland',
       });
       id = matter.id;

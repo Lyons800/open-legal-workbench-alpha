@@ -1,3 +1,4 @@
+import type { PreviewAccounts } from '../development/accounts.js';
 import type { LocalThreads } from '../application/local-threads.js';
 import type { LocalQuestion } from '../application/local-question.js';
 import type { WorkspaceContract } from '@open-legal-workbench/contracts';
@@ -136,6 +137,7 @@ function cookie(request: IncomingMessage, name: string): string {
 }
 
 export interface HttpOptions {
+  accounts?: PreviewAccounts;
   localQuestion?: LocalQuestion;
   localThreads?: LocalThreads;
   mixedDocumentReads?: MixedDocumentReadPort;
@@ -197,7 +199,14 @@ export function createHttpServer(options: HttpOptions) {
     (options.secureCookies && publicUrl.protocol !== 'https:')
   )
     throw new Error('Invalid HTTP identity origin configuration');
-  const sessionCookie = options.secureCookies ? '__Host-legal_session' : 'legal_local_session';
+  const { accounts } = options;
+  if (accounts && (options.authenticationMode !== 'local-development' || options.secureCookies))
+    throw new Error('Invalid preview account profile.');
+  const sessionCookie = accounts
+    ? 'legal_account_session'
+    : options.secureCookies
+      ? '__Host-legal_session'
+      : 'legal_local_session';
   const correlationCookie = options.secureCookies ? '__Host-legal_login' : 'legal_local_login';
   const setCookie = (name: string, value: string, maxAge: number, lax = false) =>
     `${name}=${value}; Path=/; HttpOnly; SameSite=${lax ? 'Lax' : 'Strict'}; Max-Age=${maxAge}${options.secureCookies ? '; Secure' : ''}`;
@@ -574,11 +583,36 @@ export function createHttpServer(options: HttpOptions) {
     }
     const { workbench, authentication, ingestions } = options;
     const token = cookie(request, sessionCookie);
+    const sessions = accounts ?? authentication;
     if (method === 'GET' && url.pathname === '/api/auth/config') {
-      sendJson(response, 200, { mode: options.authenticationMode }, 'auth-config');
+      sendJson(
+        response,
+        200,
+        {
+          mode: options.authenticationMode,
+          ...(accounts ? { accounts: (await accounts.configured()) ? 'login' : 'setup' } : {}),
+        },
+        'auth-config',
+      );
       return;
     }
-    if (method === 'POST' && url.pathname === '/api/auth/login') {
+    if (
+      accounts &&
+      method === 'POST' &&
+      ['/api/auth/setup', '/api/auth/login', '/api/auth/join', '/api/auth/reset'].includes(
+        url.pathname,
+      )
+    ) {
+      const fresh = await accounts.authenticate(
+        url.pathname.slice('/api/auth/'.length),
+        await jsonBody(request, 4096),
+        token,
+      );
+      response.setHeader('Set-Cookie', setCookie(sessionCookie, fresh, 28_800));
+      sendJson(response, 200, { redirectTo: '/' }, 'auth-login');
+      return;
+    }
+    if (!accounts && method === 'POST' && url.pathname === '/api/auth/login') {
       if (options.authenticationMode === 'local-development') {
         const created = await authentication.localDevelopment(token);
         response.setHeader('Set-Cookie', setCookie(sessionCookie, created.token, 28_800));
@@ -615,7 +649,7 @@ export function createHttpServer(options: HttpOptions) {
       return;
     }
     if (method === 'POST' && url.pathname === '/api/auth/logout') {
-      await authentication.logout(token);
+      await sessions.logout(token);
       response.setHeader('Set-Cookie', clearCookies());
       sendJson(response, 200, { signedOut: true }, 'auth-logout');
       return;
@@ -624,16 +658,42 @@ export function createHttpServer(options: HttpOptions) {
       await serveStatic(url.pathname, response);
       return;
     }
-    const session = await authentication.resolve(token);
+    const session = await sessions.resolve(token);
     if (!session) {
       response.setHeader('Set-Cookie', clearCookies());
       throw new ApplicationError('UNAUTHENTICATED', 401, 'Sign in to continue to the workspace.');
     }
     if (method === 'GET' && url.pathname === '/api/session') {
-      sendJson(response, 200, session, 'session');
+      sendJson(
+        response,
+        200,
+        accounts ? { ...session, account: await accounts.profile(session.principal.id) } : session,
+        'session',
+      );
       return;
     }
     const principalId = session.principal.id;
+    if (accounts && method === 'GET' && url.pathname === '/api/team') {
+      sendJson(response, 200, await accounts.team(principalId), 'firm-team');
+      return;
+    }
+    if (
+      accounts &&
+      method === 'POST' &&
+      (url.pathname === '/api/team/invite' || url.pathname === '/api/team/revoke')
+    ) {
+      sendJson(
+        response,
+        200,
+        await accounts.invite(
+          token,
+          await jsonBody(request, 1024),
+          url.pathname === '/api/team/revoke',
+        ),
+        'firm-invitation',
+      );
+      return;
+    }
     if (method === 'GET' && url.pathname === '/api/local-workspace' && !url.search) {
       sendJson(response, 200, {
         mixed: !!options.mixedDocumentReads,
@@ -645,8 +705,7 @@ export function createHttpServer(options: HttpOptions) {
       const route = /^\/api\/matters\/([^/]+)\/local-history-v2(?:\/([^/]+))?$/.exec(url.pathname);
       if (route?.[1] && UUID.test(route[1]) && !url.search) {
         const matter = route[1];
-        const live = async () =>
-          (await authentication.resolve(token))?.principal.id === principalId;
+        const live = async () => (await sessions.resolve(token))?.principal.id === principalId;
         if (method === 'GET' && (!route[2] || UUID.test(route[2]))) {
           const history = await options.localThreads.read(principalId, matter, live, route[2]);
           sendJson(response, 200, history, 'local-history-v2');
@@ -680,7 +739,7 @@ export function createHttpServer(options: HttpOptions) {
           principalId,
           match[1],
           input,
-          async () => (await authentication.resolve(token))?.principal.id === principalId,
+          async () => (await sessions.resolve(token))?.principal.id === principalId,
           abort.signal,
         );
         sendJson(response, 200, answer, 'local-answer-v2');
@@ -2216,7 +2275,7 @@ export function createHttpServer(options: HttpOptions) {
       const bytes = await readBody(request, 5_242_880);
       if (!bytes.subarray(0, 5).equals(Buffer.from('%PDF-')))
         throw new ApplicationError('INVALID_PDF', 422, 'Choose a PDF file.');
-      const live = async () => (await authentication.resolve(token))?.principal.id === principalId;
+      const live = async () => (await sessions.resolve(token))?.principal.id === principalId;
       if (!(await live())) throw new ApplicationError('UNAUTHENTICATED', 401, 'Sign in again.');
       const text = await options.previewPdfText(bytes);
       if (!(await live())) throw new ApplicationError('UNAUTHENTICATED', 401, 'Sign in again.');

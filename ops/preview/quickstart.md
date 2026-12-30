@@ -1,6 +1,6 @@
 # Open Legal Workbench · Docker preview
 
-Use fictional matters on one trusted machine. The preview has one shared identity. It does not
+Use fictional matters on one trusted machine. Each person signs in to the same firm. It does not
 provide production access controls. Use Docker Desktop with Linux containers or Docker Engine 28+
 with a recent Compose plugin.
 
@@ -14,10 +14,12 @@ unavailable, check the architecture and reload the verified archive.
 docker compose up --wait
 ```
 
-Open [localhost:4311](http://localhost:4311) and choose **Open local workspace**, then **Add sample
-matter**. Search for **notice**. The agreement says 30 days and the amendment says 14. DOCX and TXT
-are supported. For PDF conversion only the text copy is retained and cited. Check all excerpts
-against the originals.
+Run `docker compose run --rm setup code`. Open [localhost:4311](http://localhost:4311) and use the
+code within 15 minutes to register the firm and administrator. Use **Manage team** to create
+one-time invitations. Share each code privately with the intended user, who selects **Use an
+invitation** on the same installation. Choose **Add sample matter**. Search for **notice**. The
+agreement says 30 days and the amendment says 14. DOCX and TXT are supported. For PDF conversion
+only the text copy is retained and cited. Check all excerpts against the originals.
 
 Run `docker compose down` to stop. Do not remove the data volume. For backup, restore and upgrades,
 see the included [operations guide](recovery.md).

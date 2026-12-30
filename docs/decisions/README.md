@@ -113,3 +113,5 @@ identity and responsive Text/Evidence keyboard/focus behavior within the existin
 
 [0078](0078-docker-preview.md) describes the local Docker preview, conversion and provider
 boundaries.
+
+[0079](0079-preview-accounts.md) covers first-admin setup, invitations and local password recovery.

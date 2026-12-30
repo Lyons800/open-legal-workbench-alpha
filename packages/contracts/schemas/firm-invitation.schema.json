@@ -1,0 +1,22 @@
+{
+  "$id": "urn:open-legal-workbench:firm-invitation:1",
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "anyOf": [
+    {
+      "additionalProperties": false,
+      "properties": {
+        "code": { "pattern": "^[A-Za-z0-9_-]{32}$", "type": "string" },
+        "email": { "type": "string" },
+        "expiresAt": { "format": "date-time", "type": "string" }
+      },
+      "required": ["email", "code", "expiresAt"],
+      "type": "object"
+    },
+    {
+      "additionalProperties": false,
+      "properties": { "revoked": { "const": true, "type": "boolean" } },
+      "required": ["revoked"],
+      "type": "object"
+    }
+  ]
+}

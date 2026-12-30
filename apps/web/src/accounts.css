@@ -1,0 +1,161 @@
+.sign-in-content.account-access {
+  margin: clamp(24px, 6vh, 80px) auto 40px;
+  max-width: 410px;
+}
+.account-access h1,
+.team-dialog h2 {
+  font-family: var(--font-source);
+  font-weight: 400;
+  font-size: 30px;
+  margin: 0 0 6px;
+  line-height: 1.2;
+}
+.account-access > p {
+  margin: 0 0 20px;
+}
+.account-form,
+.account-form label {
+  display: grid;
+  gap: 14px;
+}
+.account-form label {
+  gap: 5px;
+  font-weight: 500;
+  font-size: 13px;
+}
+.account-form input {
+  width: 100%;
+  min-width: 0;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+  padding: 9px 11px;
+  color: var(--text);
+  font-size: 15px;
+  font-weight: 400;
+}
+.account-form input:focus {
+  outline: 2px solid var(--focus);
+  outline-offset: 1px;
+}
+.account-form .button {
+  min-height: 40px;
+  margin-top: 3px;
+}
+.account-switch {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 18px;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.account-switch button,
+.account-manage {
+  color: var(--text);
+  font-size: 13px;
+  padding: 3px 0;
+  background: none;
+  border: 0;
+  text-align: left;
+}
+.account-switch button:hover,
+.account-manage:hover {
+  text-decoration: underline;
+}
+.account-help {
+  background: var(--raised);
+  border-radius: 8px;
+  padding: 14px;
+  margin: 16px 0;
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+.account-help code {
+  display: block;
+  user-select: all;
+  white-space: normal;
+  margin-top: 7px;
+}
+.account-help button {
+  margin-top: 10px;
+}
+.sidebar-foot .local-label {
+  overflow-wrap: anywhere;
+}
+.team-dialog {
+  width: min(540px, 94vw);
+  max-height: 88dvh;
+  overflow-y: auto;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  color: var(--text);
+  background: var(--surface);
+  padding: 26px;
+  font-size: 14px;
+  box-shadow: var(--shadow-overlay);
+}
+.team-dialog::backdrop {
+  background: #17191355;
+}
+.team-dialog header,
+.team-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+}
+.team-dialog header div,
+.team-row div {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.team-dialog h2 {
+  font-size: 25px;
+  margin-top: 4px;
+}
+.team-dialog h3 {
+  margin: 25px 0 8px;
+  font-size: 14px;
+  font-weight: 600;
+}
+.team-dialog header span,
+.team-dialog p,
+.team-row span,
+.team-row small,
+.account-form small {
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 400;
+}
+.team-dialog .account-form {
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: end;
+  gap: 8px;
+}
+.team-dialog .error-notice {
+  margin-top: 12px;
+}
+.team-row {
+  padding: 12px 0;
+  border-top: 1px solid var(--rule);
+  font-size: 13px;
+}
+.team-row small {
+  display: block;
+  margin-top: 2px;
+}
+@media (max-width: 540px) {
+  .team-dialog {
+    padding: 18px;
+  }
+  .team-dialog .account-form {
+    grid-template-columns: 1fr;
+  }
+  .team-row {
+    flex-wrap: wrap;
+  }
+  .team-row div {
+    flex-basis: 100%;
+  }
+}

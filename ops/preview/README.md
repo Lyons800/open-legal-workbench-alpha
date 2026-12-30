@@ -2,12 +2,38 @@
 
 Use Docker Engine 28+ with Compose v2.24 or newer, or Docker Desktop with Linux containers. From the
 checkout run `docker compose up --build --wait`, then open [localhost:4311](http://localhost:4311).
-Choose **Open local workspace**. The first build downloads dependencies. The workspace starts
-without an AI account.
+The first build downloads dependencies. No AI account is needed. Use fictional files on a trusted
+computer. Keep the port on loopback and use separate browser profiles for different users. Do not
+put this preview behind a public proxy. A localhost address on a second device refers to that
+device, not to the computer hosting the firm.
 
-One shared developer identity. Anyone who can reach the app can read its matters. Use a trusted
-computer and fictional files only. Keep the port bound to loopback, use a separate browser profile
-if other local apps share this hostname and never put this preview behind a public proxy.
+## Set up the first administrator
+
+Run `docker compose run --rm setup code` in the same folder. Enter the one-time code within 15
+minutes along with the firm name, your name, email and a passphrase of 15 to 128 characters.
+Requesting a new code replaces the previous one. Setup closes after the first account is created.
+When upgrading an older preview, this account retains the previous local identity's matters and
+history. Back up the volume before upgrading. Keep Docker access restricted to trusted operators.
+
+## Invite a member
+
+1. As administrator, open **Manage team** under your name. Enter the intended member's email and
+   select **Create invitation**. Share the displayed code privately with that person. The app
+   neither sends mail nor checks who owns a mailbox.
+2. In a separate browser profile on the same host, select **Use an invitation** at sign-in. Enter
+   the invited email, code, name and a personal passphrase. Codes work once for 48 hours.
+3. Choose **Replace code** if the code was lost, or **Revoke** to cancel a pending invitation.
+   Existing accounts cannot be suspended from this screen. Each user starts with their own matter
+   list. Administrators do not automatically see members' matters. Invited users can use the
+   installation's configured assistant and may incur costs.
+
+## Recover a password
+
+The trusted Docker operator verifies the requester separately and runs
+`docker compose run --rm setup recover person@example.invalid` with the registered address. Give the
+one-time code only to the intended user. On the sign-in screen choose **Forgot password?** and enter
+the email, code and new password within 15 minutes. A new code replaces the old one. A successful
+reset signs that account out of other sessions.
 
 See [backup, recovery and upgrades](recovery.md) before updating.
 

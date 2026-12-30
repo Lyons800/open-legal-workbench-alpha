@@ -13,6 +13,8 @@ node ops/preview/package.mjs "$out/bundle" workbench-{app,db,pdf-text,answers}:"
 export COMPOSE_FILE="$out/bundle/compose.yaml"
 trap 'docker compose down' EXIT
 docker compose up --wait --no-build --wait-timeout 120
+PREVIEW_TEST_PASSWORD=$(node -p "require('node:crypto').randomUUID()")
+export PREVIEW_TEST_PASSWORD
 node ops/preview/smoke.mjs create
 python3 ops/preview/pdf-test.py
 docker compose down

@@ -23,6 +23,7 @@ import type {
 } from './api.js';
 import { IngestionJobs } from './IngestionJobs.js';
 import { ReviewsWorkspace } from './ReviewsWorkspace.js';
+import { TeamSettings, sessionChannel, notifySessionChanged } from './Accounts.js';
 import { SignIn } from './SignIn.js';
 import { FidelityWorkspace } from './FidelityWorkspace.js';
 import { Icon, Mark } from './icons.js';
@@ -524,8 +525,13 @@ export function App() {
     setNeedsSignIn(true);
   }, [navigate]);
   useEffect(() => {
+    const changes = sessionChannel();
+    if (changes) changes.onmessage = () => window.location.reload();
     window.addEventListener('legal-session-expired', evictSession);
-    return () => window.removeEventListener('legal-session-expired', evictSession);
+    return () => {
+      changes?.close();
+      window.removeEventListener('legal-session-expired', evictSession);
+    };
   }, [evictSession]);
   useEffect(() => {
     if (!session) return;
@@ -554,6 +560,7 @@ export function App() {
     setSignOutError(null);
     try {
       await api.logout();
+      notifySessionChanged();
     } catch {
       setSignOutError(
         'Your session could not be revoked. Retry sign out before leaving this browser.',
@@ -822,11 +829,13 @@ export function App() {
         <div className="sidebar-foot">
           <span className="local-label">
             <span className="status-dot" />
-            {session?.mode === 'local-development' ? 'Local development' : 'Firm workspace'}
+            {session?.account?.firm ??
+              (session?.mode === 'local-development' ? 'Local development' : 'Firm workspace')}
           </span>
           <span className="principal-name">
             {session?.principal.displayName ?? 'Connecting to workspace…'}
           </span>
+          {session?.account?.admin && <TeamSettings key={subjectKey} firm={session.account.firm} />}
           {session && (
             <button
               className="icon-button sign-out"
@@ -902,6 +911,9 @@ export function App() {
               sample={
                 !matterId && session?.mode === 'local-development'
                   ? {
+                      reference: session.account
+                        ? 'OLW-SAMPLE-' + session.principal.id
+                        : 'OLW-SAMPLE-001',
                       busy: workMutationBlocked,
                       block: workBlockingChanged,
                       isCurrent: () => activeSubject.current === subjectKey,

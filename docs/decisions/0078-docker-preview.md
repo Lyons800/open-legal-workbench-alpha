@@ -10,7 +10,8 @@ outside a portable Docker Desktop setup. Its operating assumptions still apply t
 
 Compose publishes one [loopback port](https://docs.docker.com/engine/network/port-publishing/). The
 HTTP listener binds inside its container only in the explicit developer profile with the dedicated
-database socket. The shared identity makes this unsuitable for a team server.
+database socket. [Local accounts](0079-preview-accounts.md) replace the shared sign-in. This preview
+still requires a trusted machine.
 
 PostgreSQL and ingestion have no network connection. The app role can connect to the private socket
 without a password. The owner requires

@@ -1,4 +1,4 @@
-# Single-user developer preview. Keep the port on loopback.
+# Single-firm developer preview. Keep the port on loopback.
 x-runtime: &runtime
   build:
     context: .
@@ -50,7 +50,8 @@ services:
     <<: *runtime
     user: '999:999'
     network_mode: none
-    command: [node, apps/server/preview-setup.mjs]
+    entrypoint: [node, apps/server/preview-setup.mjs]
+    command: []
     depends_on:
       db:
         condition: service_healthy
