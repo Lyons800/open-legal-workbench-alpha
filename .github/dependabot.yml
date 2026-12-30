@@ -4,14 +4,19 @@ updates:
     directory: /
     schedule:
       interval: weekly
-    open-pull-requests-limit: 5
+    # Match the 1,440-minute minimum age in pnpm-workspace.yaml.
+    cooldown:
+      default-days: 1
+    open-pull-requests-limit: 3
     groups:
-      lint-and-format:
-        patterns:
-          - eslint*
-          - '@eslint/*'
-          - typescript-eslint
-          - prettier
+      development:
+        dependency-type: development
+        update-types: [minor, patch]
+      runtime:
+        dependency-type: production
+        # The local patch must be reviewed against each new version.
+        exclude-patterns: [openid-client]
+        update-types: [minor, patch]
   - package-ecosystem: github-actions
     directory: /
     schedule:
