@@ -1,39 +1,60 @@
 # Open Legal Workbench v0.1.0-alpha.1
 
-This source release is for trying a fictional matter on one trusted computer. It includes a Docker
-Compose setup, a sample agreement and amendment, and a local search workflow. No prebuilt images,
-model weights or API keys are included.
+Try a fictional matter on one trusted computer. The source alpha includes individual accounts, DOCX
+and TXT import, conversion of readable PDFs to text, search across files and optional assistant
+answers with clickable citations. Docker Compose builds the images locally.
 
-## Try it
+## Verify the download
 
-From the repository root, run `docker compose up --build --wait`. The first build needs internet
-access. Run `docker compose run --rm setup code`, open [the workspace](http://localhost:4311) and
-create your administrator account within 15 minutes. Add the sample matter.
+Download `workbench-source.tar.gz`, `source.cdx.json` and `SHA256SUMS` from the same release. The
+JSON file lists dependencies and selected source files. In the download folder, run
+`shasum -a 256 -c SHA256SUMS` on macOS or `sha256sum -c SHA256SUMS` on Linux. Both files should
+pass. Stop if either check fails.
 
-Search for `notice` and compare the original 30 days with the 14 days in the amendment. Stop with
-`docker compose down`. Keep the same folder and volume when restarting. See
-[backup and recovery](../../ops/preview/recovery.md) before upgrading.
+Extract the archive and open its top-level folder. Use Docker Desktop with Linux containers or
+Docker Engine 28+ and Compose v2.24 or newer. The first build needs internet access. This release
+includes no prebuilt images, model weights or API keys.
 
-## Evidence and assistants
+**Upgrading an existing preview?** [Back up and test a restore](../../ops/preview/recovery.md)
+before starting. The first administrator inherits the old shared account’s matters.
 
-You can search without a model. An optional
-[local model or OpenAI key](../../ops/preview/README.md#enable-an-assistant) enables questions with
-clickable sources. Local Qwen can quote an email subject and the following line together when both
-fit in one passage. Ask again in a new chat to update an earlier answer.
+## Try the sample
+
+```sh
+docker compose up --build --wait
+```
+
+Open [localhost:4311](http://localhost:4311). If the firm is already set up, sign in with your
+account.
+
+**First administrator only** — run this command in the same directory and keep the code private.
+
+```sh
+docker compose run --rm setup code
+```
+
+Enter the code in the browser within 15 minutes to register your firm and create its administrator
+account.
+
+1. With an empty matter list, choose **Add sample matter**. In **Files**, search for `notice` and
+   compare the original 30 days with the 14 days in the amendment.
+2. Optionally,
+   [enable a local model or use your own OpenAI key](../../ops/preview/README.md#enable-an-assistant).
+   Ask how the amendment changed the notice period and select a citation to inspect the clause.
+
+Stop the default setup with `docker compose down`. Keep the same folder and volume when restarting.
 
 ## Limits
 
-- Each installation has one firm with individual accounts.
-  [Invite members](../../ops/preview/README.md#invite-a-member) on the same trusted computer. Keep
-  the app on loopback. Never import client material.
-- DOCX and TXT are supported. For readable PDFs the workspace saves and cites a text copy. Keep the
-  original and check the reading order. Scanned pages require separate OCR.
-- A citation can miss an exception, a later amendment or a contrary source. Review the full
-  documents before drawing conclusions.
-- Cloud requests require confirmation and can incur charges. Live OpenAI operation and billing
-  remain unverified.
-- [Source checks](../source-release.md) cover a fresh checkout. Historical upgrade fixtures are
-  separate. This alpha carries no production deployment or legal accuracy assurance.
+- Keep the app on loopback and use fictional documents only. Each installation has one firm.
+  [Invited members](../../ops/preview/README.md#invite-a-member) have separate matter lists and
+  share the configured assistant. The preview has no account suspension or matter sharing controls.
+- PDF import retains and cites a text copy. Keep the original and check the reading order. Scans
+  require separate OCR.
+- A citation can miss an exception or later amendment. Review the full documents. This alpha
+  provides no assurance of legal accuracy or production readiness.
+- Cloud requests require confirmation and can incur charges. Live OpenAI usage and billing remain
+  unverified.
 
-See [third-party notices](../../NOTICE), [contribution guidance](../../CONTRIBUTING.md) and
-[private vulnerability reporting](../../SECURITY.md).
+[Source checks](../source-release.md) · [Third-party materials](../third-party.md) ·
+[Contributing](../../CONTRIBUTING.md) · [Security policy](../../SECURITY.md)

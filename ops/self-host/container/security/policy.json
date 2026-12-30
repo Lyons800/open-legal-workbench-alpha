@@ -8,7 +8,7 @@
   },
   "profile": {
     "file": "seccomp.json",
-    "sha256": "f103009d2dd70b9894c5f310f54bd3c1d3fb149c512ca8e2895326e163c7a767"
+    "sha256": "98ab4f80b6bff62c0a23c690e89ebbd1c6efe1d1b0df23254406a222dfed37fa"
   },
   "architecture": "linux/amd64",
   "parserProfile": "linux-container-bubblewrap-v1",
