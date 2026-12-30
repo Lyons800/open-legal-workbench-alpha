@@ -7,8 +7,8 @@ model weights or API keys are included.
 ## Try it
 
 From the repository root, run `docker compose up --build --wait`. The first build needs internet
-access. Open [the workspace](http://localhost:4311), choose **Open local workspace** and add the
-sample matter.
+access. Run `docker compose run --rm setup code`, open [the workspace](http://localhost:4311) and
+create your administrator account within 15 minutes. Add the sample matter.
 
 Search for `notice` and compare the original 30 days with the 14 days in the amendment. Stop with
 `docker compose down`. Keep the same folder and volume when restarting. See
@@ -23,8 +23,9 @@ fit in one passage. Ask again in a new chat to update an earlier answer.
 
 ## Limits
 
-- Anyone with access shares the same identity. Keep the app on loopback. Never import client
-  material.
+- Each installation has one firm with individual accounts.
+  [Invite members](../../ops/preview/README.md#invite-a-member) on the same trusted computer. Keep
+  the app on loopback. Never import client material.
 - DOCX and TXT are supported. For readable PDFs the workspace saves and cites a text copy. Keep the
   original and check the reading order. Scanned pages require separate OCR.
 - A citation can miss an exception, a later amendment or a contrary source. Review the full

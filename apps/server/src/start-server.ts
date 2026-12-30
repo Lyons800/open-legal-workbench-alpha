@@ -73,10 +73,14 @@ import {
   loadProcessingProfiles,
 } from './infrastructure/configuration/processing-profiles.js';
 
-type PreviewServices = Pick<HttpOptions, 'localQuestion' | 'localThreads' | 'previewPdfText'>;
+type PreviewServices = Pick<
+  HttpOptions,
+  'accounts' | 'localQuestion' | 'localThreads' | 'previewPdfText'
+>;
 type PreviewFactory = (
   reader: MixedDocumentReadRepository,
   env: NodeJS.ProcessEnv,
+  pool: Pool,
 ) => PreviewServices;
 
 export function startServer(preview?: PreviewFactory) {
@@ -143,13 +147,27 @@ async function main(preview?: PreviewFactory): Promise<void> {
   });
   const pdfIntake = await readConfiguredPdfIntake(process.env);
   const mixedDocumentReads = new MixedDocumentReadRepository(pool);
+  const services =
+    configuration.mode === 'local-development'
+      ? preview?.(mixedDocumentReads, environment, pool)
+      : undefined;
+  if (configuration.mode === 'local-development') {
+    const { rows } = await pool.query<{ installed: boolean }>(
+      "SELECT to_regclass('legal_preview.firm') IS NOT NULL AS installed",
+    );
+    if (
+      rows[0]?.installed !== Boolean(services?.accounts) ||
+      Boolean(services?.accounts) !== (environment.LEGAL_PREVIEW_CONTAINER === '1')
+    ) {
+      await pool.end();
+      throw new Error('Preview account configuration does not match the database.');
+    }
+  }
   const server = createHttpServer({
     ...(process.env.LEGAL_PDF_RENDERER_ORIGIN
       ? { pdfRendererOrigin: process.env.LEGAL_PDF_RENDERER_ORIGIN }
       : {}),
-    ...(configuration.mode === 'local-development'
-      ? preview?.(mixedDocumentReads, environment)
-      : {}),
+    ...services,
     mixedDocumentReads,
     pdfIntakeCapability: pdfIntake.capability,
     mixedDocumentUploads: new MixedDocumentUploads(

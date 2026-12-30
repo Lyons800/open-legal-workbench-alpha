@@ -160,7 +160,44 @@ export const workspaceWireSchemas = Object.freeze({
     { job: Type.Ref(IngestionJobSchema) },
     options('ingestion-response'),
   ),
-  'auth-config': Type.Object({ mode: AuthenticationModeSchema }, options('auth-config')),
+  'auth-config': Type.Object(
+    {
+      mode: AuthenticationModeSchema,
+      accounts: Type.Optional(Type.Union([Type.Literal('setup'), Type.Literal('login')])),
+    },
+    options('auth-config'),
+  ),
+  'firm-team': Type.Object(
+    {
+      members: Type.Array(
+        Type.Object(
+          { email: Type.String(), name: Type.String(), admin: Type.Boolean() },
+          { additionalProperties: false },
+        ),
+      ),
+      invitations: Type.Array(
+        Type.Object(
+          { email: Type.String(), expiresAt: Timestamp() },
+          { additionalProperties: false },
+        ),
+      ),
+    },
+    options('firm-team'),
+  ),
+  'firm-invitation': Type.Union(
+    [
+      Type.Object(
+        {
+          email: Type.String(),
+          code: Type.String({ pattern: '^[A-Za-z0-9_-]{32}$' }),
+          expiresAt: Timestamp(),
+        },
+        { additionalProperties: false },
+      ),
+      Type.Object({ revoked: Type.Literal(true) }, { additionalProperties: false }),
+    ],
+    { $id: options('firm-invitation').$id },
+  ),
   'auth-login': Type.Object(
     { redirectTo: Type.String({ minLength: 1, maxLength: 8192 }) },
     options('auth-login'),
@@ -206,6 +243,12 @@ export const workspaceWireSchemas = Object.freeze({
   session: Type.Object(
     {
       mode: AuthenticationModeSchema,
+      account: Type.Optional(
+        Type.Object(
+          { firm: Type.String(), admin: Type.Boolean(), email: Type.String() },
+          { additionalProperties: false },
+        ),
+      ),
       principal: Type.Ref(PrincipalSchema),
       expiresAt: Timestamp(),
     },

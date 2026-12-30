@@ -1565,6 +1565,12 @@ const fixtures: Record<WorkspaceContractName, unknown> = {
   'record-review-decision-input': { expectedRevision: 1, disposition: 'retained' },
   'review-list': { reviews: [reviewCase] },
   'review-response': { review: reviewDetail },
+  'firm-team': { members: [], invitations: [] },
+  'firm-invitation': {
+    email: 'member@example.invalid',
+    code: 'x'.repeat(32),
+    expiresAt: createdAt,
+  },
   'auth-config': { mode: 'local-development' },
   'auth-login': { redirectTo: '/' },
   'auth-logout': { signedOut: true },

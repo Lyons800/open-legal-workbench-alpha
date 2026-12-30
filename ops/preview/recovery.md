@@ -12,8 +12,8 @@ setup job runs as the database owner. The database has no network interface.
 ## Back up and restore
 
 Run these commands in a POSIX shell, including WSL on Windows. The dump contains documents,
-questions and sessions. Keep it private and outside the checkout. Use a new backup path each time.
-Stop writes before taking the snapshot.
+questions, password hashes, invitation records and sessions. Keep it private and outside the
+checkout. Use a new backup path each time. Stop writes before taking the snapshot.
 
 ```sh
 umask 077
@@ -33,11 +33,19 @@ docker compose up --wait db
 docker compose exec -T db psql -U postgres -v ON_ERROR_STOP=1 -c \
   'CREATE ROLE legal_workbench_app LOGIN NOSUPERUSER NOCREATEDB NOCREATEROLE NOINHERIT NOBYPASSRLS'
 docker compose exec -T db pg_restore -U postgres --single-transaction -d postgres < ../workbench.dump
-docker compose up --wait
 ```
 
-Open [the restored copy](http://localhost:4312) in a separate browser profile. Check a matter,
-source and saved citation. Close that shell to clear the project and port overrides.
+After restoring an account-enabled backup, invalidate restored sessions and unused codes before
+starting the app. Skip this cleanup only for older backups without account tables.
+
+```sh
+docker compose exec -T db psql -U postgres -v ON_ERROR_STOP=1 -c \
+  'TRUNCATE workbench.authentication_sessions, legal_preview.operator_codes, legal_preview.invitations'
+```
+
+Start the restored project with `docker compose up --wait`. Open
+[the restored copy](http://localhost:4312) in a separate browser profile. Check a matter, source and
+saved citation. Close that shell to clear the project and port overrides.
 
 For upgrades, back up and test a restore first. Stop the old project with `docker compose down`,
 then install the reviewed version in the same directory. From a source checkout, run

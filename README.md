@@ -4,8 +4,8 @@ Review an agreement alongside its amendments. Search across a matter, open the e
 a citation and save evidence for review. The workspace runs on your own machine and works without an
 AI account.
 
-**v0.1.0-alpha.1 · Use fictional data only.** This setup has one shared identity. Anyone who can
-reach it can read the workspace and use its configured assistant.
+**Developer alpha · Use fictional data only.** One local installation hosts one firm. Each person
+signs in separately. The Docker preview is for a trusted computer and stays on loopback.
 
 ![The assistant shows both notice periods. The selected amendment opens beside the answer with the 14-day term highlighted.](docs/preview/assistant.png)
 
@@ -22,9 +22,14 @@ builds the containers locally.
 docker compose up --build --wait
 ```
 
-Open [localhost:4311](http://localhost:4311) and select **Open local workspace**. The first build
-downloads dependencies. Keep the port on loopback. Run `docker compose down` to stop. PostgreSQL
-keeps matters, files and saved work in a named volume.
+For the first sign-in, run `docker compose run --rm setup code` and open
+[localhost:4311](http://localhost:4311). Enter the code within 15 minutes to create your firm and
+its administrator. Existing local matters belong to this first account. On subsequent visits, sign
+in with your email and password.
+
+Use **Manage team** to [invite a member](ops/preview/README.md#invite-a-member). Members can use the
+configured assistant but do not inherit other people's matters. Run `docker compose down` to stop.
+PostgreSQL keeps accounts, matters and saved work in a named volume.
 
 ### Try the sample
 

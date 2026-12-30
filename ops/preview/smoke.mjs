@@ -1,13 +1,32 @@
 // Run only against an isolated Compose project. Never print a session token or response body.
 import assert from 'node:assert/strict';
+import { execFileSync } from 'node:child_process';
 import { setTimeout as delay } from 'node:timers/promises';
 
 const mode = process.argv[2];
 assert.ok(['create', 'reopen'].includes(mode));
 const origin = new URL('http://127.0.0.1:' + (process.env.WORKBENCH_PORT ?? 4311)).origin;
-const login = await globalThis.fetch(origin + '/api/auth/login', {
+const password = process.env.PREVIEW_TEST_PASSWORD;
+assert.ok(password);
+const setup = mode === 'create';
+const credentials = { email: 'admin@example.invalid', password };
+const login = await globalThis.fetch(origin + '/api/auth/' + (setup ? 'setup' : 'login'), {
   method: 'POST',
-  headers: { origin },
+  headers: { origin, 'content-type': 'application/json' },
+  body: JSON.stringify(
+    setup
+      ? {
+          ...credentials,
+          firm: 'Preview firm',
+          name: 'Preview admin',
+          code: execFileSync(
+            'docker',
+            ['compose', 'run', '--rm', '--no-deps', '-T', 'setup', 'code'],
+            { encoding: 'utf8' },
+          ).trim(),
+        }
+      : credentials,
+  ),
   redirect: 'error',
 });
 assert.equal(login.status, 200);
