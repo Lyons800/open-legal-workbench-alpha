@@ -25,6 +25,17 @@ Do not edit the lockfile by hand. Dependency changes should explain the need, re
 and any install/build scripts. The workspace currently allows no dependency build scripts. Do not
 weaken that policy to make an unexplained dependency install succeed.
 
+### Version-specific updates
+
+Keep `@types/node` on the same major as the runtime in `.node-version`. Review the two together when
+moving to a new Node release line.
+
+Review `openid-client` manually before each release and immediately on a security advisory.
+Dependabot cannot move the exact patch in `pnpm-workspace.yaml` to a new version. Update the server
+dependency and patch together, regenerate the lockfile with pnpm, and verify the strict build and
+identity tests. Remove the patch and its Dependabot exception once the unpatched declarations
+compile. Keep the [patch attribution](scripts/licenses/openid-client-6.8.8/PROVENANCE.md) current.
+
 ## Keep boundaries concrete
 
 - `packages/contracts` owns public wire contracts, not ORM entities or server implementation
