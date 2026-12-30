@@ -24,6 +24,12 @@ class Response(io.BytesIO):
 
 
 class CiProofTests(unittest.TestCase):
+    def test_browser_pins_match_the_workspace_and_runner_copy(self):
+        manifest = json.loads((CI.REPO / "package.json").read_text())
+        self.assertEqual(manifest["devDependencies"]["@playwright/test"], CI.PLAYWRIGHT_VERSION)
+        workflow = (CI.REPO / ".github/workflows/pdf-renderer-proof.yml").read_text()
+        self.assertIn(f"browser/{CI.BROWSER_RELATIVE} /opt/legal-workbench-pdf-renderer-proof/", workflow)
+
     def test_download_checks_bounded_bytes_sha512_and_fresh_destination(self):
         payload = b"owned archive control"
         integrity = "sha512-" + base64.b64encode(hashlib.sha512(payload).digest()).decode()
