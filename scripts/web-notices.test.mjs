@@ -139,15 +139,16 @@ test('DOCX preview notices elect JSZip MIT and preserve pako MIT and upstream Zl
   }
 });
 
-test('the installed browser graph preserves the exact upstream supplemental notice and its provenance', async () => {
+test('the installed browser graph uses the packaged MIT notice for the scroll bar', async () => {
   const root = resolve(import.meta.dirname, '..');
   const source = join(root, 'scripts/licenses/react-remove-scroll-bar-2.3.8');
   const notice = await readFile(join(source, 'LICENSE.txt'), 'utf8');
   const provenance = await readFile(join(source, 'PROVENANCE.md'), 'utf8');
   const result = await generateWebNotices(join(root, 'apps/web/package.json'), root);
-  assert.ok(result.includes('react-remove-scroll-bar@2.3.8 — MIT'));
+  // 2.3.9 ships the same licence that 2.3.8 needed as a supplement.
+  assert.ok(result.includes('react-remove-scroll-bar@2.3.9 — MIT'));
   assert.ok(result.includes(notice));
-  assert.ok(result.includes(provenance));
+  assert.ok(!result.includes(provenance));
   assert.ok(result.includes('Copyright (c) 2025 Anton Korzunov <thekashey@gmail.com>'));
   assert.ok(result.includes('isarray@1.0.0 — MIT'));
   assert.equal(result, await generateWebNotices(join(root, 'apps/web/package.json'), root));
