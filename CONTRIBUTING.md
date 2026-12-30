@@ -6,8 +6,9 @@ preserve a coherent matter, document, evidence and permission model as the appli
 
 ## Set up and check a change
 
-Use Node 24.21 or newer within the Node 24 release line. `.node-version` pins the CI/reference
-version; `package.json` pins pnpm 10.20.0. Install dependencies with scripts disabled:
+Follow the [Linux x86-64 prerequisites](docs/development.md#prerequisites) for source checks. Use
+Node 24.21 or newer within the Node 24 release line. `.node-version` pins the CI/reference version;
+`package.json` pins pnpm 10.20.0. Install dependencies with scripts disabled:
 
 ```sh
 pnpm install --frozen-lockfile --ignore-scripts
